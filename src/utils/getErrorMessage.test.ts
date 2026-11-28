@@ -58,4 +58,22 @@ describe('getErrorMessage', () => {
       'Muitas tentativas'
     )
   })
+
+  it('mostra o motivo do servidor no 429, como o limite de importações', () => {
+    const error = apiError(429, {
+      message: 'Você pode importar novamente em 20 minuto(s).',
+    })
+    error.response!.headers['retry-after'] = '1200'
+    expect(getErrorMessage(error, 'padrão')).toBe(
+      'Você pode importar novamente em 20 minuto(s).'
+    )
+  })
+
+  it('usa o Retry-After quando o 429 só traz a mensagem genérica', () => {
+    const error = apiError(429, { message: 'Too many requests' })
+    error.response!.headers['retry-after'] = '40'
+    expect(getErrorMessage(error, 'padrão')).toBe(
+      'Muitas tentativas. Tente novamente em 40 segundos.'
+    )
+  })
 })

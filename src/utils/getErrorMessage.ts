@@ -24,11 +24,19 @@ function firstError(value: unknown) {
     : undefined
 }
 
+function specificMessage(message: unknown) {
+  return typeof message === 'string' && !GENERIC_API_MESSAGES.has(message)
+    ? message
+    : undefined
+}
+
 export function getErrorMessage(error: unknown, fallback: string): string {
   if (!axios.isAxiosError(error)) return fallback
 
   const status = error.response?.status
   if (status === 429) {
+    const reason = specificMessage(error.response?.data?.message)
+    if (reason) return reason
     const retryAfter = Number(error.response?.headers?.['retry-after'])
     return Number.isFinite(retryAfter) && retryAfter > 0
       ? `Muitas tentativas. Tente novamente em ${Math.ceil(retryAfter)} segundos.`
@@ -42,9 +50,5 @@ export function getErrorMessage(error: unknown, fallback: string): string {
     firstError(fieldErrors?.password) ?? firstError(fieldErrors?.newPassword)
   if (passwordError) return passwordError
 
-  const message = error.response?.data?.message
-  if (typeof message !== 'string' || GENERIC_API_MESSAGES.has(message)) {
-    return fallback
-  }
-  return message
+  return specificMessage(error.response?.data?.message) ?? fallback
 }
