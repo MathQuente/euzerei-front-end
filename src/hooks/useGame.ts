@@ -1,13 +1,16 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { isAxiosError } from 'axios'
-import type { GameResponse, SimilarGamesResponse } from '../types/games'
+import type { GameResponse } from '../types/games'
 import { isValidIgdbId } from '../utils/isValidIgdbId'
+import { similarGamesQuery } from './catalogQueries'
 import { api } from './useApi'
+import { useAuth } from './useAuth'
 
 export const DETAIL_STALE_MS = 30_000
 
 export const useGame = (igdbId: string | undefined) => {
   const isValidId = isValidIgdbId(igdbId)
+  const { user } = useAuth()
 
   const {
     data: GameResponse,
@@ -21,10 +24,8 @@ export const useGame = (igdbId: string | undefined) => {
     enabled: isValidId,
   })
 
-  const { data: SimilarGames } = useQuery<SimilarGamesResponse>({
-    queryKey: ['similarGames', igdbId],
-    queryFn: async () => api.getSimilarGames(igdbId),
-    placeholderData: keepPreviousData,
+  const { data: SimilarGames } = useQuery({
+    ...similarGamesQuery(user?.id ?? null, igdbId),
     enabled: isValidId,
   })
 

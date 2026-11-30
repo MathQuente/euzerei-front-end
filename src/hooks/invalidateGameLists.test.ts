@@ -2,6 +2,7 @@ import { QueryClient, QueryObserver } from '@tanstack/react-query'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   RELEASE_REFRESH_DELAY_MS,
+  invalidateGameLists,
   refreshAfterRelease,
 } from './invalidateGameLists'
 
@@ -115,5 +116,64 @@ describe('refreshAfterRelease', () => {
 
     await vi.advanceTimersByTimeAsync(RELEASE_REFRESH_DELAY_MS)
     expect(calls).toBe(3)
+  })
+})
+
+describe('invalidateGameLists', () => {
+  let queryClient: QueryClient
+  let unsubscribe: Array<() => void>
+  let fetched: Record<string, number>
+
+  async function observeAll(keys: string[]) {
+    for (const key of keys) {
+      fetched[key] = 0
+      const observer = new QueryObserver(queryClient, {
+        queryKey: [key],
+        queryFn: async () => {
+          fetched[key] += 1
+          return key
+        },
+        staleTime: Number.POSITIVE_INFINITY,
+      })
+      unsubscribe.push(observer.subscribe(() => {}))
+    }
+    await vi.waitFor(() => {
+      for (const key of keys) {
+        expect(queryClient.getQueryData([key])).toBe(key)
+      }
+    })
+  }
+
+  const isStale = (key: string) =>
+    queryClient.getQueryState([key])?.isInvalidated
+
+  beforeEach(() => {
+    queryClient = new QueryClient()
+    unsubscribe = []
+    fetched = {}
+  })
+
+  afterEach(() => {
+    for (const stop of unsubscribe) stop()
+    queryClient.clear()
+  })
+
+  it('refetches the lists on screen but only marks the similar games', async () => {
+    await observeAll(['games', 'gamesFeatured', 'similarGames'])
+
+    invalidateGameLists(queryClient)
+
+    expect(fetched).toEqual({ games: 2, gamesFeatured: 2, similarGames: 1 })
+    expect(isStale('similarGames')).toBe(true)
+  })
+
+  it('only marks every list when asked not to refetch', async () => {
+    await observeAll(['games', 'comingSoon'])
+
+    invalidateGameLists(queryClient, { refetch: false })
+
+    expect(fetched).toEqual({ games: 1, comingSoon: 1 })
+    expect(isStale('games')).toBe(true)
+    expect(isStale('comingSoon')).toBe(true)
   })
 })

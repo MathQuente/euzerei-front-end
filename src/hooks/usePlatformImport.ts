@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '../constants/messages'
 import type { ImportStatusResponse } from '../types/import'
 import { notify } from '../utils/notify'
+import { invalidateGameLists } from './invalidateGameLists'
 import { invalidateUserGames } from './invalidateUserGames'
 import { useAuth } from './useAuth'
 
@@ -69,7 +70,7 @@ export const usePlatformImport = <TResult>(
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['userProfile', userId] })
       invalidateUserGames(queryClient, userId)
-      queryClient.invalidateQueries({ queryKey: ['games'] })
+      invalidateGameLists(queryClient)
       queryClient.invalidateQueries({ queryKey: ['gamePlatforms', userId] })
       queryClient.invalidateQueries({ queryKey: ['gameHours', userId] })
       queryClient.invalidateQueries({ queryKey: ['gameStats', userId] })
@@ -94,7 +95,7 @@ export const usePlatformImport = <TResult>(
   const refreshAfterImport = () => {
     invalidateUserGames(queryClient, userId)
     queryClient.invalidateQueries({ queryKey: ['userProfile', userId] })
-    queryClient.invalidateQueries({ queryKey: ['games'] })
+    invalidateGameLists(queryClient)
     queryClient.invalidateQueries({ queryKey: ['gamePlatforms', userId] })
     queryClient.invalidateQueries({
       queryKey: ['completionSuggestions', userId],

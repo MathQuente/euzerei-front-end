@@ -3,8 +3,8 @@ import { BackButton } from '../components/backButton'
 import { GameGridSkeleton } from '../components/gameGridSkeleton'
 import { GameListPage } from '../components/gameListPage'
 import { StatusMessage } from '../components/statusMessage'
+import { useComingSoon } from '../hooks/useComingSoon'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { useGames } from '../hooks/useGames'
 import type { SortField, SortOrder } from '../interfaces/games'
 import { parsePage } from '../utils/parsePage'
 
@@ -38,7 +38,13 @@ export function ComingSoonPage() {
   })
 
   const LIMIT = 48
-  const { ComingSoon } = useGames(page, search, sortField, sortOrder, LIMIT)
+  const { ComingSoon } = useComingSoon({
+    page,
+    search,
+    sortBy: sortField,
+    sortOrder,
+    limit: LIMIT,
+  })
 
   if (!ComingSoon) {
     return (

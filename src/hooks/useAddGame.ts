@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '../constants/messages'
 import type { GameBase } from '../types/games'
 import { notify } from '../utils/notify'
+import { invalidateGameLists } from './invalidateGameLists'
 import { invalidateUserGames } from './invalidateUserGames'
 import { api } from './useApi'
 import { useAuth } from './useAuth'
@@ -24,7 +25,7 @@ export const useAddGame = (igdbId?: string) => {
       notify.failure(error, ERROR_MESSAGES.addGame)
     },
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['games'] })
+      invalidateGameLists(queryClient)
       invalidateUserGames(queryClient, userId)
       queryClient.invalidateQueries({
         queryKey: ['gamesStatus', userId, igdbId],
@@ -79,15 +80,11 @@ export const useAddGame = (igdbId?: string) => {
       notify.failure(err, ERROR_MESSAGES.removeGame)
     },
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['games'] })
+      invalidateGameLists(queryClient)
       queryClient.invalidateQueries({ queryKey: ['gamesStatus'] })
       queryClient.invalidateQueries({ queryKey: ['rating', userId, igdbId] })
       invalidateUserGames(queryClient, userId)
       queryClient.invalidateQueries({ queryKey: ['userProfile', userId] })
-      queryClient.invalidateQueries({ queryKey: ['gameSearch'] })
-      queryClient.invalidateQueries({ queryKey: ['comingSoon'] })
-      queryClient.invalidateQueries({ queryKey: ['gamesFeatured'] })
-      queryClient.invalidateQueries({ queryKey: ['similarGames'] })
     },
   })
 
@@ -127,11 +124,7 @@ export const useAddGame = (igdbId?: string) => {
       queryClient.invalidateQueries({ queryKey: ['gamesStatus'] })
       queryClient.invalidateQueries({ queryKey: ['rating', userId, igdbId] })
       queryClient.invalidateQueries({ queryKey: ['userProfile', userId] })
-      queryClient.invalidateQueries({ queryKey: ['games'] })
-      queryClient.invalidateQueries({ queryKey: ['gameSearch'] })
-      queryClient.invalidateQueries({ queryKey: ['comingSoon'] })
-      queryClient.invalidateQueries({ queryKey: ['gamesFeatured'] })
-      queryClient.invalidateQueries({ queryKey: ['similarGames'] })
+      invalidateGameLists(queryClient)
     },
   })
 
