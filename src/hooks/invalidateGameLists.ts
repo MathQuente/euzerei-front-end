@@ -18,8 +18,23 @@ const invalidateKeys = (
   }
 }
 
-export const invalidateGameLists = (queryClient: QueryClient) =>
-  invalidateKeys(queryClient, GAME_LIST_QUERY_KEYS)
+/**
+ * A biblioteca mudou: marca as listas como velhas e refaz as que estão na tela
+ * (o modal do jogo fica por cima delas). Com `refetch: false`, para campos que
+ * o card não mostra, só marca. "Jogos parecidos" mostra outros jogos, então
+ * nunca é refeita na hora.
+ */
+export const invalidateGameLists = (
+  queryClient: QueryClient,
+  { refetch = true }: { refetch?: boolean } = {}
+) => {
+  for (const key of GAME_LIST_QUERY_KEYS) {
+    queryClient.invalidateQueries({
+      queryKey: [key],
+      refetchType: refetch && key !== 'similarGames' ? 'active' : 'none',
+    })
+  }
+}
 
 // O relógio do aparelho pode estar adiantado: a primeira busca, feita no zero
 // dele, cai antes de o servidor virar o dia e devolve a lista de ontem. A

@@ -6,6 +6,7 @@ import type { LibraryPlatform } from '../types/platform'
 import type { CompletionSuggestion } from '../types/suggestion'
 import { getErrorMessage } from '../utils/getErrorMessage'
 import { notify } from '../utils/notify'
+import { invalidateGameLists } from './invalidateGameLists'
 import { invalidateUserGames } from './invalidateUserGames'
 import { api } from './useApi'
 import { useAuth } from './useAuth'
@@ -84,7 +85,7 @@ export const useCompletionSuggestions = (
         queryKey: ['gamePlatforms', userId, id],
       })
       queryClient.invalidateQueries({ queryKey: ['rating', userId, id] })
-      queryClient.invalidateQueries({ queryKey: ['games'] })
+      invalidateGameLists(queryClient)
       invalidateSuggestions()
     },
     [queryClient, userId, invalidateSuggestions]

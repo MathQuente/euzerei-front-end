@@ -7,6 +7,7 @@ import type {
   UserGamePlatformsResponse,
 } from '../types/platform'
 import { notify } from '../utils/notify'
+import { invalidateGameLists } from './invalidateGameLists'
 import { invalidateUserGames } from './invalidateUserGames'
 import { api } from './useApi'
 import { useAuth } from './useAuth'
@@ -28,6 +29,7 @@ export const useGamePlatforms = (igdbId: string, enabled: boolean) => {
     queryClient.setQueryData(queryKey, next)
     queryClient.invalidateQueries({ queryKey })
     invalidateUserGames(queryClient, userId)
+    invalidateGameLists(queryClient)
     queryClient.invalidateQueries({ queryKey: ['userProfile', userId] })
     queryClient.invalidateQueries({ queryKey: ['gameHours', userId, igdbId] })
     queryClient.invalidateQueries({

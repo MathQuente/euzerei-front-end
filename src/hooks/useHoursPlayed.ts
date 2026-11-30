@@ -51,7 +51,7 @@ export const useHoursPlayed = (igdbId: string) => {
       queryClient.invalidateQueries({ queryKey })
       invalidateUserGames(queryClient, userId)
       queryClient.invalidateQueries({ queryKey: ['userProfile', userId] })
-      invalidateGameLists(queryClient)
+      invalidateGameLists(queryClient, { refetch: false })
       notify.success(SUCCESS_MESSAGES.hoursSaved, {
         id: 'game-hours-feedback',
       })

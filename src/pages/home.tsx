@@ -11,6 +11,7 @@ import { sectionTitle } from '../components/homeComponents/styles'
 import { Welcome } from '../components/homeComponents/welcome'
 import { useAuth } from '../hooks/useAuth'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { useFeaturedGames } from '../hooks/useFeaturedGames'
 import { useGames } from '../hooks/useGames'
 import { useStartCelebration } from '../hooks/useStartCelebration'
 import { useUserGames } from '../hooks/useUserGames'
@@ -239,13 +240,11 @@ export function Home() {
   const { user } = useAuth()
   const isLogged = !!user?.id
 
-  const { GamesResponse, gamesFeatured, isLoadingFeatured } = useGames(
-    1,
-    '',
-    'rating',
-    'desc',
-    isLogged ? undefined : WALL_LIMIT
-  )
+  const { gamesFeatured, isLoadingFeatured } = useFeaturedGames()
+  // A lista só alimenta a parede de capas, que existe para quem não entrou.
+  const { GamesResponse } = useGames(1, '', 'rating', 'desc', WALL_LIMIT, {
+    enabled: !isLogged,
+  })
 
   const wallCovers = useMemo(() => {
     const games = [
