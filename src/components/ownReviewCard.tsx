@@ -12,7 +12,9 @@ import type { CommunityReview } from '../types/review'
 import { Button } from './button'
 import { CommunityReviewCard } from './communityReviewCard'
 import { ConfirmDialog } from './confirmDialog'
+import { HiddenReviewNotice } from './hiddenReviewNotice'
 import { OwnRatingEntry } from './ownRatingEntry'
+import { OwnReviewSection } from './ownReviewSection'
 import { ReviewEditor } from './reviewEditor'
 import { ReviewRequirement } from './reviewRequirement'
 import { StatusLink } from './statusMessage'
@@ -111,7 +113,7 @@ export function OwnReviewCard({
   if (!review) {
     if (blockedReason) {
       return (
-        <section aria-labelledby="own-review-title" className={editingPanel}>
+        <OwnReviewSection className={editingPanel}>
           <h2
             id="own-review-title"
             className="text-sm font-semibold text-white"
@@ -128,12 +130,12 @@ export function OwnReviewCard({
             inBacklog={inBacklog}
             onPicked={() => setEditing(true)}
           />
-        </section>
+        </OwnReviewSection>
       )
     }
 
     return (
-      <section aria-labelledby="own-review-title" className={editingPanel}>
+      <OwnReviewSection className={editingPanel}>
         <h2 id="own-review-title" className="text-sm font-semibold text-white">
           Sua nota e sua análise
         </h2>
@@ -147,7 +149,7 @@ export function OwnReviewCard({
           isSaving={isSaving}
           autoFocus={editing}
         />
-      </section>
+      </OwnReviewSection>
     )
   }
 
@@ -179,7 +181,7 @@ export function OwnReviewCard({
   }
 
   return (
-    <section aria-labelledby="own-review-title" className={editingPanel}>
+    <OwnReviewSection className={editingPanel}>
       <div className="flex items-center justify-between gap-3">
         <h2 id="own-review-title" className="text-sm font-semibold text-white">
           Sua nota e sua análise
@@ -208,6 +210,8 @@ export function OwnReviewCard({
 
       <OwnRatingEntry game={game} signedIn />
 
+      {review.hidden && <HiddenReviewNotice />}
+
       {editing ? (
         <ReviewEditor
           initialText={review.text}
@@ -229,6 +233,6 @@ export function OwnReviewCard({
         onConfirm={handleDelete}
         isLoading={isDeleting}
       />
-    </section>
+    </OwnReviewSection>
   )
 }

@@ -4,6 +4,7 @@ import { useReview } from '../hooks/useReview'
 import { useReviewPermission } from '../hooks/useReviewPermission'
 import type { GameCardData } from '../types/games'
 import { ConfirmDialog } from './confirmDialog'
+import { HiddenReviewNotice } from './hiddenReviewNotice'
 import { IconButton } from './iconButton'
 import { ReviewEditor } from './reviewEditor'
 import { ReviewMarkdown } from './reviewMarkdown'
@@ -93,6 +94,12 @@ export function ReviewSection({ game }: { game: GameCardData }) {
           </div>
         )}
       </div>
+
+      {review?.hidden && (
+        <div className="mb-3">
+          <HiddenReviewNotice />
+        </div>
+      )}
 
       {showEditor ? (
         <ReviewEditor

@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query'
 import {
   useMarkNotificationsRead,
   useNotificationList,
@@ -21,6 +22,13 @@ export function NotificationPanel({
 }: NotificationPanelProps) {
   const list = useNotificationList(userId, true)
   const markRead = useMarkNotificationsRead(userId)
+  const queryClient = useQueryClient()
+
+  // A moderação mudou a análise: o cache dela e da lista do jogo está velho.
+  const refreshReviews = () => {
+    queryClient.invalidateQueries({ queryKey: ['review', userId] })
+    queryClient.invalidateQueries({ queryKey: ['communityReviews'] })
+  }
 
   const items = list.data?.pages.flatMap(page => page.items) ?? []
   const rows = items.flatMap(item => {
@@ -70,8 +78,8 @@ export function NotificationPanel({
           <div className="px-6 py-8 text-center text-[13px] text-gray-400">
             <p className="font-semibold text-white">Nada por aqui ainda</p>
             <p>
-              Avisamos sobre lançamentos da sua lista de desejos, importações e
-              novos seguidores.
+              Avisamos sobre lançamentos da sua lista de desejos, importações,
+              novos seguidores e a moderação das suas análises.
             </p>
           </div>
         ) : (
@@ -83,6 +91,7 @@ export function NotificationPanel({
                 text={text}
                 onOpen={() => {
                   if (!item.read) markRead.mutate({ ids: [item.id] })
+                  if (item.type.startsWith('REVIEW_')) refreshReviews()
                   onNavigate()
                 }}
               />
