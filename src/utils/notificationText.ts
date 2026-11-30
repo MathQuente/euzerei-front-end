@@ -23,7 +23,8 @@ const STORES: Record<string, { from: string; card: string }> = {
   psn: { from: 'da PlayStation', card: 'plataforma-playstation' },
 }
 
-function releaseText(data: NotificationItem['data']): NotificationText | null {
+/** O jogo citado num aviso, com a capa só do host de imagens do IGDB. */
+function gameOf(data: NotificationItem['data']) {
   const { igdbId, name, slug, coverUrl } = data
   if (typeof igdbId !== 'number' || typeof name !== 'string') return null
   const cover =
@@ -31,11 +32,52 @@ function releaseText(data: NotificationItem['data']): NotificationText | null {
       ? coverUrl
       : undefined
   return {
+    name,
+    cover: cover ? { cover } : {},
+    ref: { igdbId, slug: typeof slug === 'string' ? slug : null },
+  }
+}
+
+function releaseText(data: NotificationItem['data']): NotificationText | null {
+  const game = gameOf(data)
+  if (!game) return null
+  return {
     // "Já saiu", e não "saiu hoje": o aviso pode ser lido dias depois.
-    title: `${name} já saiu`,
+    title: `${game.name} já saiu`,
     detail: 'Da sua lista de desejos',
-    ...(cover && { cover }),
-    to: gamePath({ igdbId, slug: typeof slug === 'string' ? slug : null }),
+    ...game.cover,
+    to: gamePath(game.ref),
+  }
+}
+
+const REVIEW_EVENTS: Record<string, string> = {
+  REVIEW_HIDDEN: 'foi ocultada',
+  REVIEW_REMOVED: 'foi removida',
+  REVIEW_RESTORED: 'voltou a aparecer',
+}
+
+const REASONS: Record<string, string> = {
+  OFFENSE: 'ofensa',
+  SPAM: 'spam',
+  SPOILER: 'spoiler',
+  OTHER: 'outro',
+}
+
+/** Id do cartão da própria análise na página de análises do jogo. */
+export const OWN_REVIEW_ANCHOR = 'sua-analise'
+
+function reviewText(item: NotificationItem): NotificationText | null {
+  const game = gameOf(item.data)
+  if (!game) return null
+  const reason =
+    item.type === 'REVIEW_RESTORED'
+      ? undefined
+      : REASONS[String(item.data.reason)]
+  return {
+    title: `Sua análise de ${game.name} ${REVIEW_EVENTS[item.type]}`,
+    ...(reason && { detail: `Motivo: ${reason}` }),
+    ...game.cover,
+    to: gamePath(game.ref, { reviews: true, hash: `#${OWN_REVIEW_ANCHOR}` }),
   }
 }
 
@@ -84,6 +126,10 @@ export function notificationText(
       }
     case 'WISHLIST_RELEASED':
       return releaseText(item.data)
+    case 'REVIEW_HIDDEN':
+    case 'REVIEW_REMOVED':
+    case 'REVIEW_RESTORED':
+      return reviewText(item)
     case 'NEW_FOLLOWER':
       if (!item.actor) return null
       return {

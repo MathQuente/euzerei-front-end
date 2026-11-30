@@ -310,3 +310,76 @@ for (const cover of ['carrega', 'falha'] as const) {
     await expect(page).toHaveURL(/\/games\/the-witcher-3$/)
   })
 }
+
+for (const from of ['/sobre', START]) {
+  test(`aviso de moderação leva à própria análise, saindo de ${from}`, async ({
+    page,
+  }) => {
+    await mockApi(page)
+    await page.route('**/api/users/gameStatus/**', route =>
+      route.fulfill({
+        status: 200,
+        json: { userGameStatus: { id: 1, status: 'PLAYED' } },
+      })
+    )
+    // A análise só aparece oculta depois do aviso: o clique tem de rebuscar.
+    let reads = 0
+    await page.route(`**/api/reviews/${IGDB_ID}`, route =>
+      route.fulfill({
+        status: 200,
+        json: {
+          review: {
+            text: 'Minha análise',
+            updatedAt: '2026-12-01T12:00:00.000Z',
+            hidden: from === START ? reads++ > 0 : true,
+          },
+        },
+      })
+    )
+    await page.route('**/api/notifications/unread-count', route =>
+      route.fulfill({ status: 200, json: { count: 1 } })
+    )
+    await page.route(
+      url => url.pathname === '/api/notifications',
+      route =>
+        route.fulfill({
+          status: 200,
+          json: {
+            items: [
+              {
+                id: 'e5555555-5555-4555-8555-555555555555',
+                type: 'REVIEW_HIDDEN',
+                createdAt: '2026-12-10T12:00:00.000Z',
+                read: false,
+                data: {
+                  igdbId: IGDB_ID,
+                  name: 'The Witcher 3',
+                  slug: null,
+                  coverUrl: null,
+                  reason: 'SPOILER',
+                },
+                actor: null,
+              },
+            ],
+            nextCursor: null,
+          },
+        })
+    )
+    await page.route('**/api/notifications/read', route =>
+      route.fulfill({ status: 204 })
+    )
+    await page.goto(from)
+    await bell(page).click()
+    const link = page.getByRole('link', { name: /foi ocultada/ })
+    await expect(link).toContainText('Motivo: spoiler')
+
+    await link.click()
+
+    await expect(page).toHaveURL(/\/games\/[^\/]+\/reviews#sua-analise$/)
+    const card = page.locator('#sua-analise')
+    await expect(card).toBeFocused()
+    await expect(card).toHaveCSS('animation-name', 'target-flash')
+    await expect(card).toContainText('Oculta pela moderação')
+    await expect(card).not.toHaveAttribute('data-flash')
+  })
+}

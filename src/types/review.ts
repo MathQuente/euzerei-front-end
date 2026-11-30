@@ -1,6 +1,8 @@
 export interface Review {
   text: string
   updatedAt: string
+  /** Ocultada pela moderação: só o autor a vê. */
+  hidden?: boolean
 }
 
 export interface GetReviewResponse {

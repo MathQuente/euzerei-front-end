@@ -109,8 +109,47 @@ describe('notificationText', () => {
     expect(text?.cover).toBeUndefined()
   })
 
+  const review = {
+    igdbId: 42,
+    name: 'Elden Ring',
+    slug: 'elden-ring',
+    coverUrl: null,
+  }
+  const to = '/games/elden-ring/reviews#sua-analise'
+
   it.each([
-    ['an unknown type', item('REVIEW_HIDDEN')],
+    ['REVIEW_HIDDEN', 'Sua análise de Elden Ring foi ocultada'],
+    ['REVIEW_REMOVED', 'Sua análise de Elden Ring foi removida'],
+  ])('explains %s with the reason', (type, title) => {
+    expect(
+      notificationText(item(type, { ...review, reason: 'SPOILER' }))
+    ).toEqual({ title, detail: 'Motivo: spoiler', to })
+  })
+
+  it.each([
+    ['OFFENSE', 'Motivo: ofensa'],
+    ['SPAM', 'Motivo: spam'],
+    ['OTHER', 'Motivo: outro'],
+    ['NEW_REASON', undefined],
+    [undefined, undefined],
+  ])('describes the reason %s as %s', (reason, detail) => {
+    expect(
+      notificationText(item('REVIEW_HIDDEN', { ...review, reason }))?.detail
+    ).toBe(detail)
+  })
+
+  it('says a review is back, without a reason', () => {
+    expect(
+      notificationText(item('REVIEW_RESTORED', { ...review, reason: 'SPAM' }))
+    ).toEqual({
+      title: 'Sua análise de Elden Ring voltou a aparecer',
+      to,
+    })
+  })
+
+  it.each([
+    ['an unknown type', item('SOMETHING_NEW')],
+    ['a moderation notice without a game', item('REVIEW_HIDDEN')],
     ['a release without a game', item('WISHLIST_RELEASED', { name: 'X' })],
     ['a release without a name', item('WISHLIST_RELEASED', { igdbId: 1 })],
     ['an unknown store', item('IMPORT_FAILED', { store: 'gog' })],

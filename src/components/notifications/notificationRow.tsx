@@ -1,4 +1,4 @@
-import { Download, Gamepad2, TriangleAlert } from 'lucide-react'
+import { Download, Flag, Gamepad2, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { focusRing } from '../../styles/focus'
@@ -33,8 +33,9 @@ function Thumb({ item, cover }: { item: NotificationItem; cover?: string }) {
       />
     )
   }
-  const Icon =
-    item.type === 'IMPORT_FAILED'
+  const Icon = item.type.startsWith('REVIEW_')
+    ? Flag
+    : item.type === 'IMPORT_FAILED'
       ? TriangleAlert
       : item.type === 'WISHLIST_RELEASED'
         ? Gamepad2

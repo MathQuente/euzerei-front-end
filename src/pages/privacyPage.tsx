@@ -7,7 +7,7 @@ const sections: LegalSection[] = [
       'Cadastro: e-mail e senha (guardada apenas em forma de hash) ou, se você entrar com Google ou Discord, os dados básicos que esses serviços informam.',
       'Perfil e uso: nome de usuário, foto, banner, biblioteca de jogos, horas jogadas, notas, análises e quem você segue.',
       'Histórico da biblioteca: registramos as mudanças de status, horas jogadas, zeradas e datas dos seus jogos, com o momento em que aconteceram.',
-      'Notificações: guardamos os avisos mostrados no app (como lançamentos de jogos da sua lista de desejos, importações concluídas e novos seguidores). Depois de 90 dias eles deixam de aparecer e são apagados automaticamente.',
+      'Notificações: guardamos os avisos mostrados no app (como lançamentos de jogos da sua lista de desejos, importações concluídas, novos seguidores e a moderação das suas análises). Depois de 90 dias eles deixam de aparecer e são apagados automaticamente.',
       'Integrações opcionais: ao vincular Steam, Xbox ou PlayStation, guardamos o identificador das contas e importamos sua biblioteca, horas e conquistas.',
       'Aceite: data e versão dos Termos que você aceitou ao criar a conta.',
       'Dados técnicos: cookies de sessão e registros de acesso necessários para segurança e limite de tentativas.',
