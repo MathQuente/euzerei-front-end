@@ -70,8 +70,49 @@ describe('notificationText', () => {
     })
   })
 
+  it('names a released wishlist game and links to its page', () => {
+    const cover =
+      'https://images.igdb.com/igdb/image/upload/t_cover_big/co1.jpg'
+
+    expect(
+      notificationText(
+        item('WISHLIST_RELEASED', {
+          igdbId: 42,
+          name: 'Hollow Knight: Silksong',
+          slug: 'hollow-knight-silksong',
+          coverUrl: cover,
+        })
+      )
+    ).toEqual({
+      title: 'Hollow Knight: Silksong já saiu',
+      detail: 'Da sua lista de desejos',
+      cover,
+      to: '/games/hollow-knight-silksong',
+    })
+  })
+
   it.each([
-    ['an unknown type', item('WISHLIST_RELEASED')],
+    ['no cover', null],
+    ['a cover from another host', 'https://example.test/x.jpg'],
+    ['a look-alike host', 'https://images.igdb.com.example.test/x.jpg'],
+  ])('uses the id when there is no slug and ignores %s', (_label, coverUrl) => {
+    const text = notificationText(
+      item('WISHLIST_RELEASED', {
+        igdbId: 42,
+        name: 'Jogo',
+        slug: null,
+        coverUrl,
+      })
+    )
+
+    expect(text?.to).toBe('/games/42')
+    expect(text?.cover).toBeUndefined()
+  })
+
+  it.each([
+    ['an unknown type', item('REVIEW_HIDDEN')],
+    ['a release without a game', item('WISHLIST_RELEASED', { name: 'X' })],
+    ['a release without a name', item('WISHLIST_RELEASED', { igdbId: 1 })],
     ['an unknown store', item('IMPORT_FAILED', { store: 'gog' })],
     ['a follower without actor', item('NEW_FOLLOWER')],
   ])('ignores %s', (_label, notification) => {

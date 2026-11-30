@@ -1,4 +1,5 @@
-import { Download, TriangleAlert } from 'lucide-react'
+import { Download, Gamepad2, TriangleAlert } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { focusRing } from '../../styles/focus'
 import type { NotificationItem } from '../../types/notification'
@@ -12,7 +13,18 @@ interface NotificationRowProps {
   onOpen: () => void
 }
 
-function Thumb({ item }: { item: NotificationItem }) {
+function Thumb({ item, cover }: { item: NotificationItem; cover?: string }) {
+  const [failed, setFailed] = useState(false)
+  if (cover && !failed) {
+    return (
+      <img
+        src={cover}
+        alt=""
+        onError={() => setFailed(true)}
+        className="h-[52px] w-10 rounded object-cover"
+      />
+    )
+  }
   if (item.actor) {
     return (
       <AvatarImage
@@ -21,7 +33,12 @@ function Thumb({ item }: { item: NotificationItem }) {
       />
     )
   }
-  const Icon = item.type === 'IMPORT_FAILED' ? TriangleAlert : Download
+  const Icon =
+    item.type === 'IMPORT_FAILED'
+      ? TriangleAlert
+      : item.type === 'WISHLIST_RELEASED'
+        ? Gamepad2
+        : Download
   return (
     <span className="grid size-10 place-items-center rounded-lg bg-dark-bg-lighter text-primary-link">
       <Icon className="size-5" aria-hidden="true" />
@@ -37,7 +54,7 @@ export function NotificationRow({ item, text, onOpen }: NotificationRowProps) {
         onClick={onOpen}
         className={`grid grid-cols-[2.5rem_1fr_0.5rem] items-center gap-3 px-4 py-3 transition-colors hover:bg-dark-bg-lighter ${focusRing} focus-visible:-outline-offset-2`}
       >
-        <Thumb item={item} />
+        <Thumb item={item} cover={text.cover} />
         <span className="min-w-0">
           <span
             className={`block break-words text-[13px] leading-snug ${
@@ -47,6 +64,7 @@ export function NotificationRow({ item, text, onOpen }: NotificationRowProps) {
             {text.title}
           </span>
           <span className="mt-0.5 block text-xs text-gray-500">
+            {text.detail && `${text.detail} · `}
             {formatWhen(Date.parse(item.createdAt))}
           </span>
         </span>

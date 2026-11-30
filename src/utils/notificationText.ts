@@ -1,11 +1,18 @@
 import type { NotificationItem } from '../types/notification'
+import { gamePath } from './gamePath'
 import { handleLabel } from './handleLabel'
 import { userPath } from './userPath'
 
 export interface NotificationText {
   title: string
   to: string
+  /** Linha curta junto da data. */
+  detail?: string
+  /** Capa do jogo, só do host de imagens do IGDB. */
+  cover?: string
 }
+
+const COVER_PREFIX = 'https://images.igdb.com/'
 
 const IMPORT_PATH = '/configuracoes/importar'
 
@@ -14,6 +21,22 @@ const STORES: Record<string, { from: string; card: string }> = {
   steam: { from: 'da Steam', card: 'plataforma-steam' },
   xbox: { from: 'do Xbox', card: 'plataforma-xbox' },
   psn: { from: 'da PlayStation', card: 'plataforma-playstation' },
+}
+
+function releaseText(data: NotificationItem['data']): NotificationText | null {
+  const { igdbId, name, slug, coverUrl } = data
+  if (typeof igdbId !== 'number' || typeof name !== 'string') return null
+  const cover =
+    typeof coverUrl === 'string' && coverUrl.startsWith(COVER_PREFIX)
+      ? coverUrl
+      : undefined
+  return {
+    // "Já saiu", e não "saiu hoje": o aviso pode ser lido dias depois.
+    title: `${name} já saiu`,
+    detail: 'Da sua lista de desejos',
+    ...(cover && { cover }),
+    to: gamePath({ igdbId, slug: typeof slug === 'string' ? slug : null }),
+  }
 }
 
 function countOf(value: unknown): number {
@@ -59,6 +82,8 @@ export function notificationText(
         title: `A importação ${store.from} falhou`,
         to: `${IMPORT_PATH}#${store.card}`,
       }
+    case 'WISHLIST_RELEASED':
+      return releaseText(item.data)
     case 'NEW_FOLLOWER':
       if (!item.actor) return null
       return {
