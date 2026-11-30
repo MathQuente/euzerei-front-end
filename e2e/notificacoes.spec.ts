@@ -244,3 +244,69 @@ test('com redução de movimento o destaque é fixo e também some', async ({
   await expect(card).not.toHaveAttribute('data-flash')
   await expect(card).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
 })
+
+const COVER = 'https://images.igdb.com/igdb/image/upload/t_cover_big/zz.jpg'
+const PIXEL =
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
+
+for (const cover of ['carrega', 'falha'] as const) {
+  test(`aviso de lançamento leva à página do jogo, quando a capa ${cover}`, async ({
+    page,
+  }) => {
+    await mockApi(page)
+    await page.route(COVER, route =>
+      cover === 'carrega'
+        ? route.fulfill({
+            status: 200,
+            contentType: 'image/png',
+            body: Buffer.from(PIXEL, 'base64'),
+          })
+        : route.fulfill({ status: 404 })
+    )
+    await page.route('**/api/notifications/unread-count', route =>
+      route.fulfill({ status: 200, json: { count: 1 } })
+    )
+    await page.route(
+      url => url.pathname === '/api/notifications',
+      route =>
+        route.fulfill({
+          status: 200,
+          json: {
+            items: [
+              {
+                id: 'd4444444-4444-4444-8444-444444444444',
+                type: 'WISHLIST_RELEASED',
+                createdAt: '2026-12-10T03:05:00.000Z',
+                read: false,
+                data: {
+                  igdbId: IGDB_ID,
+                  name: 'The Witcher 3',
+                  slug: 'the-witcher-3',
+                  coverUrl: COVER,
+                },
+                actor: null,
+              },
+            ],
+            nextCursor: null,
+          },
+        })
+    )
+    await page.route('**/api/notifications/read', route =>
+      route.fulfill({ status: 204 })
+    )
+    await page.goto('/sobre')
+    await bell(page).click()
+    const link = page.getByRole('link', { name: /The Witcher 3 já saiu/ })
+
+    await expect(link).toContainText('Da sua lista de desejos')
+    if (cover === 'carrega') {
+      await expect(link.locator('img')).toHaveAttribute('src', COVER)
+    } else {
+      await expect(link.locator('img')).toHaveCount(0)
+      await expect(link.locator('svg')).toBeVisible()
+    }
+    await link.click()
+
+    await expect(page).toHaveURL(/\/games\/the-witcher-3$/)
+  })
+}

@@ -69,7 +69,10 @@ export function NotificationPanel({
         ) : rows.length === 0 ? (
           <div className="px-6 py-8 text-center text-[13px] text-gray-400">
             <p className="font-semibold text-white">Nada por aqui ainda</p>
-            <p>Avisamos sobre suas importações e novos seguidores.</p>
+            <p>
+              Avisamos sobre lançamentos da sua lista de desejos, importações e
+              novos seguidores.
+            </p>
           </div>
         ) : (
           <ul>
