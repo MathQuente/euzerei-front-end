@@ -32,6 +32,7 @@ export const SUCCESS_MESSAGES = {
 } as const
 
 export const ERROR_MESSAGES = {
+  markNotificationsRead: cannot('marcar como lidas'),
   unexpected: 'Algo deu errado. Tente de novo.',
   signIn: 'Não foi possível entrar. Confira o email e a senha.',
   signInFailed: cannot('entrar'),

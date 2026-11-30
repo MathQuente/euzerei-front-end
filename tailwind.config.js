@@ -32,6 +32,11 @@ export default {
         'cursor-blink': {
           '50%': { opacity: '0' },
         },
+        // duas piscadas lentas em 2,4 s
+        'target-flash': {
+          '0%, 100%': { backgroundColor: 'transparent' },
+          '50%': { backgroundColor: 'rgb(122 56 202 / 0.35)' },
+        },
         'swap-in': {
           from: { opacity: '0', transform: 'translateY(6px)' },
           to: { opacity: '1', transform: 'none' },
@@ -41,6 +46,7 @@ export default {
         'wall-slide': 'wall-slide 90s linear infinite',
         'cursor-blink': 'cursor-blink 1s steps(2, jump-none) infinite',
         'swap-in': 'swap-in 250ms ease-out',
+        'target-flash': 'target-flash 1200ms ease-in-out 2',
       },
       colors: {
         primary: {

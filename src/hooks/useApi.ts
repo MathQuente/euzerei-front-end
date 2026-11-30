@@ -15,6 +15,11 @@ import type {
 } from '../types/games'
 import type { StartImportResponse } from '../types/import'
 import type {
+  MarkReadPayload,
+  NotificationPage,
+  UnreadCountResponse,
+} from '../types/notification'
+import type {
   LibraryPlatform,
   PlatformConsole,
   UserGamePlatformPatch,
@@ -372,6 +377,22 @@ export const api = {
       {}
     )
     return response
+  },
+  getUnreadNotificationCount: async () => {
+    const response = await http.get<UnreadCountResponse>(
+      '/notifications/unread-count',
+      {}
+    )
+    return response.data
+  },
+  getNotifications: async (cursor?: string) => {
+    const response = await http.get<NotificationPage>('/notifications', {
+      params: { cursor },
+    })
+    return response.data
+  },
+  markNotificationsRead: async (payload: MarkReadPayload) => {
+    await http.post('/notifications/read', payload, {})
   },
   getFollowStatus: async (userId: string) => {
     const response = await http.get<IsFollowingResponse>(

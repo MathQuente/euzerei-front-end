@@ -10,6 +10,15 @@ function isEditing(el: Element | null) {
   )
 }
 
+/** O `#` da URL já recebeu o foco: o título não o toma de volta. */
+function isHashTarget(el: Element | null) {
+  return Boolean(el?.id) && window.location.hash === `#${el?.id}`
+}
+
+function keepsFocus(el: Element | null) {
+  return isEditing(el) || isHashTarget(el)
+}
+
 function focusTarget(el: HTMLElement) {
   if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
   el.focus({ preventScroll: true })
@@ -37,10 +46,10 @@ export function useFocusOnRouteChange() {
     if (isCanonicalReplace(navigationType, state)) return
     let retry = 0
     const first = requestAnimationFrame(() => {
-      if (isEditing(document.activeElement)) return
+      if (keepsFocus(document.activeElement)) return
       if (!focusMainHeading(false)) {
         retry = window.setTimeout(() => {
-          if (!isEditing(document.activeElement)) focusMainHeading(true)
+          if (!keepsFocus(document.activeElement)) focusMainHeading(true)
         }, 400)
       }
     })

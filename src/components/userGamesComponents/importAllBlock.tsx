@@ -1,5 +1,7 @@
 import { RefreshCw } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
+import { useFocusHashTarget } from '../../hooks/useFocusHashTarget'
+import { focusRing } from '../../styles/focus'
 import type { ImportStatusResponse } from '../../types/import'
 import { formatWhen } from '../../utils/formatWhen'
 import { Button } from '../button'
@@ -42,6 +44,7 @@ function formatCooldown(ms: number) {
 }
 
 export function ImportAllBlock({ sources }: { sources: ImportSource[] }) {
+  useFocusHashTarget()
   const [starting, setStarting] = useState(false)
   const [startingIds, setStartingIds] = useState<string[]>([])
   const [now, setNow] = useState(() => Date.now())
@@ -159,7 +162,9 @@ export function ImportAllBlock({ sources }: { sources: ImportSource[] }) {
             return (
               <li
                 key={source.id}
-                className="flex flex-col border-t border-dark-border px-4 py-2 first:border-t-0 last:pb-4 sm:px-5"
+                id={source.id}
+                tabIndex={-1}
+                className={`flex flex-col border-t border-dark-border px-4 py-2 first:border-t-0 last:pb-4 data-[flash]:animate-target-flash motion-reduce:data-[flash]:animate-none motion-reduce:data-[flash]:bg-primary/20 sm:px-5 ${focusRing} focus-visible:-outline-offset-2`}
               >
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                   <StoreTile store={source.store} size="lg" />

@@ -5,6 +5,7 @@ import { notify } from '../utils/notify'
 import { invalidateGameLists } from './invalidateGameLists'
 import { invalidateUserGames } from './invalidateUserGames'
 import { useAuth } from './useAuth'
+import { notificationsKey } from './useNotifications'
 
 const POLLING_STATUSES = ['waiting', 'active', 'delayed']
 
@@ -93,6 +94,7 @@ export const usePlatformImport = <TResult>(
   })
 
   const refreshAfterImport = () => {
+    queryClient.invalidateQueries({ queryKey: notificationsKey(userId) })
     invalidateUserGames(queryClient, userId)
     queryClient.invalidateQueries({ queryKey: ['userProfile', userId] })
     invalidateGameLists(queryClient)
