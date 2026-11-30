@@ -6,6 +6,7 @@ import { api } from '../hooks/useApi'
 import { useAuth } from '../hooks/useAuth'
 import { focusRing } from '../styles/focus'
 import { buttonClasses } from './button'
+import { NotificationBell } from './notifications/notificationBell'
 import { SearchBar } from './searchBar'
 
 const navFocus = `${focusRing} rounded-sm`
@@ -93,16 +94,19 @@ export function SideBar() {
             <img src={logo} alt="EuZerei" className="h-7 w-auto" />
           </div>
         </Link>
-        <button
-          ref={menuButtonRef}
-          className={`-mr-1.5 flex size-11 items-center justify-center text-gray-400 hover:text-white transition-colors ${navFocus}`}
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          type="button"
-          title="Abrir menu"
-          aria-label="Abrir menu"
-        >
-          <Menu size={22} />
-        </button>
+        <div className="flex items-center gap-1">
+          {user?.id && <NotificationBell userId={user.id} />}
+          <button
+            ref={menuButtonRef}
+            className={`-mr-1.5 flex size-11 items-center justify-center text-gray-400 hover:text-white transition-colors ${navFocus}`}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            type="button"
+            title="Abrir menu"
+            aria-label="Abrir menu"
+          >
+            <Menu size={22} />
+          </button>
+        </div>
       </div>
 
       {mobileMenuOpen && (
@@ -236,6 +240,7 @@ export function SideBar() {
             <NavLink to="/games" end className={desktopNavLinkClass}>
               Jogos
             </NavLink>
+            {user?.id && <NotificationBell userId={user.id} />}
             <button
               type="button"
               onClick={handleLogout}

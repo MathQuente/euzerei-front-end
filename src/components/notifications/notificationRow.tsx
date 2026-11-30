@@ -1,0 +1,63 @@
+import { Download, TriangleAlert } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { focusRing } from '../../styles/focus'
+import type { NotificationItem } from '../../types/notification'
+import { formatWhen } from '../../utils/formatWhen'
+import type { NotificationText } from '../../utils/notificationText'
+import AvatarImage from '../avatarImage'
+
+interface NotificationRowProps {
+  item: NotificationItem
+  text: NotificationText
+  onOpen: () => void
+}
+
+function Thumb({ item }: { item: NotificationItem }) {
+  if (item.actor) {
+    return (
+      <AvatarImage
+        src={item.actor.profilePicture}
+        className="size-10 rounded-full object-cover"
+      />
+    )
+  }
+  const Icon = item.type === 'IMPORT_FAILED' ? TriangleAlert : Download
+  return (
+    <span className="grid size-10 place-items-center rounded-lg bg-dark-bg-lighter text-primary-link">
+      <Icon className="size-5" aria-hidden="true" />
+    </span>
+  )
+}
+
+export function NotificationRow({ item, text, onOpen }: NotificationRowProps) {
+  return (
+    <li className="border-b border-dark-border last:border-b-0">
+      <Link
+        to={text.to}
+        onClick={onOpen}
+        className={`grid grid-cols-[2.5rem_1fr_0.5rem] items-center gap-3 px-4 py-3 transition-colors hover:bg-dark-bg-lighter ${focusRing} focus-visible:-outline-offset-2`}
+      >
+        <Thumb item={item} />
+        <span className="min-w-0">
+          <span
+            className={`block break-words text-[13px] leading-snug ${
+              item.read ? 'text-gray-400' : 'font-semibold text-white'
+            }`}
+          >
+            {text.title}
+          </span>
+          <span className="mt-0.5 block text-xs text-gray-500">
+            {formatWhen(Date.parse(item.createdAt))}
+          </span>
+        </span>
+        {item.read ? (
+          <span />
+        ) : (
+          <span className="size-2 rounded-full bg-primary-light">
+            <span className="sr-only">Não lida</span>
+          </span>
+        )}
+      </Link>
+    </li>
+  )
+}

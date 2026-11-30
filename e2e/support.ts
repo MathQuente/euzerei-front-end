@@ -119,6 +119,9 @@ export async function mockApi(
           json: { status: 'unauthorized', message: 'Unauthorized' },
         })
   )
+  await page.route('**/api/notifications/unread-count', route =>
+    route.fulfill({ status: 200, json: { count: 0 } })
+  )
   await page.route(`**/api/games/${IGDB_ID}`, route =>
     route.fulfill({ status: 200, json: { game: GAME, relatedGames: [] } })
   )
