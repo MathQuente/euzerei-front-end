@@ -6,6 +6,7 @@ const sections: LegalSection[] = [
     paragraphs: [
       'Cadastro: e-mail e senha (guardada apenas em forma de hash) ou, se você entrar com Google ou Discord, os dados básicos que esses serviços informam.',
       'Perfil e uso: nome de usuário, foto, banner, biblioteca de jogos, horas jogadas, notas, análises e quem você segue.',
+      'Histórico da biblioteca: registramos as mudanças de status, horas jogadas, zeradas e datas dos seus jogos, com o momento em que aconteceram.',
       'Integrações opcionais: ao vincular Steam, Xbox ou PlayStation, guardamos o identificador das contas e importamos sua biblioteca, horas e conquistas.',
       'Aceite: data e versão dos Termos que você aceitou ao criar a conta.',
       'Dados técnicos: cookies de sessão e registros de acesso necessários para segurança e limite de tentativas.',
@@ -14,7 +15,7 @@ const sections: LegalSection[] = [
   {
     heading: '2. Para que usamos',
     paragraphs: [
-      'Para criar e manter sua conta, mostrar sua biblioteca e seu perfil, enviar e-mails de verificação e de redefinição de senha e proteger o serviço contra abuso. Tratamos esses dados para executar o serviço que você pediu ao criar a conta e, nas integrações opcionais (Steam, Xbox e PlayStation), com o seu consentimento ao vinculá-las.',
+      'Para criar e manter sua conta, mostrar sua biblioteca e seu perfil, enviar e-mails de verificação e de redefinição de senha, montar retrospectivas do que você jogou e proteger o serviço contra abuso. Tratamos esses dados para executar o serviço que você pediu ao criar a conta e, nas integrações opcionais (Steam, Xbox e PlayStation), com o seu consentimento ao vinculá-las.',
     ],
   },
   {
@@ -26,7 +27,7 @@ const sections: LegalSection[] = [
   {
     heading: '4. Com quem compartilhamos',
     paragraphs: [
-      'Usamos prestadores para operar o serviço: IGDB/Twitch (dados de jogos), Cloudinary (imagens), SendGrid (e-mails), Google e Discord (login), Steam, OpenXBL e PlayStation (importação) e o provedor de hospedagem. Os servidores e parte desses prestadores podem ficar fora do Brasil, então seus dados podem ser transferidos para outros países.',
+      'Usamos prestadores para operar o serviço: IGDB/Twitch (dados de jogos), Cloudinary (imagens), Brevo (e-mails), Google e Discord (login), Steam, OpenXBL e PlayStation (importação) e o provedor de hospedagem. Os servidores e parte desses prestadores podem ficar fora do Brasil, então seus dados podem ser transferidos para outros países.',
     ],
   },
   {
@@ -53,7 +54,7 @@ export function PrivacyPage() {
   return (
     <LegalPage
       title="Política de privacidade"
-      updatedAt="11 de novembro de 2026"
+      updatedAt="30 de novembro de 2026"
       sections={sections}
     />
   )
