@@ -490,8 +490,9 @@ export const api = {
       '/users/image-upload-signature'
     )
 
-    // Cloudinary rejects any field that is not signed, so these are exactly
-    // the signed ones plus api_key and signature.
+    // Cloudinary rejects any field that is not signed, and a signed field that
+    // is not posted, so these are exactly the signed ones plus api_key and
+    // signature.
     const formData = new FormData()
     formData.append('file', file)
     formData.append('api_key', signed.apiKey)
@@ -499,6 +500,9 @@ export const api = {
     formData.append('folder', signed.folder)
     formData.append('public_id', signed.publicId)
     formData.append('allowed_formats', signed.allowedFormats)
+    if (signed.transformation) {
+      formData.append('transformation', signed.transformation)
+    }
     formData.append('upload_preset', signed.uploadPreset)
     formData.append('signature', signed.signature)
 
