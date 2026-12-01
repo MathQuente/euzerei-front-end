@@ -106,6 +106,8 @@ export interface ImageUploadSignature {
   folder: string
   publicId: string
   allowedFormats: string
+  // Optional so a front deployed before the backend keeps working.
+  transformation?: string
   uploadPreset: string
   signature: string
 }

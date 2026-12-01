@@ -48,6 +48,25 @@ describe('api.uploadFile', () => {
     expect(form.get('upload_preset')).toBe('signed_preset')
   })
 
+  it('also posts the signed transformation when the backend sends one', async () => {
+    vi.spyOn(axios.Axios.prototype, 'request').mockResolvedValue({
+      data: {
+        ...signed,
+        transformation: 'c_limit,w_2048,h_2048/fl_force_strip',
+      },
+    })
+    const cloudinary = vi.spyOn(axios, 'post').mockResolvedValue({
+      data: { secure_url: 'https://res.cloudinary.com/x.png' },
+    })
+
+    await api.uploadFile(file)
+
+    const form = cloudinary.mock.calls[0][1] as FormData
+    expect(form.get('transformation')).toBe(
+      'c_limit,w_2048,h_2048/fl_force_strip'
+    )
+  })
+
   it('turns a Cloudinary 400 into ImageRejectedError', async () => {
     vi.spyOn(axios.Axios.prototype, 'request').mockResolvedValue({
       data: signed,
