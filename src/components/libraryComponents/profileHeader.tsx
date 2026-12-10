@@ -115,11 +115,13 @@ export function ProfileHeader({
       </div>
 
       <div className="flex flex-wrap items-start gap-x-4 gap-y-1 px-4 pb-2 sm:flex-nowrap sm:gap-x-5 sm:px-6">
-        <AvatarImage
-          src={profilePicture}
-          alt={`Foto de perfil de ${userName}`}
-          className="relative -mt-11 size-20 flex-none rounded-full border-4 border-dark-bg bg-dark-bg object-cover sm:-mt-[3.25rem] sm:size-24"
-        />
+        <div className="season-avatar relative -mt-11 flex-none sm:-mt-[3.25rem]">
+          <AvatarImage
+            src={profilePicture}
+            alt={`Foto de perfil de ${userName}`}
+            className="block size-20 rounded-full border-4 border-dark-bg bg-dark-bg object-cover sm:size-24"
+          />
+        </div>
 
         <div className="flex min-w-0 flex-1 basis-40 flex-wrap items-center gap-x-4 gap-y-0 pt-1">
           {hasStoreAccounts(stores) ? (

@@ -163,7 +163,10 @@ export function CoverRow<T extends GameCardData>({
 
       <div
         ref={emblaRef}
-        className={twMerge('-my-1 overflow-hidden py-1', edgeClassName)}
+        className={twMerge(
+          'season-room-carousel -my-1 overflow-hidden py-1',
+          edgeClassName
+        )}
       >
         <ul className="flex touch-pan-y">
           {Array.from({ length: copies }, (_, copy) => copy).flatMap(copy =>

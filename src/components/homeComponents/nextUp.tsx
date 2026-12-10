@@ -47,89 +47,91 @@ function Suggestion({
   }
 
   return (
-    <article className="relative isolate overflow-hidden rounded-2xl border border-dark-border bg-dark-bg-darker [container-type:inline-size]">
-      <div
-        aria-hidden="true"
-        className="absolute -inset-8 -z-10 opacity-35 blur-3xl transition-[background] duration-500"
-        style={backdrop}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-dark-bg-darker/35 to-dark-bg-darker/85"
-      />
-      <div className="flex flex-col gap-3 p-3 [@container(min-width:24rem)]:flex-row [@container(min-width:24rem)]:items-end [@container(min-width:24rem)]:gap-4">
+    <div className="season-panel h-full">
+      <article className="relative isolate h-full overflow-hidden rounded-2xl border border-dark-border bg-dark-bg-darker [container-type:inline-size]">
         <div
-          className={`relative w-36 flex-none rounded-lg shadow-2xl shadow-black/60 [@container(min-width:24rem)]:w-36 [@container(min-width:36rem)]:w-40 ${
-            leaving ? 'next-up-out' : entering ? 'next-up-cover-in' : ''
-          }`}
-        >
-          <Link
-            to={gamePath(game)}
-            aria-label={game.name}
-            className={coverLink}
+          aria-hidden="true"
+          className="absolute -inset-8 -z-10 opacity-35 blur-3xl transition-[background] duration-500"
+          style={backdrop}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-dark-bg-darker/35 to-dark-bg-darker/85"
+        />
+        <div className="flex flex-col gap-3 p-3 [@container(min-width:24rem)]:flex-row [@container(min-width:24rem)]:items-end [@container(min-width:24rem)]:gap-4">
+          <div
+            className={`relative w-36 flex-none rounded-lg shadow-2xl shadow-black/60 [@container(min-width:24rem)]:w-36 [@container(min-width:36rem)]:w-40 ${
+              leaving ? 'next-up-out' : entering ? 'next-up-cover-in' : ''
+            }`}
           >
-            <GameCard game={game} size="medium" interactive={false} />
-          </Link>
-          {celebrating && (
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-lg"
+            <Link
+              to={gamePath(game)}
+              aria-label={game.name}
+              className={coverLink}
             >
-              <span className="follow-ring" />
-            </span>
-          )}
-        </div>
-        <div
-          className={`min-w-0 ${leaving ? 'next-up-out' : entering ? 'next-up-in' : ''}`}
-        >
-          {(celebrating || message) && (
-            <p
-              className={`mt-1 text-sm ${celebrating ? 'text-green-400' : 'text-gray-400'}`}
-            >
-              {celebrating ? 'Movido para Jogando agora' : message}
-            </p>
-          )}
-          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-0">
-            <StartPlayingButton
-              key={game.igdbId}
-              igdbId={game.igdbId}
-              inLibrary={inLibrary}
-              celebrating={celebrating}
-              onStarted={() => onStarted(game)}
-            />
-            {onAnother ? (
-              <button
-                type="button"
-                onClick={onAnother}
-                disabled={celebrating}
-                className={`group inline-flex min-h-9 items-center gap-1.5 px-1 text-sm ${textLink} disabled:opacity-50`}
+              <GameCard game={game} size="medium" interactive={false} />
+            </Link>
+            {celebrating && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-lg"
               >
-                <RefreshCw
-                  className="size-4 transition-transform duration-500 group-hover:rotate-180 motion-reduce:transition-none"
-                  aria-hidden="true"
-                />
-                Outra sugestão
-              </button>
-            ) : (
-              !inLibrary && (
-                <Link to="/games" className={textLink}>
-                  Explorar jogos
-                </Link>
-              )
-            )}
-            {showRoulette && !celebrating && (
-              <Link
-                to="/roleta"
-                className={`inline-flex min-h-9 items-center gap-0.5 px-1 text-sm ${textLink}`}
-              >
-                Sortear na roleta
-                <ChevronRight className="size-4" aria-hidden="true" />
-              </Link>
+                <span className="follow-ring" />
+              </span>
             )}
           </div>
+          <div
+            className={`min-w-0 ${leaving ? 'next-up-out' : entering ? 'next-up-in' : ''}`}
+          >
+            {(celebrating || message) && (
+              <p
+                className={`mt-1 text-sm ${celebrating ? 'text-green-400' : 'text-gray-400'}`}
+              >
+                {celebrating ? 'Movido para Jogando agora' : message}
+              </p>
+            )}
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-0">
+              <StartPlayingButton
+                key={game.igdbId}
+                igdbId={game.igdbId}
+                inLibrary={inLibrary}
+                celebrating={celebrating}
+                onStarted={() => onStarted(game)}
+              />
+              {onAnother ? (
+                <button
+                  type="button"
+                  onClick={onAnother}
+                  disabled={celebrating}
+                  className={`group inline-flex min-h-9 items-center gap-1.5 px-1 text-sm ${textLink} disabled:opacity-50`}
+                >
+                  <RefreshCw
+                    className="size-4 transition-transform duration-500 group-hover:rotate-180 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  />
+                  Outra sugestão
+                </button>
+              ) : (
+                !inLibrary && (
+                  <Link to="/games" className={textLink}>
+                    Explorar jogos
+                  </Link>
+                )
+              )}
+              {showRoulette && !celebrating && (
+                <Link
+                  to="/roleta"
+                  className={`inline-flex min-h-9 items-center gap-0.5 px-1 text-sm ${textLink}`}
+                >
+                  Sortear na roleta
+                  <ChevronRight className="size-4" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </div>
   )
 }
 

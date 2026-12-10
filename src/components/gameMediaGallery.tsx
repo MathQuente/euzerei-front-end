@@ -152,7 +152,7 @@ export function GameMediaGallery({
   if (screenshots.length === 0 && videos.length === 0) return null
 
   return (
-    <div className="bg-dark-bg-light border border-dark-border rounded-lg p-5 flex flex-col gap-5">
+    <div className="season-panel bg-dark-bg-light border border-dark-border rounded-lg p-5 flex flex-col gap-5">
       {videos.length > 0 && (
         <div>
           <SectionHeading className="mb-3">Trailers</SectionHeading>

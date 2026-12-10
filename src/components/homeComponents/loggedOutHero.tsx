@@ -14,7 +14,7 @@ const LEGEND = [
 export function LoggedOutHero({ covers }: { covers: string[] }) {
   return (
     <section className="relative -mx-4 -mt-4 overflow-hidden sm:-mx-6 md:-mt-6 lg:-mx-10 2xl:-mx-16">
-      <div className="px-4 pb-8 pt-8 sm:px-6 lg:absolute lg:bottom-10 lg:left-10 lg:z-10 lg:w-[31rem] lg:rounded-lg lg:border lg:border-dark-border lg:bg-dark-bg lg:p-8 2xl:left-16">
+      <div className="season-panel px-4 pb-8 pt-8 sm:px-6 lg:absolute lg:bottom-10 lg:left-10 lg:z-10 lg:w-[31rem] lg:rounded-lg lg:border lg:border-dark-border lg:bg-dark-bg lg:p-8 2xl:left-16">
         <h1 className="min-w-0 text-balance break-words font-display text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-white sm:text-4xl lg:text-[2.6rem]">
           Sua biblioteca de jogos, do jeito que você joga.
         </h1>

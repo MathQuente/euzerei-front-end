@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useSeason } from '../../contexts/season/seasonContext'
 import { focusRing } from '../../styles/focus'
 import { periodGreeting, statusLine } from '../../utils/greeting'
 
@@ -14,7 +15,10 @@ export function Greeting({
   playing: number
   backlog: number
 }) {
-  const hello = periodGreeting(new Date().getHours())
+  const { season, enabled } = useSeason()
+  const festive = enabled ? season : null
+  const hello = festive?.greeting ?? periodGreeting(new Date().getHours())
+  const festiveLine = festive?.line(new Date())
   const line = statusLine(playing, backlog)
   const trimmed = name?.trim()
 
@@ -58,6 +62,11 @@ export function Greeting({
               )}
             </>
           )}
+        </p>
+      )}
+      {festiveLine && (
+        <p className="mt-1 text-sm font-semibold text-primary-link">
+          {festiveLine}
         </p>
       )}
     </header>

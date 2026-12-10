@@ -363,3 +363,197 @@ main[tabindex="-1"]:focus {
     padding: 0.5rem 0.5rem 0;
   }
 }
+
+/*
+ * Temas por data. Os elementos só ganham as classes `season-*`; nada aparece
+ * sem `data-season` no <html> (ver SeasonProvider). As artes chegam em
+ * variáveis CSS. Em `components` para as utilitárias de posição vencerem.
+ */
+@layer components {
+  .season-card,
+  .season-panel,
+  .season-header,
+  .season-footer,
+  .season-logo {
+    position: relative;
+  }
+
+  html[data-season="natal"] :is(.season-card, .season-panel)::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    bottom: calc(100% + 1px);
+    z-index: 20;
+    height: 13px;
+    pointer-events: none;
+    background: no-repeat bottom / 100% 100% var(--cap);
+    filter: drop-shadow(0 2px 2px rgba(5, 8, 25, 0.6));
+  }
+
+  /* Capas de largura fixa, centradas num invólucro que pode ser mais largo. */
+  html[data-season="natal"]
+    .season-card:is(
+      [data-size="feature"],
+      [data-size="compact"],
+      [data-size="larger"]
+    )::before {
+    left: 50%;
+    right: auto;
+    width: var(--cap-width);
+    transform: translateX(-50%);
+  }
+  .season-card[data-size="feature"] {
+    --cap-width: 90px;
+  }
+  .season-card[data-size="compact"] {
+    --cap-width: 126px;
+  }
+  .season-card[data-size="larger"] {
+    --cap-width: 174px;
+  }
+
+  /* Favorito principal: a neve pousa no anel, atrás da coroa (z-40). */
+  html[data-season="natal"] .season-card-framed::before {
+    left: -4px;
+    right: -4px;
+    bottom: calc(100% + 5px);
+    z-index: 35;
+  }
+
+  html[data-season="natal"] .season-panel::before {
+    --cap: var(--season-panel);
+    left: 4px;
+    right: 4px;
+    bottom: calc(100% - 1px);
+    height: 16px;
+  }
+
+  /* Onde o elemento rola ou recorta, a neve cai por dentro da borda. */
+  html[data-season="natal"] .season-panel-inside::before {
+    content: "";
+    position: absolute;
+    inset: 0 4px auto;
+    z-index: 5;
+    height: 12px;
+    pointer-events: none;
+    transform: scaleY(-1);
+    background: no-repeat bottom / 100% 100% var(--season-panel);
+  }
+
+  /* Folga para a neve dentro das trilhas que cortam o que passa da borda. */
+  html[data-season="natal"] .season-room-carousel {
+    margin-top: -16px;
+    padding-top: 16px;
+  }
+  html[data-season="natal"] .season-room-shelf {
+    margin-top: 4px;
+    padding-top: 16px;
+  }
+
+  html[data-season="natal"] .season-header::before,
+  html[data-season="natal"] .season-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    pointer-events: none;
+  }
+  html[data-season="natal"] .season-header::before {
+    bottom: -15px;
+    height: 26px;
+    background: repeat-x left top var(--season-ledge);
+  }
+  html[data-season="natal"] .season-header::after {
+    top: 100%;
+    height: 22px;
+    background: repeat-x left top var(--season-lights);
+    animation: season-blink 1.2s ease-in-out 3;
+  }
+
+  html[data-season="natal"] .season-logo::after {
+    content: "";
+    position: absolute;
+    /* A aba do gorro fica no meio do símbolo "EZ". */
+    left: 7px;
+    top: -11px;
+    width: 24px;
+    height: 14px;
+    pointer-events: none;
+    background: no-repeat center / 100% 100% var(--season-hat);
+  }
+
+  html[data-season="natal"] .season-avatar::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    /* A aba só encosta no alto da cabeça, sem descer sobre o rosto. */
+    bottom: 89%;
+    width: 74%;
+    aspect-ratio: 120 / 76;
+    pointer-events: none;
+    /* O meio da aba fica a 52 das 120 unidades; o resto é o pompom. */
+    transform: translateX(-43.3%);
+    background: no-repeat center / 100% 100% var(--season-avatar-hat);
+  }
+
+  html[data-season="natal"] .season-footer {
+    margin-top: 7rem;
+  }
+  html[data-season="natal"] .season-footer::before,
+  html[data-season="natal"] .season-footer::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+  }
+  html[data-season="natal"] .season-footer::before {
+    bottom: calc(100% + 4px);
+    height: 80px;
+    background: no-repeat right bottom / auto 100% var(--season-scene);
+  }
+  html[data-season="natal"] .season-footer::after {
+    bottom: calc(100% - 2px);
+    height: 14px;
+    background: no-repeat bottom / 100% 100% var(--season-ground);
+  }
+  @media (max-width: 767px) {
+    html[data-season="natal"] .season-footer::before {
+      height: 54px;
+    }
+  }
+
+  .season-flake {
+    position: absolute;
+    top: -8px;
+    border-radius: 9999px;
+    background: #e8eeff;
+    opacity: 0;
+    animation: season-fall 10s linear infinite both;
+  }
+
+  @keyframes season-fall {
+    8%,
+    85% {
+      opacity: var(--flake-opacity);
+    }
+    to {
+      opacity: 0;
+      transform: translate(var(--drift), 102vh);
+    }
+  }
+
+  @keyframes season-blink {
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-season="natal"] .season-header::after {
+      animation: none;
+    }
+  }
+}
