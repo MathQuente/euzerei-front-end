@@ -9,7 +9,7 @@ const sections: LegalSection[] = [
       'Histórico da biblioteca: registramos as mudanças de status, horas jogadas, zeradas e datas dos seus jogos, com o momento em que aconteceram.',
       'Notificações: guardamos os avisos mostrados no app (como lançamentos de jogos da sua lista de desejos, importações concluídas, novos seguidores e a moderação das suas análises). Depois de 90 dias eles deixam de aparecer e são apagados automaticamente.',
       'Integrações opcionais: ao vincular Steam, Xbox ou PlayStation, guardamos o identificador das contas e importamos sua biblioteca, horas e conquistas.',
-      'Imagens: nas fotos de perfil e banners enviados depois da data de atualização desta política, removemos os dados embutidos no arquivo (como a localização em que a foto foi tirada) e reduzimos a imagem para, no máximo, 2048 pixels de largura ou altura.',
+      'Imagens: nas fotos de perfil e banners enviados a partir de 1º de dezembro de 2026, removemos os dados embutidos no arquivo (como a localização em que a foto foi tirada) e reduzimos a imagem para, no máximo, 2048 pixels de largura ou altura.',
       'Aceite: data e versão dos Termos que você aceitou ao criar a conta.',
       'Dados técnicos: cookies de sessão e registros de acesso necessários para segurança e limite de tentativas.',
     ],
@@ -48,7 +48,7 @@ const sections: LegalSection[] = [
     heading: '7. Cookies e armazenamento no navegador',
     paragraphs: [
       'Cookies de autenticação, necessários para manter você conectado: accessToken (dura 15 minutos), refreshToken (até 7 dias) e oauth_state (10 minutos, só durante o login com Google ou Discord). Todos são enviados apenas por conexão segura e não podem ser lidos por scripts da página.',
-      'Armazenamento do navegador (localStorage e sessionStorage), que não sai do seu aparelho: suas preferências (som da roleta e exibição dos jogos que você está jogando na página inicial) e dados temporários da sessão (a página para onde voltar depois do login, o aviso de e-mail dispensado e o tempo de espera para reenviar o e-mail de verificação).',
+      'Armazenamento do navegador (localStorage e sessionStorage), que não sai do seu aparelho: suas preferências (som da roleta, exibição dos jogos que você está jogando na página inicial e temas comemorativos desligados) e dados temporários da sessão (a página para onde voltar depois do login, o aviso de e-mail dispensado e o tempo de espera para reenviar o e-mail de verificação).',
       'YouTube: as miniaturas dos vídeos dos jogos são carregadas do YouTube e, ao tocar um vídeo, o player (youtube-nocookie.com) é carregado e o YouTube pode gravar dados no seu navegador, conforme a política dele.',
       'Não usamos cookies de publicidade nem ferramentas de análise de uso.',
     ],
@@ -59,7 +59,7 @@ export function PrivacyPage() {
   return (
     <LegalPage
       title="Política de privacidade"
-      updatedAt="1 de dezembro de 2026"
+      updatedAt="10 de dezembro de 2026"
       sections={sections}
     />
   )

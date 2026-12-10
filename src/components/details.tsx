@@ -12,7 +12,7 @@ export function Details({ GameResponse }: DetailsProps) {
   if (!hasGenres && !hasDevelopers && !hasPublishers) return null
 
   return (
-    <div className="bg-dark-bg-light border border-dark-border rounded-lg p-5">
+    <div className="season-panel bg-dark-bg-light border border-dark-border rounded-lg p-5">
       <SectionHeading className="mb-5">Detalhes</SectionHeading>
 
       <div className="flex flex-col gap-4">

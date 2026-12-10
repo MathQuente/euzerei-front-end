@@ -137,7 +137,7 @@ export function GamePage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-2 w-full">
         <div className="lg:col-span-1">
-          <div className="lg:sticky lg:top-6 bg-dark-bg-light border border-dark-border rounded-lg p-5 flex flex-col gap-5">
+          <div className="season-panel lg:sticky lg:top-6 bg-dark-bg-light border border-dark-border rounded-lg p-5 flex flex-col gap-5">
             <div className="flex flex-col items-center gap-3">
               {game.coverUrl ? (
                 <img
@@ -249,7 +249,7 @@ export function GamePage() {
           />
 
           {game.summary && (
-            <div className="bg-dark-bg-light border border-dark-border rounded-lg p-5">
+            <div className="season-panel bg-dark-bg-light border border-dark-border rounded-lg p-5">
               <SectionHeading>Sobre o jogo</SectionHeading>
               <p className="text-gray-300 leading-relaxed text-sm">
                 {game.summary}

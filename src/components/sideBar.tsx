@@ -8,6 +8,7 @@ import { focusRing } from '../styles/focus'
 import { buttonClasses } from './button'
 import { NotificationBell } from './notifications/notificationBell'
 import { SearchBar } from './searchBar'
+import { SeasonToggle } from './seasonal/seasonToggle'
 
 const navFocus = `${focusRing} rounded-sm`
 
@@ -88,13 +89,14 @@ export function SideBar() {
 
   return (
     <>
-      <div className="flex md:hidden items-center justify-between w-full py-2 border-b border-dark-border mb-4">
+      <div className="season-header flex md:hidden items-center justify-between w-full py-2 border-b border-dark-border mb-4">
         <Link to="/" className={focusRing}>
-          <div>
+          <div className="season-logo">
             <img src={logo} alt="EuZerei" className="h-7 w-auto" />
           </div>
         </Link>
         <div className="flex items-center gap-1">
+          <SeasonToggle />
           {user?.id && <NotificationBell userId={user.id} />}
           <button
             ref={menuButtonRef}
@@ -222,9 +224,9 @@ export function SideBar() {
         </div>
       </aside>
 
-      <nav className="hidden md:flex items-center justify-between w-full py-3 border-b border-dark-border mb-6">
+      <nav className="season-header hidden md:flex items-center justify-between w-full py-3 border-b border-dark-border mb-6">
         <Link to="/" className={focusRing}>
-          <div>
+          <div className="season-logo">
             <img src={logo} alt="EuZerei" className="h-7 w-auto" />
           </div>
         </Link>
@@ -248,6 +250,7 @@ export function SideBar() {
             >
               Sair
             </button>
+            <SeasonToggle />
             <SearchBar isMobile={false} />
           </div>
         ) : (
@@ -267,6 +270,7 @@ export function SideBar() {
             <Link to="/auth?tab=signUp" className={buttonClasses()}>
               Criar conta
             </Link>
+            <SeasonToggle />
             <SearchBar isMobile={false} />
           </div>
         )}

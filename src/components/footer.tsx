@@ -38,7 +38,7 @@ export function Footer() {
   ]
 
   return (
-    <footer className="mt-16 border-t border-dark-border pt-8">
+    <footer className="season-footer mt-16 border-t border-dark-border pt-8">
       <div className="grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-12">
         <div className="col-span-2 min-w-0 lg:col-span-1">
           <img src={logo} alt="EuZerei" className="h-6 w-auto" />

@@ -33,7 +33,7 @@ export function ReviewSection({ game }: { game: GameCardData }) {
 
   if (blockedReason) {
     return (
-      <div className="bg-dark-bg-light border border-dark-border rounded-lg p-5">
+      <div className="season-panel bg-dark-bg-light border border-dark-border rounded-lg p-5">
         <SectionHeading>Sua análise</SectionHeading>
         <ReviewRequirement
           reason={blockedReason}
@@ -69,7 +69,7 @@ export function ReviewSection({ game }: { game: GameCardData }) {
   const showEditor = isEditing || !review
 
   return (
-    <div className="bg-dark-bg-light border border-dark-border rounded-lg p-5">
+    <div className="season-panel bg-dark-bg-light border border-dark-border rounded-lg p-5">
       <div className="flex items-center justify-between">
         <SectionHeading>Sua análise</SectionHeading>
         {!showEditor && (

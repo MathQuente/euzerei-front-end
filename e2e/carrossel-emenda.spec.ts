@@ -13,10 +13,15 @@ const game = (i: number) => ({
   category: 0,
   parentGameId: null,
 })
-for (const count of [2, 3, 5]) {
-  test(`carrossel ${count} capas: a emenda do loop mantém o espaço`, async ({
+// Em dezembro o tema por data mexe no carrossel; a emenda vale com e sem ele.
+const CASES = [2, 3, 5].flatMap(count =>
+  ['2026-07-15', '2026-12-10'].map(date => ({ count, date }))
+)
+for (const { count, date } of CASES) {
+  test(`carrossel ${count} capas em ${date}: a emenda mantém o espaço`, async ({
     page,
   }) => {
+    await page.clock.setFixedTime(new Date(`${date}T12:00:00`))
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.setViewportSize({ width: 400, height: 800 })
     await mockApi(page, { signedIn: false })

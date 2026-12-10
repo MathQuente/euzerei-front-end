@@ -11,11 +11,12 @@ import {
   RotateCcw,
   Star,
 } from 'lucide-react'
-import { useState } from 'react'
+import { type CSSProperties, useState } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { useGameModal } from '../../hooks/useGameModal'
 import type { GameCardProps } from '../../interfaces/games'
 import { focusRing } from '../../styles/focus'
+import { SNOW_VARIANTS } from '../../themes/natalArt'
 import {
   cardSummary,
   countsCompletions,
@@ -394,9 +395,27 @@ export function GameCard({
     </>
   )
 
+  // Neve dos temas por data; capas minúsculas ficam sem.
+  const snowy = size !== 'small' && size !== 'row'
+
   return (
     <>
-      <div className={twMerge('flex justify-center', className)}>
+      <div
+        className={twMerge(
+          'flex justify-center',
+          snowy && 'season-card',
+          favorite && 'season-card-framed',
+          className
+        )}
+        data-size={snowy ? size : undefined}
+        style={
+          snowy
+            ? ({
+                '--cap': `var(--season-cap-${(game?.igdbId ?? 0) % SNOW_VARIANTS})`,
+              } as CSSProperties)
+            : undefined
+        }
+      >
         {interactive ? (
           <button
             type="button"

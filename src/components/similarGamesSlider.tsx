@@ -8,7 +8,7 @@ export function SimilarGamesSlider({ SimilarGames }: SimilarGamesSliderProps) {
   if (!games.length) return null
 
   return (
-    <div className="bg-dark-bg-light border border-dark-border rounded-lg p-5">
+    <div className="season-panel bg-dark-bg-light border border-dark-border rounded-lg p-5">
       <SectionHeading>Jogos Similares</SectionHeading>
 
       <CoverRow

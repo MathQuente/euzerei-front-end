@@ -9,6 +9,7 @@ import { RedirectKeepingSearch } from './components/redirectKeepingSearch'
 import { RouteError } from './components/routeError'
 import { AuthProvider } from './contexts/auth/authProvider'
 import { RequireAuth } from './contexts/auth/requireAuth'
+import { SeasonProvider } from './contexts/season/seasonProvider'
 import { Layout } from './layout'
 import { AboutPage } from './pages/aboutPage'
 import { Authentication } from './pages/authentication'
@@ -198,9 +199,11 @@ const router = createBrowserRouter([
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <RouterProvider router={router} />
-      </AuthProvider>
+      <SeasonProvider>
+        <AuthProvider>
+          <RouterProvider router={router} />
+        </AuthProvider>
+      </SeasonProvider>
     </QueryClientProvider>
   </React.StrictMode>
 )
