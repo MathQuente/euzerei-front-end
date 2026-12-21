@@ -19,7 +19,6 @@ import type {
   NotificationPage,
   UnreadCountResponse,
 } from '../types/notification'
-import type { Wrapped } from '../types/wrapped'
 import type {
   LibraryPlatform,
   PlatformConsole,
@@ -51,6 +50,7 @@ import type {
   UpdateUserPayload,
   UserProfileResponse,
 } from '../types/user'
+import type { Wrapped } from '../types/wrapped'
 import type { XboxImportStatusResponse } from '../types/xbox'
 import { notify } from '../utils/notify'
 import type { QUEUE_FILTER } from '../utils/queue'

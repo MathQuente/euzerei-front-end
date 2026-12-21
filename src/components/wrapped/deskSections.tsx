@@ -2,9 +2,9 @@ import type { CSSProperties, ReactNode } from 'react'
 import type { WrappedScreen } from '../../types/wrapped'
 import {
   HOUR_BIN_LABELS,
-  RATING_STEPS,
   MONTH_LONG,
   MONTH_SHORT,
+  RATING_STEPS,
   capitalize,
   dayLabel,
   fmt1,

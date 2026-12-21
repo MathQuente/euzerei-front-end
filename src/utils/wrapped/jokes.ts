@@ -1,14 +1,14 @@
-/**
- * Piadas leves da retrospectiva. Cada frase é escolhida pelos nomes dos jogos
- * e pelos números do ano; a mesma pessoa vê sempre as mesmas frases.
- */
-import { visibleScreens } from './screens'
 import type {
   Wrapped,
   WrappedGame,
   WrappedPlatformGroup,
   WrappedScreen,
 } from '../../types/wrapped'
+/**
+ * Piadas leves da retrospectiva. Cada frase é escolhida pelos nomes dos jogos
+ * e pelos números do ano; a mesma pessoa vê sempre as mesmas frases.
+ */
+import { visibleScreens } from './screens'
 
 export const PLATFORM_LABEL: Record<WrappedPlatformGroup, string> = {
   PC: 'PC',

@@ -2,8 +2,8 @@ import { Download, Share2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useCoverTint } from '../../hooks/useCoverTint'
 import { notify } from '../../utils/notify'
-import { renderShareImage, shareFileName } from '../../utils/wrapped/shareImage'
 import type { WrappedModel } from '../../utils/wrapped/model'
+import { renderShareImage, shareFileName } from '../../utils/wrapped/shareImage'
 
 interface Props {
   model: WrappedModel

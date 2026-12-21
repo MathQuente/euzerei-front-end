@@ -2,8 +2,8 @@ import { ArrowRight, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import { useWrapped } from '../../hooks/useWrapped'
-import { plural } from '../../utils/wrapped/format'
 import { wrappedBannerYear } from '../../utils/wrapped/bannerYear'
+import { plural } from '../../utils/wrapped/format'
 import { rowLink } from './styles'
 
 function Banner({ userId, year }: { userId: string; year: number }) {

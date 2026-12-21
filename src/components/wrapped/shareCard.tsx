@@ -1,6 +1,6 @@
 import { plural } from '../../utils/wrapped/format'
-import { shareColumns, shareSelection } from '../../utils/wrapped/shareImage'
 import type { WrappedModel } from '../../utils/wrapped/model'
+import { shareColumns, shareSelection } from '../../utils/wrapped/shareImage'
 import { Cover, useTintStyle } from './bits'
 
 /** Mesmo desenho da imagem para compartilhar, usado como pré-visualização. */

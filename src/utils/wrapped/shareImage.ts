@@ -1,4 +1,4 @@
-import { FALLBACK_TINT, type CoverTint } from '../../hooks/useCoverTint'
+import { type CoverTint, FALLBACK_TINT } from '../../hooks/useCoverTint'
 import type { WrappedGame } from '../../types/wrapped'
 import { hiResCover } from '../hiResCover'
 import { plural } from './format'
