@@ -27,8 +27,10 @@ const triggerClass = (extra = '') =>
  */
 export function ProfileShareMenu({
   user,
+  className = '',
 }: {
   user: { id: string; userName?: string | null }
+  className?: string
 }) {
   const [copied, setCopied] = useState(false)
   const timer = useRef<number>()
@@ -68,7 +70,11 @@ export function ProfileShareMenu({
   if (!canShare) {
     return (
       <>
-        <button type="button" onClick={copy} className={triggerClass()}>
+        <button
+          type="button"
+          onClick={copy}
+          className={triggerClass(className)}
+        >
           <Icon className="size-4" aria-hidden="true" />
           {label}
         </button>
@@ -80,7 +86,7 @@ export function ProfileShareMenu({
   return (
     <>
       <DropdownMenu.Root>
-        <DropdownMenu.Trigger className={triggerClass()}>
+        <DropdownMenu.Trigger className={triggerClass(className)}>
           <Icon className="size-4" aria-hidden="true" />
           {label}
         </DropdownMenu.Trigger>

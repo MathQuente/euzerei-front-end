@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { applyProfileMeta, avatarVersion } from '../src/utils/profileMeta.js'
-import { lookupProfile, siteOrigin } from './_lib/profile.js'
+import { applyProfileMeta, cardVersion } from '../src/utils/profileMeta.js'
+import { lookupProfile, lookupZerados, siteOrigin } from './_lib/profile.js'
 
 const HIT = 'public, s-maxage=300, stale-while-revalidate=86400'
 const MISS = 'no-store'
@@ -46,15 +46,23 @@ export default {
         headers: { 'cache-control': MISS, 'retry-after': '5' },
       })
     }
-    const profile = await lookupProfile(
-      new URL(request.url).searchParams.get('ref')
-    )
+    const ref = new URL(request.url).searchParams.get('ref')
+    const [profile, zerados] = await Promise.all([
+      lookupProfile(ref),
+      lookupZerados(ref),
+    ])
     if (!profile) return page(html, MISS)
+    const stats = { ...profile.stats, zerados }
 
     const origin = siteOrigin()
-    const imageUrl = `${origin}/_share/og?ref=${encodeURIComponent(profile.handle)}&v=${avatarVersion(profile.avatar)}`
+    const imageUrl = `${origin}/_share/og?ref=${encodeURIComponent(profile.handle)}&v=${cardVersion([profile.avatar, stats.games, stats.zerados, Math.round(stats.hours), stats.hundred, stats.followers])}`
     return page(
-      applyProfileMeta(html, { handle: profile.handle, origin, imageUrl }),
+      applyProfileMeta(html, {
+        handle: profile.handle,
+        stats,
+        origin,
+        imageUrl,
+      }),
       HIT
     )
   },

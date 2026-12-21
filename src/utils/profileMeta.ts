@@ -20,10 +20,49 @@ export function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;')
 }
 
-export function profileText(handle: string) {
+export interface ProfileStats {
+  games: number
+  zerados: number | null
+  hours: number
+  hundred: number
+  followers: number
+}
+
+export function formatCount(value: number): string {
+  return Math.round(value).toLocaleString('pt-BR')
+}
+
+/** 999 vira "999"; 1.234 vira "1,2 mil"; 12.000 vira "12 mil". */
+export function formatFollowers(value: number): string {
+  if (value < 1000) return String(value)
+  return `${(Math.floor(value / 100) / 10).toLocaleString('pt-BR')} mil`
+}
+
+function plural(count: number, one: string, many: string): string {
+  return `${formatCount(count)} ${count === 1 ? one : many}`
+}
+
+function joinPt(parts: string[]): string {
+  if (parts.length <= 1) return parts.join('')
+  return `${parts.slice(0, -1).join(', ')} e ${parts[parts.length - 1]}`
+}
+
+/** "395 jogos, 46 zerados e 3.886 h jogadas." ou o texto fixo sem números. */
+export function profileText(
+  handle: string,
+  stats?: Pick<ProfileStats, 'games' | 'zerados' | 'hours'> | null
+) {
+  const fixed = `Veja a biblioteca de jogos de @${handle} no EuZerei.`
+  const parts: string[] = []
+  if (stats && stats.games > 0) {
+    parts.push(plural(stats.games, 'jogo', 'jogos'))
+    if (stats.zerados && stats.zerados > 0)
+      parts.push(plural(stats.zerados, 'zerado', 'zerados'))
+    if (stats.hours >= 1) parts.push(`${formatCount(stats.hours)} h jogadas`)
+  }
   return {
     title: `@${handle} no EuZerei`,
-    description: `Veja a biblioteca de jogos de @${handle} no EuZerei.`,
+    description: parts.length > 0 ? `${joinPt(parts)}.` : fixed,
   }
 }
 
@@ -44,18 +83,39 @@ export function safeAvatarUrl(url: string | null | undefined): string | null {
   }
 }
 
-/** Marcador curto na URL do cartão: muda quando o avatar muda. */
-export function avatarVersion(url: string | null | undefined): string {
-  if (!url) return '0'
+/** Capas só do host de imagens da IGDB, caminho de upload, sempre HTTPS. */
+export function safeCoverUrl(url: string | null | undefined): string | null {
+  if (!url) return null
+  try {
+    const parsed = new URL(url)
+    const ok =
+      parsed.protocol === 'https:' &&
+      parsed.hostname === 'images.igdb.com' &&
+      !parsed.username &&
+      !parsed.password &&
+      parsed.pathname.startsWith('/igdb/image/upload/')
+    return ok ? parsed.href : null
+  } catch {
+    return null
+  }
+}
+
+/** Marcador curto na URL do cartão: muda quando o avatar ou os números mudam. */
+export function cardVersion(
+  parts: ReadonlyArray<string | number | null | undefined>
+): string {
+  const text = parts.map(p => p ?? '').join('|')
+  if (text.replace(/\|/g, '') === '') return '0'
   let hash = 5381
-  for (let i = 0; i < url.length; i++) {
-    hash = ((hash << 5) + hash + url.charCodeAt(i)) >>> 0
+  for (let i = 0; i < text.length; i++) {
+    hash = ((hash << 5) + hash + text.charCodeAt(i)) >>> 0
   }
   return hash.toString(36)
 }
 
 interface MetaInput {
   handle: string
+  stats?: Pick<ProfileStats, 'games' | 'zerados' | 'hours'> | null
   origin: string
   imageUrl: string
 }
@@ -74,7 +134,7 @@ function setMeta(
 
 /** Troca as tags de compartilhamento do `index.html` pelas do perfil. */
 export function applyProfileMeta(html: string, input: MetaInput): string {
-  const { title, description } = profileText(input.handle)
+  const { title, description } = profileText(input.handle, input.stats)
   const url = `${input.origin}/users/${encodeURIComponent(input.handle)}`
   let out = html.replace(
     /<title>[\s\S]*?<\/title>/,
