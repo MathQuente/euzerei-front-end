@@ -108,6 +108,17 @@ describe('safeAvatarUrl', () => {
     expect(safeAvatarUrl(ok)).toBe(ok)
   })
 
+  it('aceita avatar do CDN de avatares do Discord', () => {
+    const ok = 'https://cdn.discordapp.com/avatars/335975273335881729/abc.png'
+    expect(safeAvatarUrl(ok)).toBe(ok)
+  })
+
+  it('recusa outros caminhos do CDN do Discord', () => {
+    expect(
+      safeAvatarUrl('https://cdn.discordapp.com/attachments/1/2/x.png')
+    ).toBeNull()
+  })
+
   it('recusa outros hosts, http, host disfarçado e lixo', () => {
     for (const bad of [
       'http://res.cloudinary.com/a.png',

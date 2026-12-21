@@ -56,3 +56,17 @@ describe('avatar já transformado', () => {
     expect((f.mock.calls[0] as unknown[])[0]).not.toContain('f_png')
   })
 })
+
+describe('avatar do Discord', () => {
+  it('pede tamanho reduzido e devolve data URI', async () => {
+    const f = vi.fn(async () => png())
+    const out = await fetchAvatarDataUri(
+      'https://cdn.discordapp.com/avatars/1/abc.png',
+      f as unknown as typeof fetch
+    )
+    expect(out).toMatch(/^data:image\/png/)
+    expect((f.mock.calls[0] as unknown[])[0]).toBe(
+      'https://cdn.discordapp.com/avatars/1/abc.png?size=256'
+    )
+  })
+})

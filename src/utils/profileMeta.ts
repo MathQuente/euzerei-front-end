@@ -1,7 +1,8 @@
 import { USER_NAME_REGEX } from '../schemas/userNameSchema.js'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
-const AVATAR_HOST = 'res.cloudinary.com'
+const CLOUDINARY_HOST = 'res.cloudinary.com'
+const DISCORD_HOST = 'cdn.discordapp.com'
 
 /** Aceita só handle ou UUID (devolvidos em minúsculas): o resto nunca chega à API nem ao HTML. */
 export function parseProfileRef(raw: string | null | undefined): string | null {
@@ -26,19 +27,18 @@ export function profileText(handle: string) {
   }
 }
 
-/** Avatar só vem do Cloudinary do app; qualquer outro endereço é ignorado. */
+/** Avatar só do Cloudinary do app ou do CDN de avatares do Discord (login); o resto é ignorado. */
 export function safeAvatarUrl(url: string | null | undefined): string | null {
   if (!url) return null
   try {
     const parsed = new URL(url)
-    if (
-      parsed.protocol !== 'https:' ||
-      parsed.hostname !== AVATAR_HOST ||
-      parsed.username ||
-      parsed.password
-    )
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password)
       return null
-    return parsed.href
+    const known =
+      parsed.hostname === CLOUDINARY_HOST ||
+      (parsed.hostname === DISCORD_HOST &&
+        parsed.pathname.startsWith('/avatars/'))
+    return known ? parsed.href : null
   } catch {
     return null
   }

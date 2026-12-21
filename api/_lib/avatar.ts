@@ -1,8 +1,9 @@
 const AVATAR_TIMEOUT_MS = 2000
 const AVATAR_MAX_BYTES = 1_000_000
 
-/** Pede ao Cloudinary um PNG 280x280: o desenhista do cartão não lê WebP. */
+/** Pede um PNG pequeno: o desenhista do cartão não lê WebP nem imagem grande. */
 function asSquarePng(url: string): string {
+  if (new URL(url).hostname === 'cdn.discordapp.com') return `${url}?size=256`
   if (!/\/upload\/v\d+\//.test(url)) return url
   return url.replace('/upload/', '/upload/c_fill,g_face,w_280,h_280,f_png/')
 }
