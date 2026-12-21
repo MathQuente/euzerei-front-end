@@ -99,6 +99,17 @@ function importSummary(added: number, updated: number): string {
   return parts.join(', ')
 }
 
+function wrappedText(data: NotificationItem['data']): NotificationText | null {
+  const { year } = data
+  if (typeof year !== 'number' || !Number.isInteger(year)) return null
+  if (year < 2026 || year > 2100) return null
+  return {
+    title: `Sua retrospectiva de ${year} está pronta`,
+    detail: 'Veja os jogos que você zerou',
+    to: `/retrospectiva/${year}`,
+  }
+}
+
 /** Frase e destino de um aviso; `null` para o que esta versão não sabe mostrar. */
 export function notificationText(
   item: NotificationItem
@@ -126,6 +137,8 @@ export function notificationText(
       }
     case 'WISHLIST_RELEASED':
       return releaseText(item.data)
+    case 'WRAPPED_READY':
+      return wrappedText(item.data)
     case 'REVIEW_HIDDEN':
     case 'REVIEW_REMOVED':
     case 'REVIEW_RESTORED':

@@ -50,6 +50,7 @@ import type {
   UpdateUserPayload,
   UserProfileResponse,
 } from '../types/user'
+import type { Wrapped } from '../types/wrapped'
 import type { XboxImportStatusResponse } from '../types/xbox'
 import { notify } from '../utils/notify'
 import type { QUEUE_FILTER } from '../utils/queue'
@@ -377,6 +378,10 @@ export const api = {
       {}
     )
     return response
+  },
+  getWrapped: async (year: number) => {
+    const response = await http.get<Wrapped>(`/users/me/retrospectiva/${year}`)
+    return response.data
   },
   getUnreadNotificationCount: async () => {
     const response = await http.get<UnreadCountResponse>(

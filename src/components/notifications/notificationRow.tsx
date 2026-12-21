@@ -1,4 +1,4 @@
-import { Download, Flag, Gamepad2, TriangleAlert } from 'lucide-react'
+import { Download, Flag, Gamepad2, Sparkles, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { focusRing } from '../../styles/focus'
@@ -39,7 +39,9 @@ function Thumb({ item, cover }: { item: NotificationItem; cover?: string }) {
       ? TriangleAlert
       : item.type === 'WISHLIST_RELEASED'
         ? Gamepad2
-        : Download
+        : item.type === 'WRAPPED_READY'
+          ? Sparkles
+          : Download
   return (
     <span className="grid size-10 place-items-center rounded-lg bg-dark-bg-lighter text-primary-link">
       <Icon className="size-5" aria-hidden="true" />
