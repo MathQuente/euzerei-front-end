@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { ImageResponse } from '@vercel/og'
-import { fetchAvatarDataUri } from './_lib/avatar'
-import { lookupProfile, siteOrigin } from './_lib/profile'
+import { fetchAvatarDataUri } from './_lib/avatar.js'
+import { lookupProfile, siteOrigin } from './_lib/profile.js'
 
 const HIT = 'public, s-maxage=86400, stale-while-revalidate=604800'
 const FALLBACK = 'public, s-maxage=60'

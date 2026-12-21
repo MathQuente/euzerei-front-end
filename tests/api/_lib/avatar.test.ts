@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { fetchAvatarDataUri } from './avatar'
+import { fetchAvatarDataUri } from '../../../api/_lib/avatar'
 
 const URL_OK = 'https://res.cloudinary.com/d/image/upload/v1/a.webp'
 const png = (type = 'image/png', size = 10) =>

@@ -7,7 +7,7 @@ const INDEX = `<html><head><title>EuZerei</title>
 
 vi.mock('node:fs', () => ({ readFileSync: () => INDEX }))
 
-import handler from './profile'
+import handler from '../../api/profile'
 
 const request = (ref?: string) =>
   new Request(
@@ -124,7 +124,7 @@ describe('api/profile', () => {
       'fetch',
       vi.fn(() => Promise.reject(new Error('down')))
     )
-    const { default: fresh } = await import('./profile')
+    const { default: fresh } = await import('../../api/profile')
     const res = await fresh.fetch(request('ana-zerou'))
     expect(res.status).toBe(503)
     expect(res.headers.get('cache-control')).toBe('no-store')

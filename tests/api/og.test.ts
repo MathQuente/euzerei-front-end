@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import handler from './og'
+import handler from '../../api/og'
 
 const request = (ref: string) =>
   new Request(`https://x.test/_share/og?ref=${encodeURIComponent(ref)}`)
@@ -50,7 +50,7 @@ describe('api/og', () => {
 
 describe('handleSize', () => {
   it('encolhe com o tamanho e respeita limites', async () => {
-    const { handleSize } = await import('./og')
+    const { handleSize } = await import('../../api/og')
     expect(handleSize('bob')).toBe(92)
     expect(handleSize('a'.repeat(30))).toBe(44)
     expect(handleSize('a'.repeat(14))).toBeLessThan(92)

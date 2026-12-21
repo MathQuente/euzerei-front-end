@@ -1,4 +1,4 @@
-import { USER_NAME_REGEX } from '../schemas/userNameSchema'
+import { USER_NAME_REGEX } from '../schemas/userNameSchema.js'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const AVATAR_HOST = 'res.cloudinary.com'

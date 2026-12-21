@@ -1,4 +1,4 @@
-import { parseProfileRef, safeAvatarUrl } from '../../src/utils/profileMeta'
+import { parseProfileRef, safeAvatarUrl } from '../../src/utils/profileMeta.js'
 
 const API_ORIGIN = process.env.API_ORIGIN ?? 'https://euzerei-api.onrender.com'
 const LOOKUP_TIMEOUT_MS = 2000

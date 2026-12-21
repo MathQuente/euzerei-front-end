@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { applyProfileMeta, avatarVersion } from '../src/utils/profileMeta'
-import { lookupProfile, siteOrigin } from './_lib/profile'
+import { applyProfileMeta, avatarVersion } from '../src/utils/profileMeta.js'
+import { lookupProfile, siteOrigin } from './_lib/profile.js'
 
 const HIT = 'public, s-maxage=300, stale-while-revalidate=86400'
 const MISS = 'no-store'

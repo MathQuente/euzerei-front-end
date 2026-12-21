@@ -16,6 +16,7 @@
   },
   "include": [
     "api",
+    "tests",
     "src/utils/profileMeta.ts",
     "src/schemas/userNameSchema.ts"
   ]
