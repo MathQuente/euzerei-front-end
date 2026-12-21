@@ -8,6 +8,7 @@ import { FollowActionButton } from '../components/followActionButton'
 import { FavoriteGamesSection } from '../components/libraryComponents/favoriteGamesSection'
 import { LibraryShelves } from '../components/libraryComponents/libraryShelves'
 import { ProfileHeader } from '../components/libraryComponents/profileHeader'
+import { ProfileShareMenu } from '../components/profileShareMenu'
 import { StatusMessage } from '../components/statusMessage'
 import { UserListModal } from '../components/userListModal'
 import { api } from '../hooks/useApi'
@@ -125,7 +126,16 @@ export function UserProfilePage() {
         followingCount={user.followingCount}
         onFollowersClick={() => setFollowersModalOpen(true)}
         onFollowingClick={() => setFollowingModalOpen(true)}
-        actions={userId && <FollowActionButton userId={userId} />}
+        actions={
+          userId && (
+            <>
+              <ProfileShareMenu
+                user={{ id: user.id, userName: user.userName }}
+              />
+              <FollowActionButton userId={userId} />
+            </>
+          )
+        }
       />
 
       {userId && <FavoriteGamesSection userId={userId} editable={false} />}
