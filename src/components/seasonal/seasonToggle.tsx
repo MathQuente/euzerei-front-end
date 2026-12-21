@@ -15,7 +15,7 @@ export function SeasonToggle() {
       aria-label={season.name}
       title={season.name}
       className={`flex size-11 items-center justify-center rounded-sm transition-colors hover:text-white md:size-8 ${
-        enabled ? 'text-primary-link' : 'text-gray-500'
+        enabled ? 'text-primary-link' : 'text-gray-400'
       } ${focusRing}`}
     >
       <Snowflake className="size-5" aria-hidden="true" />

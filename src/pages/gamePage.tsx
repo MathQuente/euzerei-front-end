@@ -68,7 +68,7 @@ export function GamePage() {
               size="md"
               onClick={() => (ref.isFailed ? ref.refetch() : refetch())}
             >
-              Tentar novamente
+              Tentar de novo
             </Button>
           }
         />
@@ -172,7 +172,7 @@ export function GamePage() {
                   to="/auth?tab=login"
                   className={`text-primary-link hover:underline ${focusRing} rounded-sm`}
                 >
-                  Faça login
+                  Entrar
                 </Link>{' '}
                 para avaliar e adicionar à sua biblioteca.
               </p>

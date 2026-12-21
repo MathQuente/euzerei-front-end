@@ -39,8 +39,8 @@ export function getErrorMessage(error: unknown, fallback: string): string {
     if (reason) return reason
     const retryAfter = Number(error.response?.headers?.['retry-after'])
     return Number.isFinite(retryAfter) && retryAfter > 0
-      ? `Muitas tentativas. Tente novamente em ${Math.ceil(retryAfter)} segundos.`
-      : 'Muitas tentativas. Aguarde um pouco e tente novamente.'
+      ? `Muitas tentativas. Tente de novo em ${Math.ceil(retryAfter)} segundos.`
+      : 'Muitas tentativas. Aguarde um pouco e tente de novo.'
   }
   if (!status) return fallback
   if (status >= 500 && !USER_FACING_SERVER_STATUSES.has(status)) return fallback

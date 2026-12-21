@@ -52,6 +52,7 @@ import type {
 } from '../types/user'
 import type { Wrapped } from '../types/wrapped'
 import type { XboxImportStatusResponse } from '../types/xbox'
+import { toAverage } from '../utils/formatAverage'
 import { notify } from '../utils/notify'
 import type { QUEUE_FILTER } from '../utils/queue'
 
@@ -650,7 +651,7 @@ export const api = {
   },
   getAverageRating: async (igdbId: string | undefined) => {
     const response = await http.get(`/rating/${igdbId}/average`, {})
-    return response.data
+    return toAverage(response.data)
   },
   getRatingDistribution: async (igdbId: string | undefined) => {
     const response = await http.get(`/rating/ratingDistribution/${igdbId}`, {})

@@ -239,7 +239,7 @@ export function PlatformImportSection<TResult>({
             </button>
           )}
           {isAtAccountLimit && (
-            <p className="mt-1.5 text-xs text-gray-500">
+            <p className="mt-1.5 text-xs text-gray-400">
               Limite de {maxAccounts} contas {label}.
             </p>
           )}
@@ -321,7 +321,7 @@ export function PlatformImportSection<TResult>({
               aria-invalid={isInputInvalid || undefined}
               aria-describedby={isInputInvalid ? inputHintId : undefined}
               disabled={isConnectBusy || isAwaitingVerification}
-              className={`bg-dark-bg text-white placeholder-gray-500 rounded-lg block w-full text-sm [@media(max-width:639px)]:text-base py-2.5 px-3 border border-dark-border ${fieldFocus} transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed`}
+              className={`bg-dark-bg text-white placeholder-gray-400 rounded-lg block w-full text-sm [@media(max-width:639px)]:text-base py-2.5 px-3 border border-dark-border ${fieldFocus} transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed`}
             />
           )}
           {!isAwaitingVerification && (

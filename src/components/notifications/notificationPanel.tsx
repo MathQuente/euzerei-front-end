@@ -71,7 +71,7 @@ export function NotificationPanel({
               className={textButton}
               onClick={() => list.refetch()}
             >
-              Tentar novamente
+              Tentar de novo
             </button>
           </div>
         ) : rows.length === 0 ? (

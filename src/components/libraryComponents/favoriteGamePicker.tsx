@@ -177,12 +177,12 @@ export function FavoriteGamePicker({
                             {game.name}
                           </span>
                           {game.releaseDate && (
-                            <span className="block text-xs text-gray-500">
+                            <span className="block text-xs text-gray-400">
                               {releaseYear(game.releaseDate)}
                             </span>
                           )}
                         </span>
-                        <span className="flex-none text-xs text-gray-500">
+                        <span className="flex-none text-xs text-gray-400">
                           {isCurrent
                             ? 'Atual'
                             : isTaken
@@ -215,7 +215,7 @@ export function FavoriteGamePicker({
                         <span className="block truncate text-sm">
                           {entry.game.name}
                         </span>
-                        <span className="block text-xs text-gray-500">
+                        <span className="block text-xs text-gray-400">
                           Vaga {entry.slot + 1}
                         </span>
                       </span>

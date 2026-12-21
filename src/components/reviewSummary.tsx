@@ -1,5 +1,6 @@
 import { Star } from 'lucide-react'
 import { useRating } from '../hooks/useRating'
+import { formatAverage } from '../utils/formatAverage'
 import { RatingChart } from './ratingChart'
 
 const STARS = [1, 2, 3, 4, 5]
@@ -11,12 +12,9 @@ export function ReviewSummary({ igdbId }: { igdbId: string }) {
     allRatingsResponse?.reduce((sum, item) => sum + item.count, 0) ?? 0
   const averageValue: number | null | undefined = average?.average
 
-  if (!total || averageValue == null) return null
+  const displayValue = formatAverage(averageValue)
+  if (!total || averageValue == null || displayValue === null) return null
 
-  const displayValue = (Math.floor(averageValue * 10) / 10).toLocaleString(
-    'pt-BR',
-    { minimumFractionDigits: 1, maximumFractionDigits: 1 }
-  )
   const fullStars = Math.floor(averageValue)
 
   return (

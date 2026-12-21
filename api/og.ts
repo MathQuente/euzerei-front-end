@@ -225,7 +225,7 @@ function card({ handle, avatar, covers, stats }: CardData): Node {
     ? row({ alignItems: 'flex-end', gap: 56 }, [
         stat(formatCount(stats.games), 'JOGOS', { first: true }),
         ...(stats.zerados && stats.zerados > 0
-          ? [stat(formatCount(stats.zerados), 'ZERADOS', { gold: true })]
+          ? [stat(formatCount(stats.zerados), 'JOGADOS', { gold: true })]
           : []),
         ...(stats.hours >= 1
           ? [stat(formatCount(stats.hours), 'JOGADAS', { unit: 'h' })]

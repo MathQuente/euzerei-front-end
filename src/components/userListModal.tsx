@@ -66,7 +66,7 @@ export function UserListModal({
               </Dialog.Description>
             </div>
             <Dialog.Close
-              className={`grid size-8 shrink-0 place-items-center rounded-lg text-gray-500 transition-colors hover:bg-dark-bg-lighter hover:text-white [@media(max-width:639px)]:size-11 ${focusRing}`}
+              className={`grid size-8 shrink-0 place-items-center rounded-lg text-gray-400 transition-colors hover:bg-dark-bg-lighter hover:text-white [@media(max-width:639px)]:size-11 ${focusRing}`}
               title="Fechar"
               aria-label="Fechar"
             >
@@ -103,7 +103,7 @@ export function UserListModal({
                       value={query}
                       onChange={event => setQuery(event.target.value)}
                       placeholder="Buscar por nome"
-                      className={`block min-h-10 w-full rounded-lg border border-dark-border bg-dark-bg-darker pl-9 pr-3 text-sm text-white placeholder-gray-500 [@media(max-width:639px)]:text-base ${fieldFocus}`}
+                      className={`block min-h-10 w-full rounded-lg border border-dark-border bg-dark-bg-darker pl-9 pr-3 text-sm text-white placeholder-gray-400 [@media(max-width:639px)]:text-base ${fieldFocus}`}
                     />
                   </div>
                 </div>
@@ -119,7 +119,7 @@ export function UserListModal({
               </div>
               {showSearch && (
                 <p
-                  className="flex-shrink-0 border-t border-dark-border px-5 py-2.5 text-xs text-gray-500"
+                  className="flex-shrink-0 border-t border-dark-border px-5 py-2.5 text-xs text-gray-400"
                   aria-live="polite"
                 >
                   {term

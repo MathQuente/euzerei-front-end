@@ -73,7 +73,7 @@ describe('getErrorMessage', () => {
     const error = apiError(429, { message: 'Too many requests' })
     error.response!.headers['retry-after'] = '40'
     expect(getErrorMessage(error, 'padrão')).toBe(
-      'Muitas tentativas. Tente novamente em 40 segundos.'
+      'Muitas tentativas. Tente de novo em 40 segundos.'
     )
   })
 })

@@ -36,7 +36,7 @@ export function ReviewMarkdown({ text }: { text: string }) {
           </ol>
         ),
         code: ({ children }) => (
-          <code className="px-1 py-0.5 rounded bg-dark-bg text-primary-light text-xs">
+          <code className="px-1 py-0.5 rounded bg-dark-bg text-primary-link text-xs">
             {children}
           </code>
         ),

@@ -61,7 +61,7 @@ export function Authentication() {
         <Tabs.Root value={tab} onValueChange={handleTabChange}>
           <Tabs.List className="flex border-b border-dark-border mb-6">
             <Tabs.Trigger className={tabTrigger} value="login">
-              Login
+              Entrar
             </Tabs.Trigger>
             <Tabs.Trigger className={tabTrigger} value="signUp">
               Criar conta

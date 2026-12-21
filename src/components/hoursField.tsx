@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { inlineFieldFocus } from '../styles/focus'
 import { joinHours, splitHours } from '../utils/hours'
 
-const boxClass = `w-14 text-right rounded-md bg-dark-bg px-2 py-1 text-sm text-white tabular-nums placeholder:text-gray-500 ${inlineFieldFocus} disabled:opacity-50`
+const boxClass = `w-14 text-right rounded-md bg-dark-bg px-2 py-1 text-sm text-white tabular-nums placeholder:text-gray-400 ${inlineFieldFocus} disabled:opacity-50`
 
 function parts(value: number | null) {
   if (value === null) return { h: '', m: '' }

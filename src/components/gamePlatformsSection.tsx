@@ -329,7 +329,7 @@ function PlatformRow({
             </span>
             {entry.completions > 0 && (
               <span
-                className="text-xs text-primary-light"
+                className="text-xs text-primary-link"
                 aria-label={`zerado ${entry.completions} vezes`}
               >
                 {entry.completions}×

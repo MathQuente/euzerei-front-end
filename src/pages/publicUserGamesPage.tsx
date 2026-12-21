@@ -33,7 +33,7 @@ const STATUS_TO_ROUTE = Object.fromEntries(
 ) as Record<string, string>
 
 const STATUS_TITLES: Record<string, string> = {
-  [GameStatusEnum.Played]: 'Zerados',
+  [GameStatusEnum.Played]: 'Jogados',
   [GameStatusEnum.Playing]: 'Jogando',
   [GameStatusEnum.Paused]: 'Pausados',
   [GameStatusEnum.Backlog]: 'Na fila',

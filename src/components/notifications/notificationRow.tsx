@@ -66,7 +66,7 @@ export function NotificationRow({ item, text, onOpen }: NotificationRowProps) {
           >
             {text.title}
           </span>
-          <span className="mt-0.5 block text-xs text-gray-500">
+          <span className="mt-0.5 block text-xs text-gray-400">
             {text.detail && `${text.detail} · `}
             {formatWhen(Date.parse(item.createdAt))}
           </span>

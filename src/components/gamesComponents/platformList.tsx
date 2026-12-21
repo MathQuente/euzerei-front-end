@@ -24,7 +24,7 @@ function Icon({
   const Glyph = option.icon
   return (
     <Glyph
-      className={`size-3.5 shrink-0 ${muted ? 'text-gray-500' : 'text-gray-300'}`}
+      className={`size-3.5 shrink-0 ${muted ? 'text-gray-400' : 'text-gray-300'}`}
       aria-hidden
     />
   )
@@ -124,7 +124,7 @@ function OverflowPopover({
                   className={
                     entry.hoursPlayed && entry.hoursPlayed > 0
                       ? `${valueClass} whitespace-nowrap text-white`
-                      : 'text-gray-500'
+                      : 'text-gray-400'
                   }
                 >
                   {hoursText(entry)}
@@ -136,7 +136,7 @@ function OverflowPopover({
             <button
               type="button"
               onClick={onSeeDetails}
-              className={`mt-2.5 inline-flex min-h-8 items-center gap-0.5 rounded-sm text-[13px] font-medium text-primary-light hover:text-white ${focusRing}`}
+              className={`mt-2.5 inline-flex min-h-8 items-center gap-0.5 rounded-sm text-[13px] font-medium text-primary-link hover:text-white ${focusRing}`}
             >
               Ver tudo na página do jogo
               <ChevronRight className="size-3.5" aria-hidden />
@@ -156,13 +156,13 @@ function PlatformRow({ entry }: { entry: UserGamePlatformEntry }) {
     <li className={rowGrid}>
       <span className="flex min-w-0 items-center gap-2">
         <Icon entry={entry} muted={!filled} />
-        <span className={filled ? 'text-gray-200' : 'text-gray-500'}>
+        <span className={filled ? 'text-gray-200' : 'text-gray-400'}>
           {nameOf(entry)}
         </span>
       </span>
       <span
         className={`justify-self-end whitespace-nowrap ${
-          filled ? `${valueClass} text-white` : 'text-gray-500'
+          filled ? `${valueClass} text-white` : 'text-gray-400'
         }`}
       >
         {hoursText(entry)}
@@ -187,7 +187,7 @@ export function PlatformList({
   onSeeDetails?: () => void
 }) {
   if (platforms.length === 0) {
-    return <span className="text-[13px] text-gray-500">Nenhuma registrada</span>
+    return <span className="text-[13px] text-gray-400">Nenhuma registrada</span>
   }
   const sorted = [...platforms].sort(
     (a, b) => (b.hoursPlayed ?? 0) - (a.hoursPlayed ?? 0)

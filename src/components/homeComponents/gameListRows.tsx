@@ -7,6 +7,7 @@ import { useRating } from '../../hooks/useRating'
 import { useReleaseCountdown } from '../../hooks/useReleaseCountdown'
 import type { SectionType } from '../../interfaces/games'
 import type { GameBase } from '../../types/games'
+import { formatAverage } from '../../utils/formatAverage'
 import { gamePath } from '../../utils/gamePath'
 import { shortPlatforms } from '../../utils/platformLabel'
 import {
@@ -21,11 +22,6 @@ import {
 } from '../../utils/releaseDate'
 import { GameCard } from '../gamesComponents/gameCard'
 import { rowLink } from './styles'
-
-const SCORE_FORMAT = new Intl.NumberFormat('pt-BR', {
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-})
 
 const SOON_DAYS = 7
 
@@ -42,15 +38,13 @@ export function RatedScore({
     igdbId.toString()
   )
 
-  const score =
-    isAverageLoading || isAverageError || !average || average.average == null
-      ? null
-      : SCORE_FORMAT.format(average.average)
+  const unavailable = isAverageLoading || isAverageError
+  const score = unavailable ? null : formatAverage(average?.average)
 
   if (score === null) {
     return (
       <p className="text-xs text-gray-400">
-        {isAverageLoading ? '—' : 'Sem avaliações'}
+        {unavailable ? '—' : 'Sem avaliações'}
       </p>
     )
   }

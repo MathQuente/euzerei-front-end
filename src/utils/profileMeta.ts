@@ -47,7 +47,7 @@ function joinPt(parts: string[]): string {
   return `${parts.slice(0, -1).join(', ')} e ${parts[parts.length - 1]}`
 }
 
-/** "395 jogos, 46 zerados e 3.886 h jogadas." ou o texto fixo sem números. */
+/** "395 jogos, 46 jogados e 3.886 h de jogo." ou o texto fixo sem números. */
 export function profileText(
   handle: string,
   stats?: Pick<ProfileStats, 'games' | 'zerados' | 'hours'> | null
@@ -57,8 +57,8 @@ export function profileText(
   if (stats && stats.games > 0) {
     parts.push(plural(stats.games, 'jogo', 'jogos'))
     if (stats.zerados && stats.zerados > 0)
-      parts.push(plural(stats.zerados, 'zerado', 'zerados'))
-    if (stats.hours >= 1) parts.push(`${formatCount(stats.hours)} h jogadas`)
+      parts.push(plural(stats.zerados, 'jogado', 'jogados'))
+    if (stats.hours >= 1) parts.push(`${formatCount(stats.hours)} h de jogo`)
   }
   return {
     title: `@${handle} no EuZerei`,

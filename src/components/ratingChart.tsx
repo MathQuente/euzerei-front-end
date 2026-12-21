@@ -12,7 +12,6 @@ const GHOST_STRIPES =
   'repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 6px, rgba(255,255,255,.03) 6px 12px)'
 
 function missingMessage(total: number) {
-  if (total === 0) return 'Ninguém avaliou ainda.'
   const missing = MIN_RATINGS_FOR_CHART - total
   return missing === 1
     ? 'Falta 1 avaliação para mostrar o gráfico.'

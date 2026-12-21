@@ -49,7 +49,7 @@ export function ReviewEditor({
             ? 'Entre na sua conta para escrever'
             : 'Escreva sua análise... (suporta markdown básico)'
         }
-        className={`w-full resize-y rounded-md bg-dark-bg px-3 py-2 text-sm text-white placeholder:text-gray-500 ${focusRing} ${locked ? 'opacity-60 cursor-not-allowed resize-none disabled:cursor-not-allowed' : ''}`}
+        className={`w-full resize-y rounded-md bg-dark-bg px-3 py-2 text-sm text-white placeholder:text-gray-400 ${focusRing} ${locked ? 'opacity-60 cursor-not-allowed resize-none disabled:cursor-not-allowed' : ''}`}
       />
       <div className="flex items-center justify-between">
         <span className="text-xs text-gray-400">

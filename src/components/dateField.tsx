@@ -121,7 +121,7 @@ export function DateField({
               disabled={disabled}
               aria-invalid={invalid}
               aria-describedby={invalid ? errorId : undefined}
-              className="w-24 bg-transparent tabular-nums text-white outline-none placeholder:text-gray-500"
+              className="w-24 bg-transparent tabular-nums text-white outline-none placeholder:text-gray-400"
             />
             <Popover.Trigger
               disabled={disabled}
