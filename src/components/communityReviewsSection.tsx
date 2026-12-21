@@ -36,7 +36,7 @@ export function CommunityReviewsSection({
         <SectionHeading className="mb-0">Análises da comunidade</SectionHeading>
         <Link
           to={gamePath({ igdbId, slug }, { reviews: true })}
-          className={`text-xs text-gray-400 hover:text-primary transition-colors ${focusRing} rounded-sm`}
+          className={`text-xs text-gray-400 hover:text-primary-link transition-colors ${focusRing} rounded-sm`}
         >
           Ver todas
         </Link>

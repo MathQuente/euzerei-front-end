@@ -315,7 +315,7 @@ export function PlatformImportResult<TResult>({
                   onClick={handleStartImport}
                   loading={isStarting}
                 >
-                  Tentar novamente
+                  Tentar de novo
                 </Button>
               )}
             </div>
@@ -375,7 +375,7 @@ export function PlatformImportResult<TResult>({
             </div>
           )}
           {slowImportNotice && !celebrating && (
-            <span className="text-xs text-gray-500">{slowImportNotice}</span>
+            <span className="text-xs text-gray-400">{slowImportNotice}</span>
           )}
         </div>
       )}

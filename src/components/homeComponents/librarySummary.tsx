@@ -3,7 +3,7 @@ import type { TotalPerStatus } from '../../types/games'
 import { textLink } from './styles'
 
 const SUMMARY_PARTS = [
-  { status: 'PLAYED', one: 'zerado', many: 'zerados' },
+  { status: 'PLAYED', one: 'jogado', many: 'jogados' },
   { status: 'PLAYING', one: 'jogando', many: 'jogando' },
   { status: 'BACKLOG', one: 'na fila', many: 'na fila' },
   {

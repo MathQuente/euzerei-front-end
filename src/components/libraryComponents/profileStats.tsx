@@ -131,9 +131,9 @@ export function ProfileStats({
         />
         <RailCell
           value={fmt(played)}
-          label="Zerados"
+          label="Jogados"
           tone="text-amber-400"
-          spoken={spokenCount(played, 'zerado', 'zerados')}
+          spoken={spokenCount(played, 'jogado', 'jogados')}
         />
         <RailCell
           value={fmt(playing)}
@@ -158,7 +158,7 @@ export function ProfileStats({
 
   const retryBlock = onRetry && (
     <div className="flex flex-wrap items-center gap-x-3 border-t border-dark-border px-4 py-1 text-sm text-gray-400 sm:px-6">
-      <output>Não foi possível carregar zerados, jogando e na fila.</output>
+      <output>Não foi possível carregar jogados, jogando e na fila.</output>
       <button
         type="button"
         onClick={retry}
@@ -187,9 +187,9 @@ export function ProfileStats({
         <Cell
           icon={<Gamepad2 className={iconClass} />}
           value={fmt(played)}
-          label="Zerados"
+          label="Jogados"
           tone="text-amber-400"
-          spoken={spokenCount(played, 'zerado', 'zerados')}
+          spoken={spokenCount(played, 'jogado', 'jogados')}
         />
         <Cell
           icon={<Play className={iconClass} />}

@@ -5,7 +5,7 @@ import { CoverWall } from './coverWall'
 import { textLink } from './styles'
 
 const LEGEND = [
-  { status: 'PLAYED', label: 'Zerado' },
+  { status: 'PLAYED', label: 'Jogado' },
   { status: 'PLAYING', label: 'Jogando' },
   { status: 'BACKLOG', label: 'Na fila' },
   { status: 'WISHLIST', label: 'Desejo' },
@@ -20,7 +20,7 @@ export function LoggedOutHero({ covers }: { covers: string[] }) {
         </h1>
         <p className="mt-4 max-w-md leading-relaxed text-gray-400">
           Guarde cada jogo no status certo, com horas por plataforma, nota e
-          review. Dá para trazer sua biblioteca da Steam, da PSN e do Xbox.
+          análise. Dá para trazer sua biblioteca da Steam, da PSN e do Xbox.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
           <Link

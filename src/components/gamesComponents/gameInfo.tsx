@@ -51,7 +51,6 @@ export function GameInfo({ game, onClose }: GameInfoProps) {
   )
   const { gameStatus } = useGameStatus(user ? igdbId : undefined)
   const { average } = useRating(igdbId)
-  const hasCommunityAverage = average?.average != null
 
   if (!game || !igdbId) return null
 
@@ -151,7 +150,7 @@ export function GameInfo({ game, onClose }: GameInfoProps) {
               </p>
             )}
             {((inWishlist && isUpcoming && releaseDate) ||
-              (!inWishlist && hasCommunityAverage)) && (
+              (!inWishlist && average !== undefined)) && (
               <p className="flex flex-wrap items-baseline gap-x-2 text-[13px] text-gray-400">
                 {inWishlist && isUpcoming && releaseDate && (
                   <span>
@@ -167,10 +166,10 @@ export function GameInfo({ game, onClose }: GameInfoProps) {
                     )}
                   </span>
                 )}
-                {!inWishlist && hasCommunityAverage && (
+                {!inWishlist && average !== undefined && (
                   <span className="inline-flex items-center gap-1.5">
                     <RatingAverage game={game} justAverage />
-                    média da comunidade
+                    {average.average != null && 'média da comunidade'}
                   </span>
                 )}
               </p>

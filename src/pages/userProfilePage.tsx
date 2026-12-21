@@ -95,7 +95,7 @@ export function UserProfilePage() {
           description="Tente de novo em instantes."
           primaryAction={
             <Button variant="secondary" size="md" onClick={() => refetch()}>
-              Tentar novamente
+              Tentar de novo
             </Button>
           }
         />

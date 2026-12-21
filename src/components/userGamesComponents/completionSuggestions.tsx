@@ -159,7 +159,7 @@ function SuggestionItem({
                 Ainda não terminei
               </Button>
             </div>
-            <p id={noteId} className="text-[11px] leading-[14px] text-gray-500">
+            <p id={noteId} className="text-[11px] leading-[14px] text-gray-400">
               Não sugerimos este jogo de novo.
             </p>
           </>
@@ -342,7 +342,7 @@ export function CompletionSuggestionsBlock({
                   className="min-h-11"
                   onClick={() => refetch()}
                 >
-                  Tentar novamente
+                  Tentar de novo
                 </Button>
               </div>
             </div>

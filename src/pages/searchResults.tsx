@@ -158,7 +158,7 @@ export function SearchResults() {
               size="md"
               onClick={() => refetchGames()}
             >
-              Tentar novamente
+              Tentar de novo
             </Button>
           }
         />
@@ -228,7 +228,7 @@ export function SearchResults() {
         description="A conexão falhou ou o servidor não respondeu. Tente de novo em instantes."
         primaryAction={
           <Button variant="secondary" size="md" onClick={() => refetchUsers()}>
-            Tentar novamente
+            Tentar de novo
           </Button>
         }
       />

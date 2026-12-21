@@ -262,7 +262,7 @@ export function UserProfileForm({
             </label>
           </div>
         </div>
-        <p className="px-4 pb-3 text-xs text-gray-500 sm:px-5">
+        <p className="px-4 pb-3 text-xs text-gray-400 sm:px-5">
           Banner e foto: PNG, JPEG, GIF ou WebP, até 3 MB.
         </p>
       </div>
@@ -294,7 +294,7 @@ export function UserProfileForm({
             spellCheck={false}
             aria-invalid={errors.userName ? true : undefined}
             aria-describedby="userName-hint"
-            className={`block min-h-11 w-full rounded-lg border bg-dark-bg px-3 text-sm [@media(max-width:639px)]:text-base text-white placeholder-gray-500 transition-colors duration-150 ${
+            className={`block min-h-11 w-full rounded-lg border bg-dark-bg px-3 text-sm [@media(max-width:639px)]:text-base text-white placeholder-gray-400 transition-colors duration-150 ${
               errors.userName ? 'border-red-400' : 'border-dark-border'
             } ${fieldFocus}`}
             {...registerField('userName', {
@@ -316,7 +316,7 @@ export function UserProfileForm({
                 '3 a 30 caracteres, sem espaço: letras, números, _ e -. Aparece como @nome e vira o endereço do perfil.'}
             </p>
             <span
-              className="shrink-0 font-display text-xs tabular-nums text-gray-500"
+              className="shrink-0 font-display text-xs tabular-nums text-gray-400"
               aria-hidden="true"
             >
               {nameLength}/30

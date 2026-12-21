@@ -8,7 +8,7 @@ import { notify } from '../utils/notify'
 import { api, setAccountDeletionInProgress } from './useApi'
 import { useAuth } from './useAuth'
 
-const FALLBACK_ERROR = 'Não foi possível excluir a conta. Tente novamente.'
+const FALLBACK_ERROR = 'Não foi possível excluir a conta. Tente de novo.'
 
 export function useDeleteAccount() {
   const { clearSession } = useAuth()

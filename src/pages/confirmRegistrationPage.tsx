@@ -44,7 +44,7 @@ export function ConfirmRegistrationPage() {
       setErrorMessage(
         getErrorMessage(
           error,
-          'Não foi possível concluir agora. Tente novamente.'
+          'Não foi possível concluir agora. Tente de novo.'
         )
       )
     } finally {

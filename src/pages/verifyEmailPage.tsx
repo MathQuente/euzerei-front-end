@@ -59,7 +59,7 @@ export function VerifyEmailPage() {
       setErrorMessage(
         getErrorMessage(
           error,
-          'Não foi possível confirmar agora. Tente novamente.'
+          'Não foi possível confirmar agora. Tente de novo.'
         )
       )
     } finally {

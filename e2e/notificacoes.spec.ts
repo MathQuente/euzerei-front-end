@@ -135,7 +135,7 @@ test('erro com nova tentativa', async ({ page }) => {
   await bell(page).click()
 
   await page
-    .getByRole('button', { name: 'Tentar novamente' })
+    .getByRole('button', { name: 'Tentar de novo' })
     .click({ timeout: 20_000 })
 
   await expect(page.getByText('@ana começou a seguir você')).toBeVisible()

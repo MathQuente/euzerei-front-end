@@ -99,7 +99,7 @@ export function FavoriteGamesSection({
             onClick={() => refetch()}
             className={inlineAction}
           >
-            Tentar novamente
+            Tentar de novo
           </button>
         </p>
       </section>

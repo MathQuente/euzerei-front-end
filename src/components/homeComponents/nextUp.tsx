@@ -280,7 +280,7 @@ export function NextUp({
                       <span className="line-clamp-2 min-w-0 flex-1 text-[14.5px] leading-snug text-gray-100">
                         {game.name}
                       </span>
-                      <span className="hidden flex-none text-xs text-gray-500 transition-colors group-hover:text-primary-link sm:inline">
+                      <span className="hidden flex-none text-xs text-gray-400 transition-colors group-hover:text-primary-link sm:inline">
                         Ver primeiro
                         <ChevronRight
                           className="ml-0.5 inline size-3.5 align-[-2px]"

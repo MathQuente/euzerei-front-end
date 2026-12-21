@@ -176,18 +176,18 @@ describe('profileText com números', () => {
 
   it('jogos, zerados e horas', () => {
     expect(t({ games: 395, zerados: 46, hours: 3886.4 })).toBe(
-      '395 jogos, 46 zerados e 3.886 h jogadas.'
+      '395 jogos, 46 jogados e 3.886 h de jogo.'
     )
   })
 
   it('sem zerados disponível', () => {
     expect(t({ games: 395, zerados: null, hours: 3886 })).toBe(
-      '395 jogos e 3.886 h jogadas.'
+      '395 jogos e 3.886 h de jogo.'
     )
   })
 
   it('singular', () => {
-    expect(t({ games: 1, zerados: 1, hours: 0 })).toBe('1 jogo e 1 zerado.')
+    expect(t({ games: 1, zerados: 1, hours: 0 })).toBe('1 jogo e 1 jogado.')
   })
 
   it('biblioteca vazia ou sem dados: texto fixo', () => {
@@ -269,7 +269,7 @@ describe('applyProfileMeta', () => {
       stats: { games: 395, zerados: 46, hours: 3886 },
     })
     expect(withStats).toContain(
-      'content="395 jogos, 46 zerados e 3.886 h jogadas."'
+      'content="395 jogos, 46 jogados e 3.886 h de jogo."'
     )
   })
 

@@ -1,10 +1,11 @@
 import { Rating } from '@mui/material'
 import { Star, X } from 'lucide-react'
 import { type SyntheticEvent, useState } from 'react'
-import { PRIMARY, PRIMARY_LIGHT } from '../constants/colors'
+import { PRIMARY_LIGHT } from '../constants/colors'
 import { useRating } from '../hooks/useRating'
 import type { RatingAverageProps } from '../interfaces/games'
 import { focusRing } from '../styles/focus'
+import { formatAverage } from '../utils/formatAverage'
 
 export function RatingAverage({
   game,
@@ -34,18 +35,17 @@ export function RatingAverage({
     )
   if (isError) return null
 
-  const averageDisplay = (() => {
-    if (isAverageLoading) return '—'
-    if (isAverageError || !average || average.average == null)
-      return 'Sem avaliações'
-    return Math.floor(average.average * 10) / 10
-  })()
+  const formatted = formatAverage(average?.average)
+  const isUnrated = !isAverageLoading && !isAverageError && formatted === null
 
   if (justAverage) {
+    if (isUnrated) {
+      return <p className="text-sm text-gray-400">Ainda sem avaliações</p>
+    }
     return (
       <div className="flex items-center gap-1.5">
-        <Star className="size-4 text-primary fill-primary" />
-        <p className="text-xl font-bold text-white">{averageDisplay}</p>
+        <Star className="size-4 text-primary-light fill-primary-light" />
+        <p className="text-xl font-bold text-white">{formatted ?? '—'}</p>
       </div>
     )
   }
@@ -56,7 +56,7 @@ export function RatingAverage({
 
   if (!gameIsReleased) {
     return (
-      <p className="text-sm text-gray-500">Este jogo ainda não foi lançado.</p>
+      <p className="text-sm text-gray-400">Este jogo ainda não foi lançado.</p>
     )
   }
 
@@ -81,14 +81,17 @@ export function RatingAverage({
             sx={{
               position: 'absolute',
               zIndex: 1,
-              '& .MuiRating-icon': { color: PRIMARY },
+              '& .MuiRating-icon': { color: PRIMARY_LIGHT },
+              // sem isto a prévia abaixo da nota salva não aparece
+              opacity: hoverValue === null ? 1 : 0.3,
             }}
           />
           <Rating
             name="hover-rating"
             value={hoverValue ?? userRating}
             onChange={handleRatingChange}
-            onChangeActive={(_, v) => setHoverValue(v)}
+            // o MUI manda -1 quando o mouse sai
+            onChangeActive={(_, v) => setHoverValue(v === -1 ? null : v)}
             onMouseLeave={() => setHoverValue(null)}
             disabled={isMutating}
             precision={0.5}
@@ -96,14 +99,14 @@ export function RatingAverage({
             sx={{
               position: 'relative',
               zIndex: 2,
-              '& .MuiRating-icon': { color: PRIMARY_LIGHT, opacity: 0.7 },
+              '& .MuiRating-icon': { color: PRIMARY_LIGHT },
             }}
           />
         </div>
         {showValue && userRating != null && (
-          <span className="font-display text-[15px] font-extrabold tabular-nums text-primary-light">
-            {String(userRating).replace('.', ',')}
-            <span className="font-normal text-gray-500">/5</span>
+          <span className="font-display text-[15px] font-extrabold tabular-nums text-primary-link">
+            {userRating.toLocaleString('pt-BR')}
+            <span className="font-normal text-gray-400">/5</span>
           </span>
         )}
         {userRating && (
@@ -121,11 +124,15 @@ export function RatingAverage({
       </div>
       {!isForGamePage && (
         <p className="text-xs">
-          <span className="text-gray-500">Sua nota: </span>
-          <span className="text-gray-300 font-medium">{userRating ?? '—'}</span>
-          <span className="mx-1.5 text-gray-500">·</span>
-          <span className="text-gray-500">Média: </span>
-          <span className="text-gray-300 font-medium">{averageDisplay}</span>
+          <span className="text-gray-400">Sua nota: </span>
+          <span className="text-gray-300 font-medium">
+            {userRating?.toLocaleString('pt-BR') ?? '—'}
+          </span>
+          <span className="mx-1.5 text-gray-400">·</span>
+          <span className="text-gray-400">Média: </span>
+          <span className="text-gray-300 font-medium">
+            {formatted ?? (isUnrated ? 'Sem avaliações' : '—')}
+          </span>
         </p>
       )}
     </div>

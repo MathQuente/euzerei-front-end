@@ -21,7 +21,7 @@ const PLATFORMS: Record<string, Record<string, LinkMessage>> = {
     },
     failed: {
       type: 'error',
-      text: 'Não foi possível confirmar sua conta Steam. Tente novamente.',
+      text: 'Não foi possível confirmar sua conta Steam. Tente de novo.',
     },
   },
   xbox: {
@@ -40,7 +40,7 @@ const PLATFORMS: Record<string, Record<string, LinkMessage>> = {
     },
     failed: {
       type: 'error',
-      text: 'Não foi possível confirmar sua conta Xbox. Tente novamente.',
+      text: 'Não foi possível confirmar sua conta Xbox. Tente de novo.',
     },
   },
 }

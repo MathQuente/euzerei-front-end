@@ -122,12 +122,12 @@ export function LibraryShelves({
     <div className="mt-2">
       <StatusShelf
         status="PLAYED"
-        title="Zerados"
+        title="Jogados"
         games={games.PLAYED.slice(0, MAX_PER_SHELF)}
         summary={
           readOnly
-            ? `${gameCount(totalOf('PLAYED'))} zerados`
-            : `${gameCount(totalOf('PLAYED'))} que você já zerou`
+            ? gameCount(totalOf('PLAYED'))
+            : `${gameCount(totalOf('PLAYED'))} que você já jogou`
         }
         emptyText={empty(
           'Nenhum jogo ainda. Os que você terminar aparecem aqui.'

@@ -124,7 +124,7 @@ export function GameReviewsPage() {
           description="A conexão falhou ou o servidor não respondeu. Tente de novo em instantes."
           primaryAction={
             <Button variant="secondary" size="md" onClick={() => ref.refetch()}>
-              Tentar novamente
+              Tentar de novo
             </Button>
           }
         />
@@ -222,7 +222,7 @@ export function GameReviewsPage() {
                 </p>
               </div>
               <Button variant="secondary" size="md" onClick={() => refetch()}>
-                Tentar novamente
+                Tentar de novo
               </Button>
             </div>
           ) : total === 0 ? (

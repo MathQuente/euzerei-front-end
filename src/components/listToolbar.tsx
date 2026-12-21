@@ -252,7 +252,7 @@ function SearchField({
         placeholder={placeholder}
         aria-label={placeholder}
         maxLength={100}
-        className={`h-11 w-full rounded-lg border border-dark-border bg-dark-bg-darker pl-8 pr-8 text-sm text-white placeholder-gray-500 transition-colors duration-150 sm:h-9 [@media(max-width:639px)]:text-base [&::-webkit-search-cancel-button]:hidden ${fieldFocus}`}
+        className={`h-11 w-full rounded-lg border border-dark-border bg-dark-bg-darker pl-8 pr-8 text-sm text-white placeholder-gray-400 transition-colors duration-150 sm:h-9 [@media(max-width:639px)]:text-base [&::-webkit-search-cancel-button]:hidden ${fieldFocus}`}
       />
       {draft && (
         <button
@@ -317,7 +317,7 @@ function StatusTabs({
             {tab.label}
             {tab.count !== undefined && (
               <span
-                className={`font-display text-[11px] tabular-nums ${tab.countClass ?? 'text-gray-500'}`}
+                className={`font-display text-[11px] tabular-nums ${tab.countClass ?? 'text-gray-400'}`}
               >
                 {tab.count}
               </span>

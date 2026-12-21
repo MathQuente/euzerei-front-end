@@ -72,7 +72,7 @@ export function AuthProvider({ children }: { children: JSX.Element }) {
         field: isPasswordError ? ('password' as const) : ('email' as const),
         message: getErrorMessage(
           error,
-          'Não foi possível criar a conta. Tente novamente.'
+          'Não foi possível criar a conta. Tente de novo.'
         ),
       }
     }
