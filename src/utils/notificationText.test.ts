@@ -21,6 +21,24 @@ const imported = (data: Record<string, unknown>) =>
   )?.title
 
 describe('notificationText', () => {
+  it('WRAPPED_READY leva à retrospectiva do ano', () => {
+    expect(notificationText(item('WRAPPED_READY', { year: 2026 }))).toEqual({
+      title: 'Sua retrospectiva de 2026 está pronta',
+      detail: 'Veja os jogos que você zerou',
+      to: '/retrospectiva/2026',
+    })
+  })
+
+  it.each([
+    ['sem ano', {}],
+    ['ano como texto', { year: '2026' }],
+    ['ano antes de 2026', { year: 2025 }],
+    ['ano com decimal', { year: 2026.5 }],
+    ['ano absurdo', { year: 99999 }],
+  ])('WRAPPED_READY %s é escondido', (_label, data) => {
+    expect(notificationText(item('WRAPPED_READY', data))).toBeNull()
+  })
+
   it.each([
     [
       { added: 12, updated: 30 },

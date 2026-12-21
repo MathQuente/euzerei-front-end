@@ -19,6 +19,7 @@ import type {
   NotificationPage,
   UnreadCountResponse,
 } from '../types/notification'
+import type { Wrapped } from '../types/wrapped'
 import type {
   LibraryPlatform,
   PlatformConsole,
@@ -377,6 +378,10 @@ export const api = {
       {}
     )
     return response
+  },
+  getWrapped: async (year: number) => {
+    const response = await http.get<Wrapped>(`/users/me/retrospectiva/${year}`)
+    return response.data
   },
   getUnreadNotificationCount: async () => {
     const response = await http.get<UnreadCountResponse>(

@@ -38,6 +38,7 @@ import { UserGamesPageByStatus } from './pages/userGamesPages'
 import { UserLibrary } from './pages/userLibrary'
 import { UserProfilePage } from './pages/userProfilePage'
 import { VerifyEmailPage } from './pages/verifyEmailPage'
+import { WrappedPage } from './pages/wrappedPage'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -125,6 +126,14 @@ const router = createBrowserRouter([
             element: (
               <RequireAuth>
                 <UserLibrary />
+              </RequireAuth>
+            ),
+          },
+          {
+            path: '/retrospectiva/:year',
+            element: (
+              <RequireAuth>
+                <WrappedPage />
               </RequireAuth>
             ),
           },

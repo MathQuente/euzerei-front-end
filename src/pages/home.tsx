@@ -9,6 +9,7 @@ import { NextUp } from '../components/homeComponents/nextUp'
 import { PlayingNow } from '../components/homeComponents/playingNow'
 import { sectionTitle } from '../components/homeComponents/styles'
 import { Welcome } from '../components/homeComponents/welcome'
+import { WrappedBanner } from '../components/homeComponents/wrappedBanner'
 import { useAuth } from '../hooks/useAuth'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useFeaturedGames } from '../hooks/useFeaturedGames'
@@ -139,6 +140,7 @@ function LoggedInTop() {
         playing={playingTotal}
         backlog={backlogTotal}
       />
+      <WrappedBanner />
       <div
         className={`mt-6 grid grid-cols-1 gap-10 lg:gap-14 ${
           playing.length > 1
