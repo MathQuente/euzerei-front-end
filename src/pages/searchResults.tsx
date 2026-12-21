@@ -4,6 +4,7 @@ import AvatarImage from '../components/avatarImage'
 import { BackButton } from '../components/backButton'
 import { Button, buttonClasses } from '../components/button'
 import { Pagination } from '../components/pagination'
+import { SearchBar } from '../components/searchBar'
 import { SearchResultCard } from '../components/searchResultCard'
 import { StatusMessage } from '../components/statusMessage'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -266,6 +267,10 @@ export function SearchResults() {
   return (
     <>
       <BackButton className="mt-4 mb-2" />
+
+      <div className="mb-3 md:hidden">
+        <SearchBar page />
+      </div>
 
       <h1 className="mb-1 text-center sm:text-left text-white text-lg sm:text-xl font-bold break-words">
         Resultados para "{query}"

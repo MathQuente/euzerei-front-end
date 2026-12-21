@@ -27,6 +27,7 @@ import { PrivacyPage } from './pages/privacyPage'
 import { PublicUserGamesPage } from './pages/publicUserGamesPage'
 import { ResetPasswordPage } from './pages/resetPasswordPage'
 import { RoulettePage } from './pages/roulettePage'
+import { SearchPage } from './pages/searchPage'
 import { SearchResults } from './pages/searchResults'
 import { AccountTab } from './pages/settings/accountTab'
 import { ImportTab } from './pages/settings/importTab'
@@ -92,6 +93,10 @@ const router = createBrowserRouter([
           {
             path: '/',
             element: <Home />,
+          },
+          {
+            path: '/search',
+            element: <SearchPage />,
           },
           {
             path: '/search/:query',

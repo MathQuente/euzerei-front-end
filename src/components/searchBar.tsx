@@ -5,19 +5,19 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import type { SearchBarProps } from '../interfaces/ui'
 import { fieldFocus, focusRing } from '../styles/focus'
 
-export function SearchBar({
-  isMobile,
-  inputRef,
-  autoFocus,
-  onClose,
-}: SearchBarProps) {
+export const SEARCH_FIELD_ID = 'busca-pagina'
+
+/**
+ * `page` é o campo das telas de busca: mantém o termo, fecha o teclado ao enviar
+ * e usa 16px de letra, abaixo disso o iPhone dá zoom ao focar.
+ */
+export function SearchBar({ page, autoFocus, className }: SearchBarProps) {
   const { query } = useParams()
   const navigate = useNavigate()
   const { pathname, search: locationSearch } = useLocation()
-  const internalInputRef = useRef<HTMLInputElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
   const [search, setSearch] = useState<string>('')
 
-  const actualInputRef = inputRef || internalInputRef
   const justSubmittedRef = useRef(false)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies(pathname): pathname só dispara o efeito, o campo volta ao termo da URL ao trocar de rota
@@ -33,8 +33,8 @@ export function SearchBar({
     if (!autoFocus) return
 
     const id = window.setTimeout(() => {
-      actualInputRef.current?.focus()
-      const el = actualInputRef.current
+      inputRef.current?.focus()
+      const el = inputRef.current
       if (el) {
         const len = el.value.length
         el.setSelectionRange(len, len)
@@ -42,25 +42,22 @@ export function SearchBar({
     }, 30)
 
     return () => clearTimeout(id)
-  }, [autoFocus, actualInputRef])
+  }, [autoFocus])
 
   const handleSearch = (e: FormEvent) => {
     e.preventDefault()
     const term = search.trim()
     if (term) {
-      justSubmittedRef.current = !(
-        pathname.startsWith('/search/') && query === term
-      )
+      justSubmittedRef.current =
+        !page && !(pathname.startsWith('/search/') && query === term)
       const keepTab =
         pathname.startsWith('/search/') &&
         new URLSearchParams(locationSearch).get('tab') === 'pessoas'
       navigate(
         `/search/${encodeURIComponent(term)}${keepTab ? '?tab=pessoas' : ''}`
       )
-      setSearch('')
-      if (isMobile) {
-        onClose?.()
-      }
+      if (page) inputRef.current?.blur()
+      else setSearch('')
     }
   }
 
@@ -74,10 +71,9 @@ export function SearchBar({
       <div className="relative flex items-center">
         <Search className="absolute left-2.5 text-gray-400 pointer-events-none size-4" />
         <input
-          ref={actualInputRef}
-          className={`${
-            isMobile ? 'w-full' : 'w-60'
-          } pl-8 pr-7 py-1.5 bg-dark-bg-darker text-sm text-white placeholder-gray-400 rounded-lg border border-dark-border ${fieldFocus} transition-colors duration-150`}
+          ref={inputRef}
+          id={page ? SEARCH_FIELD_ID : undefined}
+          className={`${page ? 'h-11 w-full text-base' : `py-1.5 text-base md:text-sm ${className ?? 'w-60'}`} pl-8 pr-7 bg-dark-bg-darker text-white placeholder-gray-400 rounded-lg border border-dark-border ${fieldFocus} transition-colors duration-150`}
           type="text"
           value={search}
           onChange={e => setSearch(e.target.value)}
@@ -90,7 +86,7 @@ export function SearchBar({
             className={`absolute right-2 text-gray-400 hover:text-gray-300 transition-colors rounded-sm ${focusRing}`}
             onClick={() => {
               setSearch('')
-              actualInputRef.current?.focus()
+              inputRef.current?.focus()
             }}
             title="Limpar busca"
             aria-label="Limpar busca"

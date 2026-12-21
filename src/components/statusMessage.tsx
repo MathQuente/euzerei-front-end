@@ -57,7 +57,7 @@ export function StatusMessage({
 
       {showSearch && (
         <div className="w-full max-w-xs">
-          <SearchBar isMobile />
+          <SearchBar className="w-full" />
         </div>
       )}
 
