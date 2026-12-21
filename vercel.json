@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
+    { "src": "^/users/([^/]+)/?$", "dest": "/api/profile?ref=$1" },
+    { "src": "^/_share/og/?$", "dest": "/api/og" },
     {
       "src": "/api/(.*)",
       "dest": "https://euzerei-api.onrender.com/$1",
@@ -15,6 +17,10 @@
       ]
     }
   ],
+  "functions": {
+    "api/profile.ts": { "includeFiles": "dist/index.html" },
+    "api/og.ts": { "includeFiles": "api/_fonts/**" }
+  },
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
   "headers": [
     {
