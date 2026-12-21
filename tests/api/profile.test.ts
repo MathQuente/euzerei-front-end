@@ -7,6 +7,7 @@ const INDEX = `<html><head><title>EuZerei</title>
 
 vi.mock('node:fs', () => ({ readFileSync: () => INDEX }))
 
+import { lookupFavoriteCovers, lookupZerados } from '../../api/_lib/profile'
 import handler from '../../api/profile'
 
 const request = (ref?: string) =>
@@ -129,5 +130,42 @@ describe('api/profile', () => {
     expect(res.status).toBe(503)
     expect(res.headers.get('cache-control')).toBe('no-store')
     vi.doUnmock('node:fs')
+  })
+})
+
+describe('lookupZerados e lookupFavoriteCovers', () => {
+  const ok = (body: object) =>
+    (async () => new Response(JSON.stringify(body))) as unknown as typeof fetch
+  const fail = (async () =>
+    new Response('x', { status: 500 })) as unknown as typeof fetch
+
+  it('zerados: lê PLAYED, null se falhar ou faltar', async () => {
+    const body = {
+      totalPerStatus: [
+        { status: 'BACKLOG', totalGames: 9 },
+        { status: 'PLAYED', totalGames: 46 },
+      ],
+    }
+    expect(await lookupZerados('ana-zerou', ok(body))).toBe(46)
+    expect(await lookupZerados('ana-zerou', fail)).toBeNull()
+    expect(
+      await lookupZerados('ana-zerou', ok({ totalPerStatus: [] }))
+    ).toBeNull()
+    expect(await lookupZerados('a"b', ok(body))).toBeNull()
+  })
+
+  it('favoritos: só capas aceitas, no máximo 4; null se falhar', async () => {
+    const good = (n: number) =>
+      `https://images.igdb.com/igdb/image/upload/t_cover_big/c${n}.jpg`
+    const games = [
+      ...[1, 2, 3, 4, 5].map(n => ({ coverUrl: good(n) })),
+      { coverUrl: 'https://evil.test/x.jpg' },
+    ]
+    const out = await lookupFavoriteCovers('ana-zerou', ok({ games }))
+    expect(out).toEqual([good(1), good(2), good(3), good(4)])
+    expect(await lookupFavoriteCovers('ana-zerou', ok({ games: [] }))).toEqual(
+      []
+    )
+    expect(await lookupFavoriteCovers('ana-zerou', fail)).toBeNull()
   })
 })

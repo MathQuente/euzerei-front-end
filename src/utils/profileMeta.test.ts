@@ -2,11 +2,14 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
   applyProfileMeta,
-  avatarVersion,
+  cardVersion,
   escapeHtml,
+  formatCount,
+  formatFollowers,
   parseProfileRef,
   profileText,
   safeAvatarUrl,
+  safeCoverUrl,
 } from './profileMeta'
 
 const BASE_HTML = `<!DOCTYPE html>
@@ -139,11 +142,81 @@ describe('safeAvatarUrl', () => {
   })
 })
 
-describe('avatarVersion', () => {
-  it('muda quando o avatar muda e é estável', () => {
-    expect(avatarVersion('a')).toBe(avatarVersion('a'))
-    expect(avatarVersion('a')).not.toBe(avatarVersion('b'))
-    expect(avatarVersion(null)).toBe('0')
+describe('cardVersion', () => {
+  it('muda quando qualquer parte muda e é estável', () => {
+    expect(cardVersion(['a', 1])).toBe(cardVersion(['a', 1]))
+    expect(cardVersion(['a', 1])).not.toBe(cardVersion(['a', 2]))
+    expect(cardVersion(['a', 1])).not.toBe(cardVersion(['b', 1]))
+  })
+
+  it('sem nada vale 0', () => {
+    expect(cardVersion([null, undefined])).toBe('0')
+  })
+})
+
+describe('formatCount e formatFollowers', () => {
+  it('usa ponto de milhar e arredonda', () => {
+    expect(formatCount(3886.89)).toBe('3.887')
+    expect(formatCount(395)).toBe('395')
+    expect(formatCount(12450)).toBe('12.450')
+  })
+
+  it('seguidores: número até 999, "mil" depois', () => {
+    expect(formatFollowers(0)).toBe('0')
+    expect(formatFollowers(999)).toBe('999')
+    expect(formatFollowers(1000)).toBe('1 mil')
+    expect(formatFollowers(1234)).toBe('1,2 mil')
+    expect(formatFollowers(12000)).toBe('12 mil')
+  })
+})
+
+describe('profileText com números', () => {
+  const t = (s: Parameters<typeof profileText>[1]) =>
+    profileText('ana', s).description
+
+  it('jogos, zerados e horas', () => {
+    expect(t({ games: 395, zerados: 46, hours: 3886.4 })).toBe(
+      '395 jogos, 46 zerados e 3.886 h jogadas.'
+    )
+  })
+
+  it('sem zerados disponível', () => {
+    expect(t({ games: 395, zerados: null, hours: 3886 })).toBe(
+      '395 jogos e 3.886 h jogadas.'
+    )
+  })
+
+  it('singular', () => {
+    expect(t({ games: 1, zerados: 1, hours: 0 })).toBe('1 jogo e 1 zerado.')
+  })
+
+  it('biblioteca vazia ou sem dados: texto fixo', () => {
+    const fixed = 'Veja a biblioteca de jogos de @ana no EuZerei.'
+    expect(t({ games: 0, zerados: 0, hours: 0 })).toBe(fixed)
+    expect(t(null)).toBe(fixed)
+    expect(t(undefined)).toBe(fixed)
+  })
+})
+
+describe('safeCoverUrl', () => {
+  it('aceita só o host de imagens da IGDB', () => {
+    const ok = 'https://images.igdb.com/igdb/image/upload/t_cover_big/co1.jpg'
+    expect(safeCoverUrl(ok)).toBe(ok)
+  })
+
+  it('recusa outros hosts, http, credenciais e caminhos', () => {
+    for (const bad of [
+      'http://images.igdb.com/igdb/image/upload/a.jpg',
+      'https://images.igdb.com.evil.com/igdb/image/upload/a.jpg',
+      'https://evil.com/igdb/image/upload/a.jpg',
+      'https://u@images.igdb.com/igdb/image/upload/a.jpg',
+      'https://images.igdb.com/other/a.jpg',
+      '',
+      null,
+      undefined,
+    ]) {
+      expect(safeCoverUrl(bad as string)).toBeNull()
+    }
   })
 })
 
@@ -188,6 +261,16 @@ describe('applyProfileMeta', () => {
       handle: '"><script>x</script>',
     })
     expect(hostile).not.toContain('<script>')
+  })
+
+  it('descrição com números quando há stats', () => {
+    const withStats = applyProfileMeta(BASE_HTML, {
+      ...input,
+      stats: { games: 395, zerados: 46, hours: 3886 },
+    })
+    expect(withStats).toContain(
+      'content="395 jogos, 46 zerados e 3.886 h jogadas."'
+    )
   })
 
   it('handle longo continua inteiro (o corte é do cartão)', () => {

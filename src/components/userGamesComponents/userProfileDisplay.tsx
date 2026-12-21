@@ -10,6 +10,7 @@ import type { TotalPerStatus } from '../../types/games'
 import { buttonClasses } from '../button'
 import { FollowToggleButton } from '../followToggleButton'
 import { ProfileHeader } from '../libraryComponents/profileHeader'
+import { ProfileShareMenu } from '../profileShareMenu'
 import { UserListModal } from '../userListModal'
 
 export function UserProfileDisplay({
@@ -66,16 +67,22 @@ export function UserProfileDisplay({
         onFollowersClick={() => setFollowersModalOpen(true)}
         onFollowingClick={() => setFollowingModalOpen(true)}
         actions={
-          <Link
-            to="/configuracoes"
-            className={buttonClasses({
-              variant: 'secondary',
-              className: 'gap-1.5 bg-dark-bg-darker/85',
-            })}
-          >
-            <Settings className="size-4" aria-hidden="true" />
-            Configurações
-          </Link>
+          <>
+            <ProfileShareMenu
+              user={{ id: profileUser.id, userName: profileUser.userName }}
+              className="bg-dark-bg-darker/85"
+            />
+            <Link
+              to="/configuracoes"
+              className={buttonClasses({
+                variant: 'secondary',
+                className: 'gap-1.5 bg-dark-bg-darker/85',
+              })}
+            >
+              <Settings className="size-4" aria-hidden="true" />
+              Configurações
+            </Link>
+          </>
         }
       />
 
