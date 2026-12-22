@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from '../utils/twMerge'
 
 /** Título de seção de cartão: o mesmo em todo o app (jogo, configurações, janelas). */
 export function SectionHeading({

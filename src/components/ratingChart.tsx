@@ -36,12 +36,12 @@ function FewRatings({ total, tall }: { total: number; tall?: boolean }) {
       </div>
       <div className="flex flex-col gap-1">
         <p
-          className={`font-semibold text-white ${tall ? 'text-[15px]' : 'text-[13px]'}`}
+          className={`font-semibold text-white ${tall ? 'text-corpo' : 'text-corpo-s'}`}
         >
           {missingMessage(total)}
         </p>
         {tall && (
-          <p className="text-[13px] text-gray-400">
+          <p className="text-corpo-s text-gray-400">
             O gráfico mostra como as notas se dividem de 0,5 a 5.
           </p>
         )}

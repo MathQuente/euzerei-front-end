@@ -2,12 +2,12 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { useQuery } from '@tanstack/react-query'
 import { ChevronDown, ChevronUp, Crown, Search, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { twMerge } from 'tailwind-merge'
 import { api } from '../../hooks/useApi'
 import { fieldFocus, focusRing } from '../../styles/focus'
 import type { GameBase, GameCardData } from '../../types/games'
 import { FAVORITE_SLOTS } from '../../utils/favorites'
 import { releaseYear } from '../../utils/releaseDate'
+import { twMerge } from '../../utils/twMerge'
 
 const SEARCH_DELAY_MS = 250
 const MIN_QUERY_LENGTH = 2

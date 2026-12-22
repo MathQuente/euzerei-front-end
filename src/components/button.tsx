@@ -1,6 +1,6 @@
-import { twMerge } from 'tailwind-merge'
 import type { ButtonProps } from '../interfaces/ui'
 import { focusRing } from '../styles/focus'
+import { twMerge } from '../utils/twMerge'
 
 const baseStyles = `inline-flex items-center justify-center rounded-md font-medium transition-colors duration-200 active:scale-[0.98] ${focusRing} max-sm:min-h-11 disabled:opacity-50 disabled:cursor-not-allowed`
 

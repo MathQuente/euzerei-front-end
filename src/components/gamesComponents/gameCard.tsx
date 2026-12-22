@@ -12,12 +12,12 @@ import {
   Star,
 } from 'lucide-react'
 import { type CSSProperties, useState } from 'react'
-import { twMerge } from 'tailwind-merge'
 import { useGameModal } from '../../hooks/useGameModal'
 import type { GameCardProps } from '../../interfaces/games'
 import { focusRing } from '../../styles/focus'
 import { SNOW_VARIANTS } from '../../themes/natalArt'
 import {
+  capsuleLayout,
   cardSummary,
   countsCompletions,
   formatRating,
@@ -27,6 +27,7 @@ import {
 import { hiResCover } from '../../utils/hiResCover'
 import { getLibraryPlatform } from '../../utils/libraryPlatforms'
 import { formatReleaseLabel } from '../../utils/releaseDate'
+import { twMerge } from '../../utils/twMerge'
 
 export const LIBRARY_STATUS_BADGES: Record<
   string,
@@ -75,7 +76,9 @@ const MAX_CARD_PLATFORMS = 3
 const REPLAY_BADGE_PLATFORM_COST = 2
 
 const capsuleClass =
-  'inline-flex h-5 items-stretch overflow-hidden rounded-full border border-dark-border bg-dark-bg/90 shadow-sm shadow-black/40 sm:h-6 [&>*+*]:border-l [&>*+*]:border-dark-border'
+  'h-5 items-stretch overflow-hidden rounded-full border border-dark-border bg-dark-bg/90 shadow-sm shadow-black/40 sm:h-6 [&>*]:border-dark-border'
+
+const capsuleItemPadding = 'px-1 [@container(min-width:160px)]:px-2'
 
 const sizes = {
   small: 'w-14 h-16',
@@ -207,6 +210,17 @@ export function GameCard({
         released: releasedLabel,
       })
 
+  const capsule = capsuleLayout(
+    {
+      gem: showHundred,
+      replay: Boolean(replayCount),
+      rating: showRating,
+      endless: showEndless,
+      platforms: visiblePlatforms.length > 0,
+    },
+    favorite
+  )
+
   const lifts = !bare && hoverEffects
   const cardClassName = twMerge(
     'group relative rounded-lg overflow-hidden',
@@ -239,13 +253,13 @@ export function GameCard({
           aria-hidden="true"
         >
           {tag && (
-            <span className="block max-w-full truncate rounded border border-dark-border bg-dark-bg/90 px-1 py-0.5 text-[8px] font-medium text-gray-300 sm:px-1.5 sm:text-[10px]">
+            <span className="block max-w-full truncate rounded border border-dark-border bg-dark-bg/90 px-1 py-0.5 text-selo font-medium text-gray-300 sm:px-1.5">
               {tag}
             </span>
           )}
           {releaseLabel && (
             <span
-              className={`inline-flex max-w-full items-center gap-0.5 rounded border bg-dark-bg/90 px-1 py-0.5 text-[8px] font-medium sm:px-1.5 sm:text-[10px] ${
+              className={`inline-flex max-w-full items-center gap-0.5 rounded border bg-dark-bg/90 px-1 py-0.5 text-selo font-medium sm:px-1.5 ${
                 isUpcoming
                   ? 'border-primary/50 text-primary-link'
                   : 'border-dark-border text-gray-300'
@@ -253,7 +267,7 @@ export function GameCard({
               title="Data de lançamento"
             >
               <CalendarClock
-                className="size-2 shrink-0 sm:size-2.5"
+                className="hidden size-2 shrink-0 sm:size-2.5 [@container(min-width:160px)]:block"
                 aria-hidden="true"
               />
               <span className="truncate">{releaseLabel}</span>
@@ -262,19 +276,15 @@ export function GameCard({
         </div>
       )}
 
-      {(showHundred ||
-        replayCount ||
-        showRating ||
-        showEndless ||
-        visiblePlatforms.length > 0) && (
+      {capsule.present.length > 0 && (
         <div
           className="absolute bottom-2 left-2 z-10 max-w-[calc(100%-1rem)]"
           aria-hidden="true"
         >
-          <span className={capsuleClass}>
+          <span className={`${capsuleClass} ${capsule.capsule}`}>
             {showHundred && (
               <span
-                className="inline-flex aspect-square items-center justify-center"
+                className={`aspect-square items-center justify-center ${capsule.segments.gem}`}
                 title="Concluído a 100%"
               >
                 <Gem
@@ -285,11 +295,11 @@ export function GameCard({
             )}
             {replayCount && (
               <span
-                className="inline-flex items-center gap-0.5 px-1.5 text-[10px] font-bold tabular-nums text-gray-100 sm:px-2"
+                className={`items-center gap-0.5 text-selo font-bold tabular-nums text-gray-100 ${capsuleItemPadding} ${capsule.segments.replay}`}
                 title={`Zerado ${game?.completions}×`}
               >
                 <RotateCcw
-                  className="size-3 overflow-visible text-primary-light sm:size-3.5"
+                  className="hidden size-3 overflow-visible text-primary-light sm:size-3.5 [@container(min-width:160px)]:block"
                   strokeWidth={2.5}
                 />
                 {replayCount}
@@ -297,7 +307,7 @@ export function GameCard({
             )}
             {showRating && (
               <span
-                className="inline-flex items-center gap-1 px-1.5 text-[9px] font-medium leading-none text-gray-200 sm:px-2 sm:text-[11px]"
+                className={`items-center gap-1 text-selo font-medium leading-none text-gray-200 ${capsuleItemPadding} ${capsule.segments.rating}`}
                 title="Nota"
               >
                 <Star
@@ -308,7 +318,7 @@ export function GameCard({
             )}
             {showEndless && (
               <span
-                className="inline-flex items-center px-1.5 sm:px-2"
+                className={`items-center ${capsuleItemPadding} ${capsule.segments.endless}`}
                 title="Infinito"
               >
                 <InfinityIcon className="size-2.5 text-primary-light sm:size-3" />
@@ -316,7 +326,7 @@ export function GameCard({
             )}
             {visiblePlatforms.length > 0 && (
               <span
-                className="inline-flex items-center gap-1 px-1.5 text-[9px] font-medium leading-none text-gray-200 sm:px-2 sm:text-[11px]"
+                className={`items-center gap-1 text-selo font-medium leading-none text-gray-200 ${capsuleItemPadding} ${capsule.segments.platforms}`}
                 title={playedOn.map(platform => platform.label).join(', ')}
               >
                 {visiblePlatforms.map(({ value, icon: Icon }, index) => (

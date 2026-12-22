@@ -24,7 +24,7 @@ function ExpandableText({ text }: { text: string }) {
       <div
         id={bodyId}
         ref={bodyRef}
-        className={`text-[15px] text-gray-300 ${expanded ? '' : 'line-clamp-4 overflow-hidden'}`}
+        className={`text-corpo text-gray-300 ${expanded ? '' : 'line-clamp-4 overflow-hidden'}`}
       >
         <ReviewMarkdown text={text} />
       </div>

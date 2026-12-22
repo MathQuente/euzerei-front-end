@@ -50,7 +50,7 @@ export function Welcome({ name }: { name?: string | null }) {
             >
               <span>
                 {way.title}
-                <small className="mt-px block text-[13px] text-gray-400">
+                <small className="mt-px block text-corpo-s text-gray-400">
                   {way.hint}
                 </small>
               </span>

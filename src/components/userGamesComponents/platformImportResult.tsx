@@ -298,7 +298,7 @@ export function PlatformImportResult<TResult>({
             />
             <div className="flex flex-col gap-2">
               <div>
-                <p className="text-[13.5px] font-semibold text-white">
+                <p className="text-corpo-s font-semibold text-white">
                   Não foi possível importar {ofLabel}
                 </p>
                 <p className="mt-0.5 text-xs text-gray-300">

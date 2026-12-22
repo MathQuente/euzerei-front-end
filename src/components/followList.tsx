@@ -29,7 +29,7 @@ export function FollowList({
               alt=""
               className="size-10 shrink-0 rounded-full border border-dark-border object-cover"
             />
-            <span className="truncate text-[14.5px] text-gray-100 transition-colors hover:text-primary-link">
+            <span className="truncate text-corpo text-gray-100 transition-colors hover:text-primary-link">
               {handleLabel(user.userName)}
             </span>
           </Link>

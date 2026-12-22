@@ -31,7 +31,7 @@ export function NotificationBell({ userId }: { userId: string }) {
         {unread > 0 && (
           <span
             aria-hidden="true"
-            className="absolute right-1 top-1 min-w-[17px] rounded-full bg-primary px-1 text-center text-[10.5px] font-semibold leading-[17px] text-white"
+            className="absolute right-1 top-1 min-w-[17px] rounded-full bg-primary px-1 text-center text-selo font-semibold leading-[17px] text-white"
           >
             {unread > 9 ? '9+' : unread}
           </span>

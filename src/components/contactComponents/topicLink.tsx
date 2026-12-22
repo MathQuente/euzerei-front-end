@@ -19,9 +19,9 @@ export function TopicLink({
     >
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="font-semibold text-white">{title}</span>
-        <span className="text-[13px] text-gray-400">{hint}</span>
+        <span className="text-corpo-s text-gray-400">{hint}</span>
       </span>
-      <span className="shrink-0 text-[13px] font-semibold text-primary-link">
+      <span className="shrink-0 text-corpo-s font-semibold text-primary-link">
         Escrever
         <span className="sr-only"> sobre {about}</span>
       </span>

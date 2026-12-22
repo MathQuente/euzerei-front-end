@@ -1,9 +1,9 @@
 import { CalendarClock, Star, TrendingUp } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { twMerge } from 'tailwind-merge'
 import type { GameListSectionProps, SectionType } from '../interfaces/games'
 import type { GameBase } from '../types/games'
 import { formatReleaseLabel } from '../utils/releaseDate'
+import { twMerge } from '../utils/twMerge'
 import { CoverRow } from './homeComponents/coverRow'
 import {
   FeaturedGameRow,

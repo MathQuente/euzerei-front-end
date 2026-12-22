@@ -6,12 +6,12 @@ const STATES = ['Jogado', 'Jogando', 'Pausado', 'Na fila', 'Desejos', 'Larguei']
 const SELECTED_STATE = 'Jogando'
 
 const chipClass =
-  'rounded-full border border-dark-border bg-dark-bg px-2.5 py-1 text-[13px] text-gray-300'
+  'rounded-full border border-dark-border bg-dark-bg px-2.5 py-1 text-corpo-s text-gray-300'
 
 function Sample({ children }: { children: ReactNode }) {
   return (
     <div className="mt-1 flex min-w-0 flex-col gap-2 rounded-lg bg-dark-bg-lighter px-3.5 py-3">
-      <span className="text-[11px] text-gray-400">exemplo</span>
+      <span className="text-selo text-gray-400">exemplo</span>
       {children}
     </div>
   )
@@ -28,7 +28,7 @@ function Feature({
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-2.5 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:gap-y-2.5">
-      <h3 className="text-[15px] font-semibold text-white">{title}</h3>
+      <h3 className="text-corpo font-semibold text-white">{title}</h3>
       <p className="max-w-[46ch] text-gray-400">{text}</p>
       {children}
     </div>
@@ -57,7 +57,7 @@ export function FeatureShowcase() {
                   key={state}
                   className={
                     state === SELECTED_STATE
-                      ? 'rounded-full border border-primary bg-primary/10 px-2.5 py-1 text-[13px] text-primary-link'
+                      ? 'rounded-full border border-primary bg-primary/10 px-2.5 py-1 text-corpo-s text-primary-link'
                       : chipClass
                   }
                 >
@@ -98,7 +98,7 @@ export function FeatureShowcase() {
                 </span>
               ))}
             </div>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-gray-300">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-corpo-s text-gray-300">
               <span className="flex items-center gap-1.5">
                 <span
                   aria-hidden="true"

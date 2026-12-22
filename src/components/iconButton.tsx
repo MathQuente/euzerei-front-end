@@ -1,6 +1,6 @@
-import { twMerge } from 'tailwind-merge'
 import type { IconButtonProps } from '../interfaces/ui'
 import { focusRing } from '../styles/focus'
+import { twMerge } from '../utils/twMerge'
 
 const sizes = {
   sm: 'size-7 before:-inset-2',

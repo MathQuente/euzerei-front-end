@@ -62,7 +62,7 @@ export function LibraryStats({
     : false
 
   const dateText = (value: string) => (
-    <b className={`${valueClass} text-[13px] text-white`}>{value}</b>
+    <b className={`${valueClass} text-corpo-s text-white`}>{value}</b>
   )
   const doneDate = doneAt ? dayjs(doneAt).format('DD/MM/YYYY') : null
   const upcomingDate =
@@ -106,10 +106,12 @@ export function LibraryStats({
     <div className="flex flex-col gap-1.5">
       {hours > 0 && (
         <Row label="Tempo">
-          <span className={`${valueClass} text-[15px] text-primary-link`}>
+          <span className={`${valueClass} text-corpo text-primary-link`}>
             {formatHours(hours)}
           </span>{' '}
-          <span className="text-[13px] text-gray-400">{playedWord(hours)}</span>
+          <span className="text-corpo-s text-gray-400">
+            {playedWord(hours)}
+          </span>
         </Row>
       )}
       <Row label="Plataformas">
@@ -117,12 +119,12 @@ export function LibraryStats({
       </Row>
       {factLabel && (
         <Row label={factLabel}>
-          <span className="text-[13px] text-gray-400">{factValue}</span>
+          <span className="text-corpo-s text-gray-400">{factValue}</span>
         </Row>
       )}
       {droppedDate && (
         <Row label="Largado">
-          <span className="text-[13px] text-gray-400">
+          <span className="text-corpo-s text-gray-400">
             em {dateText(droppedDate)}
           </span>
         </Row>

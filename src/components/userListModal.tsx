@@ -61,7 +61,7 @@ export function UserListModal({
                   {users.length}
                 </span>
               </Dialog.Title>
-              <Dialog.Description className="text-[13px] text-gray-400">
+              <Dialog.Description className="text-corpo-s text-gray-400">
                 {subtitle ?? 'Lista de usuários'}
               </Dialog.Description>
             </div>
@@ -76,11 +76,11 @@ export function UserListModal({
 
           {users.length === 0 ? (
             <div className="flex flex-col items-center gap-1.5 border-t border-dark-border px-6 pb-8 pt-7 text-center">
-              <p className="text-[15px] font-semibold text-white">
+              <p className="text-corpo font-semibold text-white">
                 {emptyTitle}
               </p>
               {emptyDescription && (
-                <p className="max-w-[30ch] text-[13.5px] text-gray-400">
+                <p className="max-w-[30ch] text-corpo-s text-gray-400">
                   {emptyDescription}
                 </p>
               )}

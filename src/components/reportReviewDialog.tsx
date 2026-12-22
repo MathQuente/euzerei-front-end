@@ -89,7 +89,7 @@ export function ReportReviewDialog({
             <span className="font-normal text-gray-400"> · {dateLabel}</span>
           </p>
           {excerpt && (
-            <p className="line-clamp-2 break-words text-[13.5px] text-gray-300">
+            <p className="line-clamp-2 break-words text-corpo-s text-gray-300">
               {excerpt}
             </p>
           )}
@@ -139,7 +139,7 @@ export function ReportReviewDialog({
                   <span
                     id={helpId}
                     data-help
-                    className={`text-[12.5px] leading-snug text-gray-400 ${reason === value ? '' : 'sr-only'}`}
+                    className={`text-xs leading-snug text-gray-400 ${reason === value ? '' : 'sr-only'}`}
                   >
                     {REASON_TEXT[value].help}
                   </span>

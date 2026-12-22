@@ -277,7 +277,7 @@ export function NextUp({
                       <span className="flex-none">
                         <GameCard game={game} size="row" interactive={false} />
                       </span>
-                      <span className="line-clamp-2 min-w-0 flex-1 text-[14.5px] leading-snug text-gray-100">
+                      <span className="line-clamp-2 min-w-0 flex-1 text-corpo leading-snug text-gray-100">
                         {game.name}
                       </span>
                       <span className="hidden flex-none text-xs text-gray-400 transition-colors group-hover:text-primary-link sm:inline">

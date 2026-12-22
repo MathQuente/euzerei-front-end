@@ -5,6 +5,12 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      fontSize: {
+        selo: '11px',
+        'corpo-s': '13px',
+        corpo: '15px',
+        'titulo-pagina': '28px',
+      },
       screens: {
         wide: '1792px',
       },

@@ -79,7 +79,7 @@ export function LibraryRecordFields({
         />
       </div>
       {!hoursValid && (
-        <p id={hoursErrorId} className="text-[13px] leading-snug text-red-400">
+        <p id={hoursErrorId} className="text-corpo-s leading-snug text-red-400">
           Informe as horas e os minutos jogados.
         </p>
       )}

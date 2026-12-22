@@ -72,7 +72,7 @@ function AccountsPopover({ entry }: { entry: UserGamePlatformEntry }) {
             {entry.accountHours.map((account, index) => (
               <li
                 key={`${account.accountName}-${index}`}
-                className="flex items-baseline justify-between gap-4 text-[13px] text-gray-300"
+                className="flex items-baseline justify-between gap-4 text-corpo-s text-gray-300"
               >
                 <span className="break-all">{account.accountName}</span>
                 <span className={`${valueClass} whitespace-nowrap text-white`}>
@@ -98,7 +98,7 @@ function OverflowPopover({
     <Popover.Root>
       <Popover.Trigger
         aria-label={`Mais ${hidden.length} plataformas. Ver horas`}
-        className={`inline-flex items-center gap-1 rounded-sm text-[13px] font-medium text-primary-link transition-colors hover:text-white ${focusRing}`}
+        className={`inline-flex items-center gap-1 rounded-sm text-corpo-s font-medium text-primary-link transition-colors hover:text-white ${focusRing}`}
       >
         +{hidden.length} plataformas
         <ChevronRight className="size-3.5" aria-hidden />
@@ -114,7 +114,7 @@ function OverflowPopover({
             {hidden.map(entry => (
               <li
                 key={entryKey(entry)}
-                className="flex items-center justify-between gap-4 text-[13px]"
+                className="flex items-center justify-between gap-4 text-corpo-s"
               >
                 <span className="inline-flex items-center gap-1.5 text-gray-200">
                   <Icon entry={entry} />
@@ -136,7 +136,7 @@ function OverflowPopover({
             <button
               type="button"
               onClick={onSeeDetails}
-              className={`mt-2.5 inline-flex min-h-8 items-center gap-0.5 rounded-sm text-[13px] font-medium text-primary-link hover:text-white ${focusRing}`}
+              className={`mt-2.5 inline-flex min-h-8 items-center gap-0.5 rounded-sm text-corpo-s font-medium text-primary-link hover:text-white ${focusRing}`}
             >
               Ver tudo na página do jogo
               <ChevronRight className="size-3.5" aria-hidden />
@@ -187,7 +187,9 @@ export function PlatformList({
   onSeeDetails?: () => void
 }) {
   if (platforms.length === 0) {
-    return <span className="text-[13px] text-gray-400">Nenhuma registrada</span>
+    return (
+      <span className="text-corpo-s text-gray-400">Nenhuma registrada</span>
+    )
   }
   const sorted = [...platforms].sort(
     (a, b) => (b.hoursPlayed ?? 0) - (a.hoursPlayed ?? 0)
@@ -199,7 +201,7 @@ export function PlatformList({
   return (
     <ul
       aria-label="Horas por plataforma"
-      className="m-0 grid w-fit max-w-full list-none grid-cols-[auto_auto_auto] gap-x-4 gap-y-1 p-0 text-[13px]"
+      className="m-0 grid w-fit max-w-full list-none grid-cols-[auto_auto_auto] gap-x-4 gap-y-1 p-0 text-corpo-s"
     >
       {shown.map(entry => (
         <PlatformRow key={entryKey(entry)} entry={entry} />

@@ -109,7 +109,7 @@ export function RatingAverage({
           />
         </div>
         {showValue && userRating != null && (
-          <span className="font-display text-[15px] font-extrabold tabular-nums text-primary-link">
+          <span className="font-display text-corpo font-extrabold tabular-nums text-primary-link">
             {userRating.toLocaleString('pt-BR')}
             <span className="font-normal text-gray-400">/5</span>
           </span>

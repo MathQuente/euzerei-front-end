@@ -90,7 +90,7 @@ export function LegalPage({
                     {paragraphs.map(paragraph => (
                       <p
                         key={paragraph}
-                        className="max-w-[68ch] text-[15px] leading-relaxed text-gray-300"
+                        className="max-w-[68ch] text-corpo leading-relaxed text-gray-300"
                       >
                         {paragraph}
                       </p>

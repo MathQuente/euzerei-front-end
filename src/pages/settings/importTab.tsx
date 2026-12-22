@@ -81,7 +81,7 @@ export function ImportTab() {
           description="Conecte suas contas para trazer jogos, horas e conquistas para a biblioteca. Os que já estão nela continuam lá."
         />
 
-        <div className="mx-4 mb-3 flex items-start gap-2.5 rounded-lg bg-amber-400/10 px-3 py-2.5 text-[13.5px] text-amber-100/90 sm:mx-5">
+        <div className="mx-4 mb-3 flex items-start gap-2.5 rounded-lg bg-amber-400/10 px-3 py-2.5 text-corpo-s text-amber-100/90 sm:mx-5">
           <ShieldAlert
             className="mt-0.5 size-4 shrink-0 text-amber-400"
             aria-hidden="true"

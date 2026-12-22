@@ -117,7 +117,7 @@ export function ImportAllBlock({ sources }: { sources: ImportSource[] }) {
       />
 
       {neverImported && connected.length > 0 && (
-        <p className="mx-4 mb-3 rounded-lg bg-dark-bg-light px-3 py-2.5 text-[13.5px] text-gray-300 sm:mx-5">
+        <p className="mx-4 mb-3 rounded-lg bg-dark-bg-light px-3 py-2.5 text-corpo-s text-gray-300 sm:mx-5">
           Conecte todas as plataformas antes. A primeira importação pode levar
           alguns minutos, conforme o tamanho da biblioteca.
         </p>
@@ -169,7 +169,7 @@ export function ImportAllBlock({ sources }: { sources: ImportSource[] }) {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                   <StoreTile store={source.store} size="lg" />
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-[15px] font-semibold leading-tight text-white">
+                    <h3 className="text-corpo font-semibold leading-tight text-white">
                       {source.label}
                     </h3>
                     <p

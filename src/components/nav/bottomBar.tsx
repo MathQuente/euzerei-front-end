@@ -5,7 +5,7 @@ import { focusRing } from '../../styles/focus'
 import { SEARCH_FIELD_ID } from '../searchBar'
 
 const tabClass = ({ isActive }: { isActive: boolean }) =>
-  `relative flex h-[var(--bottom-bar-height)] flex-col items-center justify-center gap-0.5 text-[11px] transition-colors ${focusRing} ${
+  `relative flex h-[var(--bottom-bar-height)] flex-col items-center justify-center gap-0.5 text-selo transition-colors ${focusRing} ${
     isActive
       ? "font-bold text-primary-link before:absolute before:-top-px before:h-[3px] before:w-8 before:rounded-b before:bg-current before:content-['']"
       : 'text-gray-400 hover:text-white'
