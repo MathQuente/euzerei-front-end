@@ -149,7 +149,7 @@ test('no celular o sino fica ao lado do menu e o painel cabe na tela', async ({
   await page.goto(START)
 
   await expect(bell(page)).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Abrir menu' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Sua conta' })).toBeVisible()
   await bell(page).click()
 
   const box = await page.getByRole('dialog').boundingBox()

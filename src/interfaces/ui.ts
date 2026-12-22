@@ -3,7 +3,6 @@ import type {
   ComponentProps,
   InputHTMLAttributes,
   ReactNode,
-  RefObject,
 } from 'react'
 import type { FieldError } from 'react-hook-form'
 import type { MenuItem } from '../types/sidebar'
@@ -51,10 +50,9 @@ export interface SideBarItemProps extends MenuItem {
 }
 
 export interface SearchBarProps {
-  isMobile: boolean
-  inputRef?: RefObject<HTMLInputElement>
+  page?: boolean
   autoFocus?: boolean
-  onClose?: () => void
+  className?: string
 }
 
 export interface StatusMessageProps {

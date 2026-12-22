@@ -84,7 +84,7 @@ export function Layout() {
 
   return (
     <GameModalProvider>
-      <div className="relative isolate flex flex-col min-h-screen bg-dark-bg mx-auto w-full max-w-[1920px] overflow-x-clip px-4 sm:px-6 lg:px-10 2xl:px-16 pt-4 pb-8">
+      <div className="relative isolate flex flex-col min-h-screen bg-dark-bg mx-auto w-full max-w-[1920px] overflow-x-clip pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] lg:px-10 2xl:px-16 pt-4 pb-[calc(var(--bottom-bar-height)+2.5rem+env(safe-area-inset-bottom))] md:pb-8">
         <Snowfall />
         <SideBar />
         <EmailVerificationNotice />
