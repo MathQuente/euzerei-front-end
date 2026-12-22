@@ -12,6 +12,7 @@ import { ProfileShareMenu } from '../components/profileShareMenu'
 import { StatusMessage } from '../components/statusMessage'
 import { UserListModal } from '../components/userListModal'
 import { api } from '../hooks/useApi'
+import { useAuth } from '../hooks/useAuth'
 import {
   PUBLIC_USER_PROFILE_KEY,
   useCanonicalUserUrl,
@@ -24,6 +25,7 @@ import { userPath } from '../utils/userPath'
 
 export function UserProfilePage() {
   const { userId: ref } = useParams()
+  const { user: me } = useAuth()
   const [followersModalOpen, setFollowersModalOpen] = useState(false)
   const [followingModalOpen, setFollowingModalOpen] = useState(false)
 
@@ -130,7 +132,25 @@ export function UserProfilePage() {
           userId && (
             <>
               <ProfileShareMenu
+                // outro perfil é outro menu: a janela aberta não passa adiante
+                key={user.id}
                 user={{ id: user.id, userName: user.userName }}
+                card={
+                  me?.id === user.id
+                    ? {
+                        userId: user.id,
+                        userName: user.userName,
+                        profilePicture: user.profilePicture,
+                        gamesAmount: user.gamesAmount,
+                        totalHoursPlayed: user.totalHoursPlayed,
+                        totalPerStatus: hasGamesData
+                          ? totalPerStatus
+                          : undefined,
+                        totalsFailed: isErrorGames && !hasGamesData,
+                        retryTotals: refetchGames,
+                      }
+                    : undefined
+                }
               />
               <FollowActionButton userId={userId} />
             </>

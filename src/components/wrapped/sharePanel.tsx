@@ -2,6 +2,7 @@ import { Download, Share2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useCoverTint } from '../../hooks/useCoverTint'
 import { notify } from '../../utils/notify'
+import { canShareFiles, downloadFile, shareFile } from '../../utils/shareFile'
 import type { WrappedModel } from '../../utils/wrapped/model'
 import { renderShareImage, shareFileName } from '../../utils/wrapped/shareImage'
 
@@ -51,32 +52,18 @@ export function SharePanel({
     }
   }, [year, model, handle, showHandle, tint])
 
-  const download = (ready: File) => {
-    const url = URL.createObjectURL(ready)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = ready.name
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
-  }
-
   const save = () => {
-    if (file) download(file)
+    if (file) downloadFile(file)
     else notify.error('Não deu para gerar a imagem. Tente de novo.')
   }
 
   const share = async () => {
     if (!file)
       return notify.error('Não deu para gerar a imagem. Tente de novo.')
-    try {
-      await navigator.share({ files: [file], title: `Meu ${year} em jogos` })
-    } catch (error) {
-      if ((error as Error).name !== 'AbortError') download(file)
-    }
+    await shareFile(file, { title: `Meu ${year} em jogos` })
   }
 
-  const canShare =
-    file !== null && Boolean(navigator.canShare?.({ files: [file] }))
+  const canShare = file !== null && canShareFiles([file])
   const preparing = file === null && !failed
   const primary = variant === 'phone' ? 'btn1' : 'b1'
   const secondary = variant === 'phone' ? 'btn2' : 'b2'

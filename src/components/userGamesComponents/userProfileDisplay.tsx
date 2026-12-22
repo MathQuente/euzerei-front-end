@@ -15,10 +15,12 @@ import { UserListModal } from '../userListModal'
 
 export function UserProfileDisplay({
   totalPerStatus,
-  onStatsRetry,
+  totalsFailed,
+  retryTotals,
 }: {
   totalPerStatus?: TotalPerStatus[]
-  onStatsRetry?: () => unknown
+  totalsFailed: boolean
+  retryTotals: () => unknown
 }) {
   const [followersModalOpen, setFollowersModalOpen] = useState(false)
   const [followingModalOpen, setFollowingModalOpen] = useState(false)
@@ -53,7 +55,6 @@ export function UserProfileDisplay({
         gamesAmount={profileUser.gamesAmount}
         totalHoursPlayed={profileUser.totalHoursPlayed}
         totalPerStatus={totalPerStatus}
-        onStatsRetry={onStatsRetry}
         createdAt={profileUser.createdAt}
         isOwn
         achievementStats={profileUser.achievementStats}
@@ -71,6 +72,16 @@ export function UserProfileDisplay({
             <ProfileShareMenu
               user={{ id: profileUser.id, userName: profileUser.userName }}
               className="bg-dark-bg-darker/85"
+              card={{
+                userId: profileUser.id,
+                userName: profileUser.userName,
+                profilePicture: profileUser.profilePicture,
+                gamesAmount: profileUser.gamesAmount,
+                totalHoursPlayed: profileUser.totalHoursPlayed,
+                totalPerStatus,
+                totalsFailed,
+                retryTotals,
+              }}
             />
             <Link
               to="/configuracoes"
