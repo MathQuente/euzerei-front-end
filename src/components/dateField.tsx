@@ -29,8 +29,9 @@ const pickerStyle = {
   fontSize: '0.8125rem',
 } as React.CSSProperties
 
+// Com os dias no tamanho padrão da biblioteca o calendário não cabe em 320px.
 const pickerClass =
-  '[&_select]:rounded-md [&_select]:bg-dark-bg-light [&_select]:text-white [&_select]:[color-scheme:dark] [&_.rdp-weekday]:text-xs [&_.rdp-weekday]:text-gray-400 text-gray-300'
+  '[&_select]:rounded-md [&_select]:bg-dark-bg-light [&_select]:text-white [&_select]:[color-scheme:dark] [&_.rdp-weekday]:text-xs [&_.rdp-weekday]:text-gray-400 text-gray-300 [@media(max-width:359px)]:![--rdp-day_button-width:2.25rem] [@media(max-width:359px)]:![--rdp-day_button-height:2.25rem]'
 
 const contentClass =
   'z-[70] rounded-xl border border-dark-border bg-dark-bg-light p-2 shadow-xl shadow-black/50'
@@ -185,8 +186,12 @@ export function DateField({
           </Popover.Content>
         </Popover.Portal>
       </Popover.Root>
+      {/* w-0 min-w-full: a mensagem não alarga o campo nem o muda de linha */}
       {message && (
-        <p id={errorId} className="text-corpo-s leading-snug text-red-400">
+        <p
+          id={errorId}
+          className="w-0 min-w-full text-right text-corpo-s leading-snug text-red-400"
+        >
           {message}
         </p>
       )}
