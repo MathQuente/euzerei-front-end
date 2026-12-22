@@ -1,5 +1,5 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
-import { Check, Link2, Share2, Upload } from 'lucide-react'
+import { Check, ImageDown, Link2, Share2, Upload } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { focusRing } from '../styles/focus'
 import { menuClass, menuItemClass } from '../styles/menu'
@@ -10,6 +10,7 @@ import {
   profileShareUrl,
 } from '../utils/profileShare'
 import { buttonClasses } from './button'
+import { ProfileCardDialog, type ProfileCardSource } from './profileCardDialog'
 
 const COPIED_MS = 2000
 
@@ -21,17 +22,21 @@ const triggerClass = (extra = '') =>
   })
 
 /**
- * Compartilhar perfil: copia o link e, onde o navegador oferece, abre o menu
- * de compartilhar do sistema. Sem o menu do sistema há uma só ação, então o
- * próprio botão copia.
+ * Compartilhar perfil: copia o link, abre o menu de compartilhar do sistema
+ * onde houver e, no próprio perfil (`card`), gera a imagem para o Instagram.
+ * Quando só resta copiar, o próprio botão copia.
  */
 export function ProfileShareMenu({
   user,
   className = '',
+  card,
 }: {
   user: { id: string; userName?: string | null }
   className?: string
+  card?: ProfileCardSource
 }) {
+  const [cardOpen, setCardOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
   const [copied, setCopied] = useState(false)
   const timer = useRef<number>()
   const canShare =
@@ -67,7 +72,7 @@ export function ProfileShareMenu({
     <output className="sr-only">{copied ? 'Link copiado' : ''}</output>
   )
 
-  if (!canShare) {
+  if (!canShare && !card) {
     return (
       <>
         <button
@@ -86,7 +91,7 @@ export function ProfileShareMenu({
   return (
     <>
       <DropdownMenu.Root>
-        <DropdownMenu.Trigger className={triggerClass(className)}>
+        <DropdownMenu.Trigger ref={trigger} className={triggerClass(className)}>
           <Icon className="size-4" aria-hidden="true" />
           {label}
         </DropdownMenu.Trigger>
@@ -102,15 +107,40 @@ export function ProfileShareMenu({
                 Copiar link
               </span>
             </DropdownMenu.Item>
-            <DropdownMenu.Item className={menuItemClass} onSelect={share}>
-              <span className="flex items-center gap-2.5">
-                <Upload className="size-4 text-primary-link" aria-hidden />
-                Compartilhar…
-              </span>
-            </DropdownMenu.Item>
+            {card && (
+              <DropdownMenu.Item
+                className={menuItemClass}
+                onSelect={() => setCardOpen(true)}
+              >
+                <span className="flex items-center gap-2.5">
+                  <ImageDown className="size-4 text-primary-link" aria-hidden />
+                  Imagem para o Instagram
+                </span>
+              </DropdownMenu.Item>
+            )}
+            {canShare && (
+              <DropdownMenu.Item className={menuItemClass} onSelect={share}>
+                <span className="flex items-center gap-2.5">
+                  <Upload className="size-4 text-primary-link" aria-hidden />
+                  Compartilhar…
+                </span>
+              </DropdownMenu.Item>
+            )}
           </DropdownMenu.Content>
         </DropdownMenu.Portal>
       </DropdownMenu.Root>
+      {card && cardOpen && (
+        <ProfileCardDialog
+          source={card}
+          onClose={() => setCardOpen(false)}
+          onCloseAutoFocus={event => {
+            event.preventDefault()
+            trigger.current?.focus()
+          }}
+          onCopyLink={copy}
+          copied={copied}
+        />
+      )}
       {live}
     </>
   )

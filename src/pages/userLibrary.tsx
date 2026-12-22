@@ -38,6 +38,8 @@ export function UserLibrary() {
     <>
       <UserProfileDisplay
         totalPerStatus={UserGamesResponse ? totalPerStatus : undefined}
+        totalsFailed={libraryFailed}
+        retryTotals={refetchUserGames}
       />
 
       {user?.id && (

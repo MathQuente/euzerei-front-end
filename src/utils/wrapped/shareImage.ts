@@ -1,10 +1,10 @@
 import { type CoverTint, FALLBACK_TINT } from '../../hooks/useCoverTint'
 import type { WrappedGame } from '../../types/wrapped'
+import { drawCover, loadImage, roundRect, toPng } from '../canvas'
 import { hiResCover } from '../hiResCover'
 import { plural } from './format'
 
 export const SHARE_HIGHLIGHTS = 11
-const IMAGE_TIMEOUT_MS = 8000
 export const SHARE_WIDTH = 1080
 export const SHARE_HEIGHT = 1920
 
@@ -20,38 +20,6 @@ export function shareColumns(cells: number) {
   if (cells <= 4) return 2
   if (cells <= 9) return 3
   return 4
-}
-
-function loadImage(url: string): Promise<HTMLImageElement | null> {
-  return new Promise(resolve => {
-    const image = new Image()
-    image.crossOrigin = 'anonymous'
-    image.onload = () => resolve(image)
-    image.onerror = () => resolve(null)
-    image.src = url
-    setTimeout(() => resolve(null), IMAGE_TIMEOUT_MS)
-  })
-}
-
-function roundRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number
-) {
-  ctx.beginPath()
-  if (typeof ctx.roundRect === 'function') {
-    ctx.roundRect(x, y, w, h, r)
-    return
-  }
-  ctx.moveTo(x + r, y)
-  ctx.arcTo(x + w, y, x + w, y + h, r)
-  ctx.arcTo(x + w, y + h, x, y + h, r)
-  ctx.arcTo(x, y + h, x, y, r)
-  ctx.arcTo(x, y, x + w, y, r)
-  ctx.closePath()
 }
 
 interface ShareInput {
@@ -145,20 +113,7 @@ export async function renderShareImage({
     ctx.clip()
     const image = images[i]
     if (i < shown.length && image) {
-      const ratio = cellW / cellH
-      const sw = Math.min(image.width, image.height * ratio)
-      const sh = sw / ratio
-      ctx.drawImage(
-        image,
-        (image.width - sw) / 2,
-        (image.height - sh) / 2,
-        sw,
-        sh,
-        x,
-        y,
-        cellW,
-        cellH
-      )
+      drawCover(ctx, image, x, y, cellW, cellH)
     } else {
       ctx.fillStyle = '#25262F'
       ctx.fillRect(x, y, cellW, cellH)
@@ -188,13 +143,7 @@ export async function renderShareImage({
     ctx.textAlign = 'left'
   }
 
-  return new Promise((resolve, reject) =>
-    canvas.toBlob(
-      blob =>
-        blob ? resolve(blob) : reject(new Error('falha ao gerar a imagem')),
-      'image/png'
-    )
-  )
+  return toPng(canvas)
 }
 
 export function shareFileName(year: number) {
