@@ -4,7 +4,7 @@ import { ChevronDown, ChevronUp, Crown, Search, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { api } from '../../hooks/useApi'
-import { focusRing } from '../../styles/focus'
+import { fieldFocus, focusRing } from '../../styles/focus'
 import type { GameBase, GameCardData } from '../../types/games'
 import { FAVORITE_SLOTS } from '../../utils/favorites'
 import { releaseYear } from '../../utils/releaseDate'
@@ -104,7 +104,7 @@ export function FavoriteGamePicker({
             event.preventDefault()
             onCloseFocus()
           }}
-          className="fixed left-1/2 top-1/2 z-confirm-content flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[480px] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 rounded-lg bg-dark-bg-lighter p-5 text-white"
+          className="fixed left-1/2 top-1/2 z-confirm-content flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[480px] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 rounded-xl bg-dark-bg-lighter p-5 text-white"
         >
           <div className="flex items-center justify-between gap-3">
             <Dialog.Title className="font-semibold text-white">
@@ -136,7 +136,7 @@ export function FavoriteGamePicker({
               placeholder="Buscar jogos pelo nome..."
               aria-label="Buscar jogos pelo nome"
               autoComplete="off"
-              className="block w-full rounded-lg border border-dark-border bg-dark-bg-darker py-3 pl-9 pr-3 text-base text-white outline-none transition-colors focus-visible:border-primary-light focus-visible:ring-1 focus-visible:ring-primary-light sm:text-sm"
+              className={`block w-full rounded-md border border-dark-field-border bg-dark-bg-darker py-3 pl-9 pr-3 text-base text-white transition-colors sm:text-sm ${fieldFocus}`}
             />
           </div>
 

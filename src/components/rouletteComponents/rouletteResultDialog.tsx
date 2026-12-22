@@ -48,7 +48,7 @@ export function RouletteResultDialog({
             event.preventDefault()
             returnFocusRef.current?.focus()
           }}
-          className="fixed left-1/2 top-1/2 z-confirm-content max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-[520px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-dark-bg-lighter px-6 pb-6 pt-8 text-center text-white shadow-2xl shadow-black/60"
+          className="fixed left-1/2 top-1/2 z-confirm-content max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-[520px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl bg-dark-bg-lighter px-6 pb-6 pt-8 text-center text-white shadow-2xl shadow-black/60"
         >
           {game && (
             <div className="flex animate-swap-in flex-col items-center gap-1.5 motion-reduce:animate-none">

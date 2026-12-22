@@ -48,7 +48,7 @@ export function UserListModal({
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="follow-modal-overlay fixed inset-0 z-40 bg-black/60" />
-        <Dialog.Content className="follow-modal-content fixed left-1/2 top-1/2 z-50 flex max-h-[80vh] w-[92vw] max-w-[26rem] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-dark-border bg-dark-bg-light shadow-2xl shadow-black/50">
+        <Dialog.Content className="follow-modal-content fixed left-1/2 top-1/2 z-50 flex max-h-[80vh] w-[92vw] max-w-[26rem] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-dark-border bg-dark-bg-light shadow-2xl shadow-black/50">
           <div className="flex flex-shrink-0 items-start gap-3 px-5 pb-3.5 pt-4">
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <Dialog.Title className="flex items-center gap-2.5 text-base font-semibold text-white">
@@ -103,7 +103,7 @@ export function UserListModal({
                       value={query}
                       onChange={event => setQuery(event.target.value)}
                       placeholder="Buscar por nome"
-                      className={`block min-h-10 w-full rounded-lg border border-dark-border bg-dark-bg-darker pl-9 pr-3 text-sm text-white placeholder-gray-400 [@media(max-width:639px)]:text-base ${fieldFocus}`}
+                      className={`block min-h-10 w-full rounded-md border border-dark-field-border bg-dark-bg-darker pl-9 pr-3 text-sm text-white placeholder-gray-400 [@media(max-width:639px)]:text-base ${fieldFocus}`}
                     />
                   </div>
                 </div>

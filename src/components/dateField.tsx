@@ -15,7 +15,7 @@ import {
 } from '../utils/dateInput'
 
 const wrapperClass =
-  'inline-flex h-9 items-center rounded-lg border border-dark-border bg-dark-bg-darker pl-3 pr-1 text-sm transition-colors hover:border-gray-600 focus-within:border-primary-light/60 has-[:disabled]:opacity-50 has-[[aria-invalid=true]]:border-red-500/70'
+  'inline-flex h-9 items-center rounded-md border border-dark-field-border bg-dark-bg-darker pl-3 pr-1 text-sm transition-colors hover:border-gray-400 focus-within:border-primary-light has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-primary-light has-[:disabled]:opacity-50 has-[[aria-invalid=true]]:!border-red-500 has-[[aria-invalid=true]]:!ring-red-500'
 
 const pickerStyle = {
   '--rdp-accent-color': '#9D52E8',
