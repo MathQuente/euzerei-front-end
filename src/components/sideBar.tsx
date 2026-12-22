@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
 import logo from '../assets/euzerei-logo.svg'
 import { useAuth } from '../hooks/useAuth'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import { focusRing } from '../styles/focus'
 import { buttonClasses } from './button'
 import { AccountMenu } from './nav/accountMenu'
@@ -18,7 +19,14 @@ const desktopNavLinkClass = ({ isActive }: { isActive: boolean }) =>
 
 export function SideBar() {
   const { user } = useAuth()
+  // Abaixo de 1024px o campo é estreito e o texto longo seria cortado.
+  const searchPlaceholder = useMediaQuery('(min-width: 1024px)')
+    ? 'Jogos e pessoas'
+    : 'Buscar'
   const account = user?.id ? { ...user, id: user.id } : null
+  const searchField = (
+    <SearchBar className="w-36 lg:w-60" placeholder={searchPlaceholder} />
+  )
 
   return (
     <>
@@ -73,7 +81,7 @@ export function SideBar() {
             <NavLink to="/games" className={desktopNavLinkClass}>
               Jogos
             </NavLink>
-            <SearchBar className="w-36 lg:w-60" />
+            {searchField}
             <NotificationBell userId={account.id} />
             <AccountMenu user={account} />
           </div>
@@ -95,7 +103,7 @@ export function SideBar() {
               Criar conta
             </Link>
             <SeasonToggle />
-            <SearchBar className="w-36 lg:w-60" />
+            {searchField}
           </div>
         )}
       </nav>

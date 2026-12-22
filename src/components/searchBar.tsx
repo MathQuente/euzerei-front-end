@@ -11,7 +11,12 @@ export const SEARCH_FIELD_ID = 'busca-pagina'
  * `page` é o campo das telas de busca: mantém o termo, fecha o teclado ao enviar
  * e usa 16px de letra, abaixo disso o iPhone dá zoom ao focar.
  */
-export function SearchBar({ page, autoFocus, className }: SearchBarProps) {
+export function SearchBar({
+  page,
+  autoFocus,
+  className,
+  placeholder = 'Buscar',
+}: SearchBarProps) {
   const { query } = useParams()
   const navigate = useNavigate()
   const { pathname, search: locationSearch } = useLocation()
@@ -77,7 +82,7 @@ export function SearchBar({ page, autoFocus, className }: SearchBarProps) {
           type="text"
           value={search}
           onChange={e => setSearch(e.target.value)}
-          placeholder="Buscar"
+          placeholder={placeholder}
           aria-label="Buscar jogos ou pessoas"
         />
         {search && (

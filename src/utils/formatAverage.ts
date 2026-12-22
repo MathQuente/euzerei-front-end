@@ -4,8 +4,14 @@ const FORMAT = new Intl.NumberFormat('pt-BR', {
 })
 
 /** A API responde 0 quando ninguém avaliou; a menor nota real é 0,5. */
-export function toAverage({ average }: { average: number | null }) {
-  return { average: average || null }
+export function toAverage({
+  average,
+  count,
+}: {
+  average: number | null
+  count?: number
+}) {
+  return { average: average || null, count }
 }
 
 export function formatAverage(average: number | null | undefined) {

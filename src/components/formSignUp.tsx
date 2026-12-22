@@ -8,6 +8,7 @@ import { AuthContext } from '../contexts/auth/authContext'
 import { signUpSchema } from '../schemas/signUpSchema'
 
 import { focusRing } from '../styles/focus'
+import { rememberSignupReturn } from '../utils/signupReturn'
 import { AuthInput } from './authInput'
 import { Button } from './button'
 import { DiscordAuthButton } from './discordAuthButton'
@@ -39,6 +40,7 @@ export function FormSignUp() {
       data.acceptedTerms
     )
     if (!signupError) {
+      rememberSignupReturn()
       setSentTo(data.email)
       return
     }

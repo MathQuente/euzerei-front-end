@@ -4,9 +4,11 @@ import { useAuth } from './useAuth'
 
 export const useComingSoon = (params: CatalogListParams) => {
   const { user } = useAuth()
-  const { data: ComingSoon } = useQuery(
-    comingSoonQuery(user?.id ?? null, params)
-  )
+  const {
+    data: ComingSoon,
+    isError,
+    refetch,
+  } = useQuery(comingSoonQuery(user?.id ?? null, params))
 
-  return { ComingSoon }
+  return { ComingSoon, isError, refetch }
 }

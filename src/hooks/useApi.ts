@@ -117,7 +117,12 @@ async function openPlatformSignIn(path: string, expectedOrigin: string) {
   }
 }
 
+// Limite da API: uma URL digitada à mão com mais que isso voltava 400.
+const QUERY_MAX_LENGTH = 100
+
 const USER_GAMES_SORT_BY_MAP = {
+  // As listas de biblioteca não oferecem popularidade.
+  popularity: undefined,
   name: 'gameName',
   releaseDate: 'dateRelease',
   rating: 'rating',
@@ -418,7 +423,7 @@ export const api = {
     const response = await http.get('/games', {
       params: {
         pageIndex: page - 1,
-        query: search,
+        query: search?.slice(0, QUERY_MAX_LENGTH),
         sortBy,
         sortOrder,
         limit: limit ? limit : null,
@@ -807,7 +812,7 @@ export const api = {
     const response = await http.get('/games/comingSoon', {
       params: {
         pageIndex: page - 1,
-        query: search,
+        query: search?.slice(0, QUERY_MAX_LENGTH),
         sortBy,
         sortOrder,
         limit: limit ? limit : null,

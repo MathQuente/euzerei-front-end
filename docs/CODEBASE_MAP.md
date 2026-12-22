@@ -224,6 +224,9 @@ Convention: components use `bg-dark-bg*`, `border-dark-border`, `text-primary(-l
 | `ratingChart.tsx` | HTML/CSS histogram of 10 half-star bins; below 6 ratings it shows ten dashed ghost bars (decorative, `aria-hidden`) plus a "missing N ratings" message instead of the real bars; hover/focus readout from 6 up. |
 | `ownRatingEntry.tsx` | The "Sua nota" box inside `ownReviewCard.tsx` (reviews page): `RatingAverage` stars for a signed-in user, disabled stars with "Entre para avaliar" when signed out. A released game rated while outside the library shows the hint that it will be added as Jogando. |
 | `searchBar.tsx` | Route-synced search input (`/search/:query`). `page` = field on the search screens (mobile only): keeps the term, blurs on submit, `id=SEARCH_FIELD_ID` so the bottom bar can focus it. |
+| `gamesComponents/signInToAddLink.tsx` | Visitor button on the game page and modal: stores `redirectAfterLogin` with the game path, goes to login. E-mail sign-up also returns: `formSignUp` copies the path to `localStorage` for 24 h (`utils/signupReturn.ts`) and `confirmRegistrationPage` reads it *before* confirming, because `PostLoginRedirect` consumes the `sessionStorage` one. Another device or browser still lands on `/`. Catalog and coming-soon show `catalogError.tsx` (retry) when the list request fails. |
+| `gamesComponents/gameSummary.tsx` | IGDB description with `lang="en"` and the "in English" note. Genres are translated on display only, by `utils/genreLabel.ts` (same names as `utils/genre-pt.ts` in the backend). |
+| `homeComponents/pauseButton.tsx` | Pause/resume of `coverRow` and `coverWall` (WCAG 2.2.2). In `coverRow`, paused means the autoplay plugin is not passed, so hover and `reInit` cannot restart it; dragging or using the arrows pauses once the track settles. |
 | `sectionHeading.tsx` | Reusable heading, colored dot + optional icon. |
 | `sideBar.tsx` | Top bar (mobile and desktop) + `BottomBar`. |
 | `nav/bottomBar.tsx` | Mobile bottom bar (< md): Início, Jogos, Buscar, Biblioteca/Entrar. `layout.tsx` reserves its space. |
@@ -501,3 +504,5 @@ Sorteia o próximo jogo **pendente** (`BACKLOG`) da fila. Largados e pausados n�
 - `utils/notificationText.ts` é o único lugar que traduz `type` + `data` em frase e destino. Tipo desconhecido devolve `null` e não aparece (o backend já tem tipos das próximas partes).
 - `usePlatformImport.refreshAfterImport` invalida as notificações. Aviso que chega sozinho nunca vira toast.
 - e2e: `e2e/notificacoes.spec.ts`; `mockApi` já responde a contagem com 0.
+
+- **Sort order:** each field has a default order (`parseSortOrder`, `utils/listSort.ts`); a URL with a field and no order uses it. `popularity` (catalog default, needs the backend deployed first) has a single order. Changing the order goes back to page 1.

@@ -27,6 +27,7 @@ export const useGames = (
     isLoading,
     isError,
     isPlaceholderData,
+    refetch,
   } = useQuery({
     ...gamesQuery(viewer, {
       page,
@@ -72,6 +73,7 @@ export const useGames = (
     GamesResponse,
     isLoading,
     isError,
+    refetch,
     isChangingPage: isPlaceholderData,
   }
 }

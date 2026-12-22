@@ -1,5 +1,6 @@
 import { Building2, Code, Tag } from 'lucide-react'
 import type { DetailsProps } from '../interfaces/games'
+import { genreLabel } from '../utils/genreLabel'
 import { SectionHeading } from './sectionHeading'
 
 export function Details({ GameResponse }: DetailsProps) {
@@ -28,7 +29,7 @@ export function Details({ GameResponse }: DetailsProps) {
                   key={genre}
                   className="inline-flex items-center px-2.5 py-1 bg-dark-bg-lighter border border-dark-border rounded-full text-sm text-gray-300"
                 >
-                  {genre}
+                  {genreLabel(genre)}
                 </span>
               ))}
             </div>

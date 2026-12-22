@@ -177,7 +177,9 @@ export function PublicUserGamesPage() {
           pageSize={ITEMS_PER_PAGE}
           setPage={setPage}
           sortOrder={sortOrder}
-          setSortOrder={order => setSort({ field: sortField, order })}
+          setSortOrder={order =>
+            setSort(prev => ({ field: prev.field ?? sortField, order }))
+          }
           sortField={sortField}
           setSortField={field => setSort(prev => ({ ...prev, field }))}
           defaultSort={{ field: defaultField, order: 'desc' }}

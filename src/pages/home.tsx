@@ -230,7 +230,7 @@ function Discovery({
         <GameListSection
           type="rateds"
           games={featured.mostRatedGames}
-          title="Mais avaliados"
+          title="Mais bem avaliados"
         />
       </div>
     </>

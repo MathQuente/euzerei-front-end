@@ -9,6 +9,7 @@ import type { SectionType } from '../../interfaces/games'
 import type { GameBase } from '../../types/games'
 import { formatAverage } from '../../utils/formatAverage'
 import { gamePath } from '../../utils/gamePath'
+import { genreLabel } from '../../utils/genreLabel'
 import { shortPlatforms } from '../../utils/platformLabel'
 import {
   countdownSpoken,
@@ -20,6 +21,7 @@ import {
   shortCountdown,
   shortReleaseLabel,
 } from '../../utils/releaseDate'
+import { plural } from '../../utils/wrapped/format'
 import { GameCard } from '../gamesComponents/gameCard'
 import { rowLink } from './styles'
 
@@ -49,30 +51,46 @@ export function RatedScore({
     )
   }
 
+  const total = average?.count
+  const totalLabel = total ? (
+    <p className="text-xs tabular-nums text-gray-400">
+      {total} {plural(total, 'avaliação', 'avaliações')}
+    </p>
+  ) : null
+
   if (variant === 'feature') {
     return (
-      <p className="flex items-baseline gap-1 text-white">
-        <Star
-          className="size-5 self-center fill-current text-gray-300"
-          aria-hidden="true"
-        />
-        <span className="font-display text-2xl font-extrabold tracking-tight tabular-nums">
-          {score}
-        </span>
-        <span className="text-xs text-gray-400">/5</span>
-      </p>
+      <div className="flex flex-col gap-0.5">
+        <p className="flex items-baseline gap-1 text-white">
+          <Star
+            className="size-5 self-center fill-current text-gray-300"
+            aria-hidden="true"
+          />
+          <span className="font-display text-2xl font-extrabold tracking-tight tabular-nums">
+            {score}
+          </span>
+          <span className="text-xs text-gray-400">/5</span>
+        </p>
+        {totalLabel}
+      </div>
     )
   }
 
   return (
     <div
-      className={`flex shrink-0 items-center gap-1 ${variant === 'meta' ? 'mt-0.5' : ''}`}
+      className={`flex shrink-0 flex-col ${variant === 'meta' ? 'mt-0.5 items-start' : 'items-end'}`}
     >
-      <Star className="size-3 fill-gray-300 text-gray-300" aria-hidden="true" />
-      <span className="text-xs font-medium tabular-nums text-gray-300">
-        {score}
-      </span>
-      <span className="text-xs text-gray-400">/5</span>
+      <div className="flex items-center gap-1">
+        <Star
+          className="size-3 fill-gray-300 text-gray-300"
+          aria-hidden="true"
+        />
+        <span className="text-xs font-medium tabular-nums text-gray-300">
+          {score}
+        </span>
+        <span className="text-xs text-gray-400">/5</span>
+      </div>
+      {totalLabel}
     </div>
   )
 }
@@ -164,7 +182,8 @@ function supportText(game: GameBase, type: SectionType) {
     if (type === 'trending' && game.releaseDate) {
       parts.push(String(releaseYear(game.releaseDate)))
     }
-    parts.push(game.genres?.[0])
+    const genre = game.genres?.[0]
+    parts.push(genre && genreLabel(genre))
   }
 
   parts.push(platformsText(game))
@@ -180,7 +199,9 @@ function featureLines(game: GameBase, type: SectionType) {
         ? String(releaseYear(game.releaseDate))
         : ''
   const genres =
-    type === 'coming' ? '' : (game.genres ?? []).slice(0, 2).join(', ')
+    type === 'coming'
+      ? ''
+      : (game.genres ?? []).slice(0, 2).map(genreLabel).join(', ')
   return {
     lineA: [year, genres].filter(Boolean).join(' · '),
     lineB: platformsText(game),

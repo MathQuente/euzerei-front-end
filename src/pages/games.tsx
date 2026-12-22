@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CatalogError } from '../components/catalogError'
 import { GameGridSkeleton } from '../components/gameGridSkeleton'
 import { GameListPage } from '../components/gameListPage'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -8,7 +9,7 @@ import {
   CATALOG_PLATFORMS,
   parseCatalogPlatforms,
 } from '../utils/catalogPlatforms'
-import { sortFieldsFor } from '../utils/listSort'
+import { parseSortOrder, sortFieldsFor } from '../utils/listSort'
 import { parsePage } from '../utils/parsePage'
 
 export function Games() {
@@ -18,16 +19,15 @@ export function Games() {
     return parsePage(url.searchParams.get('page'))
   })
 
-  const [sortOrder, setSortOrder] = useState<SortOrder>(() => {
-    const url = new URL(window.location.toString())
-    const v = url.searchParams.get('sortOrder')
-    return v === 'desc' ? 'desc' : 'asc'
-  })
-
   const [sortField, setSortField] = useState<SortField>(() => {
     const url = new URL(window.location.toString())
     const v = url.searchParams.get('sortField')
-    return sortFieldsFor('games').find(field => field === v) ?? 'name'
+    return sortFieldsFor('games').find(field => field === v) ?? 'popularity'
+  })
+
+  const [sortOrder, setSortOrder] = useState<SortOrder>(() => {
+    const url = new URL(window.location.toString())
+    return parseSortOrder(sortField, url.searchParams.get('sortOrder'))
   })
 
   const [search, setSearch] = useState(() => {
@@ -42,7 +42,7 @@ export function Games() {
   )
 
   const LIMIT = 48
-  const { GamesResponse, isChangingPage } = useGames(
+  const { GamesResponse, isError, refetch, isChangingPage } = useGames(
     page,
     search,
     sortField,
@@ -52,6 +52,8 @@ export function Games() {
   )
 
   if (!GamesResponse) {
+    if (isError) return <CatalogError onRetry={() => refetch()} />
+
     return (
       <div className="flex flex-col gap-4 w-full mt-4 animate-pulse">
         <div className="h-8 bg-dark-bg-light rounded-lg w-48" />
@@ -73,11 +75,11 @@ export function Games() {
         setSortOrder={setSortOrder}
         sortField={sortField}
         setSortField={setSortField}
-        defaultSort={{ field: 'name', order: 'asc' }}
+        defaultSort={{ field: 'popularity', order: 'desc' }}
         sortFields={sortFieldsFor('games')}
         search={search}
         setSearch={setSearch}
-        searchPlaceholder="Buscar jogos"
+        searchPlaceholder="Buscar no catálogo"
         platforms={platforms}
         setPlatforms={setPlatforms}
         platformOptions={CATALOG_PLATFORMS}
