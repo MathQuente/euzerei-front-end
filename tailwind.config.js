@@ -62,6 +62,7 @@ export default {
           'bg-darker': '#0F1117',
           card: '#181920',
           border: '#2A2B36',
+          'field-border': '#6B6F86',
         },
       },
       textColor: {

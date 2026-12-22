@@ -47,7 +47,7 @@ export function EmptyLibrary() {
           </p>
           <Link
             to="/games"
-            className={`mt-2 inline-flex items-center justify-center rounded border border-dark-border px-3 py-1.5 text-sm font-medium text-gray-300 transition-colors duration-200 hover:bg-dark-bg-lighter ${focusRing} active:scale-[0.98]`}
+            className={`mt-2 inline-flex items-center justify-center rounded-md border border-dark-border px-3 py-1.5 text-sm font-medium text-gray-300 transition-colors duration-200 hover:bg-dark-bg-lighter ${focusRing} active:scale-[0.98]`}
           >
             Explorar jogos
           </Link>

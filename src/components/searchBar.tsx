@@ -78,7 +78,7 @@ export function SearchBar({
         <input
           ref={inputRef}
           id={page ? SEARCH_FIELD_ID : undefined}
-          className={`${page ? 'h-11 w-full text-base' : `py-1.5 text-base md:text-sm ${className ?? 'w-60'}`} pl-8 pr-7 bg-dark-bg-darker text-white placeholder-gray-400 rounded-lg border border-dark-border ${fieldFocus} transition-colors duration-150`}
+          className={`${page ? 'h-11 w-full text-base' : `py-1.5 text-base md:text-sm ${className ?? 'w-60'}`} pl-8 pr-7 bg-dark-bg-darker text-white placeholder-gray-400 rounded-md border border-dark-field-border ${fieldFocus} transition-colors duration-150`}
           type="text"
           value={search}
           onChange={e => setSearch(e.target.value)}

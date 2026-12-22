@@ -193,7 +193,7 @@ export function RoulettePage() {
       </header>
 
       {isError && (
-        <div className="flex flex-col items-start gap-3 rounded-2xl border border-dashed border-dark-border p-5">
+        <div className="flex flex-col items-start gap-3 rounded-xl border border-dashed border-dark-border p-5">
           <p className="font-semibold text-white">
             Não foi possível carregar a sua fila.
           </p>
@@ -212,7 +212,7 @@ export function RoulettePage() {
       )}
 
       {hasData && total === 0 && (
-        <div className="flex flex-col items-start gap-3 rounded-2xl border border-dashed border-dark-border p-5">
+        <div className="flex flex-col items-start gap-3 rounded-xl border border-dashed border-dark-border p-5">
           <p className="font-semibold text-white">
             Nenhum jogo pendente na sua fila.
           </p>
@@ -230,7 +230,7 @@ export function RoulettePage() {
       )}
 
       {hasData && total === 1 && games[0] && (
-        <div className="flex flex-wrap items-center gap-6 rounded-2xl border border-dark-border bg-dark-bg-light p-5">
+        <div className="flex flex-wrap items-center gap-6 rounded-xl border border-dark-border bg-dark-bg-light p-5">
           <div className="w-28 flex-none sm:w-32">
             <GameCard
               game={games[0]}

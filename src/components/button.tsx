@@ -2,7 +2,7 @@ import { twMerge } from 'tailwind-merge'
 import type { ButtonProps } from '../interfaces/ui'
 import { focusRing } from '../styles/focus'
 
-const baseStyles = `inline-flex items-center justify-center font-medium transition-colors duration-200 active:scale-[0.98] ${focusRing} max-sm:min-h-11 disabled:opacity-50 disabled:cursor-not-allowed`
+const baseStyles = `inline-flex items-center justify-center rounded-md font-medium transition-colors duration-200 active:scale-[0.98] ${focusRing} max-sm:min-h-11 disabled:opacity-50 disabled:cursor-not-allowed`
 
 const variants = {
   primary: 'bg-primary hover:bg-primary-hover text-white font-bold',
@@ -14,9 +14,9 @@ const variants = {
 }
 
 const sizes = {
-  sm: 'px-3 py-1.5 text-sm rounded',
-  md: 'px-4 py-2 text-base rounded-md',
-  lg: 'px-6 py-3 text-lg rounded-lg',
+  sm: 'px-3 py-1.5 text-sm',
+  md: 'px-4 py-2 text-base',
+  lg: 'px-6 py-3 text-lg',
 }
 
 export function buttonClasses({

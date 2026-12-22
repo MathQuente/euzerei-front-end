@@ -10,7 +10,7 @@ import {
 import { useEffect, useId, useState } from 'react'
 import { USER_GAME_STATUS_ID as STATUS } from '../constants/gameStatus'
 import { INFO_MESSAGES } from '../constants/messages'
-import { focusRing } from '../styles/focus'
+import { fieldTrigger, focusRing } from '../styles/focus'
 import { menuClass, menuItemClass, menuLabelClass } from '../styles/menu'
 import type {
   LibraryPlatform,
@@ -396,7 +396,7 @@ function ConsolePicker({
         <DropdownMenu.Trigger
           id={selectId}
           disabled={disabled}
-          className={`flex h-11 w-full items-center justify-between gap-2 rounded-lg border border-dark-border bg-dark-bg-darker px-3 text-left text-sm transition-colors hover:border-gray-600 data-[state=open]:border-primary-light/60 disabled:opacity-50 ${focusRing}`}
+          className={`flex h-11 w-full items-center justify-between gap-2 rounded-md border border-dark-field-border bg-dark-bg-darker px-3 text-left text-sm transition-colors ${fieldTrigger} disabled:opacity-50 ${focusRing}`}
         >
           <span className={value === '' ? 'text-gray-400' : 'text-white'}>
             {value === ''

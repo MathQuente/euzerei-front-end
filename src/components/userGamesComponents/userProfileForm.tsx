@@ -294,8 +294,8 @@ export function UserProfileForm({
             spellCheck={false}
             aria-invalid={errors.userName ? true : undefined}
             aria-describedby="userName-hint"
-            className={`block min-h-11 w-full rounded-lg border bg-dark-bg px-3 text-sm [@media(max-width:639px)]:text-base text-white placeholder-gray-400 transition-colors duration-150 ${
-              errors.userName ? 'border-red-400' : 'border-dark-border'
+            className={`block min-h-11 w-full rounded-md border bg-dark-bg px-3 text-sm [@media(max-width:639px)]:text-base text-white placeholder-gray-400 transition-colors duration-150 ${
+              errors.userName ? 'border-red-400' : 'border-dark-field-border'
             } ${fieldFocus}`}
             {...registerField('userName', {
               // Espaço não entra: o nome vira o endereço do perfil.

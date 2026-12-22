@@ -35,7 +35,7 @@ export function FollowToggleButton({
   children?: ReactNode
 }) {
   return (
-    <span className="relative inline-flex rounded">
+    <span className="relative inline-flex rounded-md">
       <Button
         type="button"
         variant="secondary"

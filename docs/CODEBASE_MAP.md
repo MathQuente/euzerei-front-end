@@ -198,6 +198,10 @@ Custom screens: `wide` is `min-width: 1792px` (a plain width, so `wide:` works);
 
 Convention: components use `bg-dark-bg*`, `border-dark-border`, `text-primary(-light)`, `bg-primary`, `hover:bg-primary-hover` — no hardcoded hex in `className`, except where third-party libs need literal color values (MUI `Rating` `sx` in `ratingAverage.tsx`) and in the roulette wheel (`utils/roulette.ts` `ROULETTE_COLORS` and the canvas/SVG drawing in `rouletteWheel.tsx`/`confettiLayer.tsx`: a canvas cannot use Tailwind classes, so those colours are named constants of the app theme).
 
+Field borders: every text field, textarea and select trigger uses `border-dark-field-border` (3:1 on all four dark backgrounds, checked in `styles/fieldBorder.test.ts`); `dark-border` is for cards and dividers. Hover and open states must not be darker than it (`gray-400`, full `primary-light`).
+
+Radius: badges `rounded` (4px), buttons and fields `rounded-md` (6px), covers and cards `rounded-lg`, dialogs and panels `rounded-xl`, avatars and chips `rounded-full`.
+
 ### Everything else
 
 | File | Purpose |

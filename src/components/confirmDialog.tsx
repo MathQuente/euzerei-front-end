@@ -71,7 +71,7 @@ export function ConfirmDialog({
             event.preventDefault()
             opener.focus({ preventScroll: true })
           }}
-          className={`w-[calc(100vw-2rem)] ${wide ? 'max-w-[440px]' : 'max-w-[380px]'} fixed bg-dark-bg-lighter text-white top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-lg z-confirm-content p-5 flex flex-col gap-4 max-h-[calc(100dvh-2rem)] overflow-y-auto`}
+          className={`w-[calc(100vw-2rem)] ${wide ? 'max-w-[440px]' : 'max-w-[380px]'} fixed bg-dark-bg-lighter text-white top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-xl z-confirm-content p-5 flex flex-col gap-4 max-h-[calc(100dvh-2rem)] overflow-y-auto`}
         >
           {titleIcon ? (
             <div className="flex items-start gap-3">

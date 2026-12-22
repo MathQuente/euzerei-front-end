@@ -190,10 +190,10 @@ function ProviderRow({
               autoComplete="current-password"
               disabled={isUnlinking}
               aria-invalid={errorMessage ? true : undefined}
-              className={`bg-dark-bg-darker text-white rounded-lg block w-full text-sm py-3 px-3 border ${
+              className={`bg-dark-bg-darker text-white rounded-md block w-full text-sm py-3 px-3 border ${
                 errorMessage
                   ? `border-red-400 ${fieldFocusError}`
-                  : `border-dark-border ${fieldFocus}`
+                  : `border-dark-field-border ${fieldFocus}`
               } transition-colors duration-150`}
             />
             {errorMessage && (

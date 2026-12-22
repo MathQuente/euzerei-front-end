@@ -321,7 +321,7 @@ export function PlatformImportSection<TResult>({
               aria-invalid={isInputInvalid || undefined}
               aria-describedby={isInputInvalid ? inputHintId : undefined}
               disabled={isConnectBusy || isAwaitingVerification}
-              className={`bg-dark-bg text-white placeholder-gray-400 rounded-lg block w-full text-sm [@media(max-width:639px)]:text-base py-2.5 px-3 border border-dark-border ${fieldFocus} transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed`}
+              className={`bg-dark-bg text-white placeholder-gray-400 rounded-md block w-full text-sm [@media(max-width:639px)]:text-base py-2.5 px-3 border border-dark-field-border ${fieldFocus} transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed`}
             />
           )}
           {!isAwaitingVerification && (

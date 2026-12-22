@@ -11,14 +11,14 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { ListToolbarProps, PlatformOption } from '../interfaces/games'
-import { fieldFocus, focusRing } from '../styles/focus'
+import { fieldFocus, fieldTrigger, focusRing } from '../styles/focus'
 import { menuClass, menuItemClass, menuLabelClass } from '../styles/menu'
 import { LIBRARY_PLATFORMS } from '../utils/libraryPlatforms'
 import { SORT_FIELD_META, sortLabel, sortOrdersFor } from '../utils/listSort'
 
 const SEARCH_DELAY_MS = 300
 
-const controlClass = `inline-flex h-11 sm:h-9 min-w-0 flex-1 sm:flex-none items-center justify-center gap-2 rounded-lg border border-dark-border bg-dark-bg-darker px-3 text-sm text-gray-300 transition-colors hover:border-gray-600 data-[state=open]:border-primary-light/60 ${focusRing}`
+const controlClass = `inline-flex h-11 sm:h-9 min-w-0 flex-1 sm:flex-none items-center justify-center gap-2 rounded-md border border-dark-field-border bg-dark-bg-darker px-3 text-sm text-gray-300 transition-colors ${fieldTrigger} ${focusRing}`
 
 function SortMenu({
   sortField,
@@ -255,7 +255,7 @@ function SearchField({
         placeholder={placeholder}
         aria-label={placeholder}
         maxLength={100}
-        className={`h-11 w-full rounded-lg border border-dark-border bg-dark-bg-darker pl-8 pr-8 text-sm text-white placeholder-gray-400 transition-colors duration-150 sm:h-9 [@media(max-width:639px)]:text-base [&::-webkit-search-cancel-button]:hidden ${fieldFocus}`}
+        className={`h-11 w-full rounded-md border border-dark-field-border bg-dark-bg-darker pl-8 pr-8 text-sm text-white placeholder-gray-400 transition-colors duration-150 sm:h-9 [@media(max-width:639px)]:text-base [&::-webkit-search-cancel-button]:hidden ${fieldFocus}`}
       />
       {draft && (
         <button
