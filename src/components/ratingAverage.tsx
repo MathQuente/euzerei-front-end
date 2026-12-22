@@ -40,13 +40,18 @@ export function RatingAverage({
 
   if (justAverage) {
     if (isUnrated) {
-      return <p className="text-sm text-gray-400">Ainda sem avaliações</p>
+      return (
+        <span className="block text-sm text-gray-400">
+          Ainda sem avaliações
+        </span>
+      )
     }
+    // Só span: na janela do jogo isto fica dentro de um parágrafo.
     return (
-      <div className="flex items-center gap-1.5">
+      <span className="flex items-center gap-1.5">
         <Star className="size-4 text-primary-light fill-primary-light" />
-        <p className="text-xl font-bold text-white">{formatted ?? '—'}</p>
-      </div>
+        <span className="text-xl font-bold text-white">{formatted ?? '—'}</span>
+      </span>
     )
   }
 

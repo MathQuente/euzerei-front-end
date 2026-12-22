@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Pencil, X } from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { USER_GAME_STATUS_ID as STATUS } from '../../constants/gameStatus'
 import { api } from '../../hooks/useApi'
 import { useAuth } from '../../hooks/useAuth'
@@ -11,6 +11,7 @@ import { focusRing } from '../../styles/focus'
 import type { GameResponse } from '../../types/games'
 import { endlessControl } from '../../utils/endlessAvailability'
 import { gamePath } from '../../utils/gamePath'
+import { genreLabel } from '../../utils/genreLabel'
 import { hiResCover } from '../../utils/hiResCover'
 import {
   daysUntilRelease,
@@ -23,7 +24,9 @@ import { RatingAverage } from '../ratingAverage'
 import { EndlessChip } from './endlessChip'
 import { GameModal } from './gameModal'
 import { GameStatusButtons } from './gameStatusButtons'
+import { GameSummary } from './gameSummary'
 import { LibraryStats } from './libraryStats'
+import { SignInToAddLink } from './signInToAddLink'
 
 function SummarySkeleton() {
   return (
@@ -116,7 +119,7 @@ export function GameInfo({ game, onClose }: GameInfoProps) {
                 </span>
               )}
               {genres.map(genre => (
-                <CategoriesDiv key={genre} categoryName={genre} />
+                <CategoriesDiv key={genre} categoryName={genreLabel(genre)} />
               ))}
             </div>
           )}
@@ -139,15 +142,7 @@ export function GameInfo({ game, onClose }: GameInfoProps) {
                 <GameStatusButtons game={game} />
               </div>
             ) : (
-              <p className="text-sm text-gray-400">
-                <Link
-                  to="/auth"
-                  className={`text-primary-link hover:underline rounded-sm ${focusRing}`}
-                >
-                  Entrar
-                </Link>{' '}
-                para adicionar à sua biblioteca.
-              </p>
+              <SignInToAddLink returnTo={detailPath} onClick={onClose} />
             )}
             {((inWishlist && isUpcoming && releaseDate) ||
               (!inWishlist && average !== undefined)) && (
@@ -175,9 +170,7 @@ export function GameInfo({ game, onClose }: GameInfoProps) {
               </p>
             )}
             {summary ? (
-              <p className="text-sm text-gray-300 leading-relaxed line-clamp-5">
-                {summary}
-              </p>
+              <GameSummary summary={summary} className="line-clamp-5" />
             ) : isDetailsLoading ? (
               <SummarySkeleton />
             ) : null}

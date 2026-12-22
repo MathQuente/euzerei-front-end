@@ -16,6 +16,7 @@ import { focusRing } from '../../styles/focus'
 import type { GameCardData } from '../../types/games'
 import { gamePath } from '../../utils/gamePath'
 import { GameCard } from '../gamesComponents/gameCard'
+import { PauseButton } from './pauseButton'
 import { coverLink } from './styles'
 
 interface CoverRowProps<T extends GameCardData> {
@@ -48,10 +49,13 @@ export function CoverRow<T extends GameCardData>({
 }: CoverRowProps<T>) {
   const [scrollable, setScrollable] = useState(true)
   const [copies, setCopies] = useState(1)
+  const [paused, setPaused] = useState(false)
+  const [reducedMotion] = useState(prefersReducedMotion)
   const rootRef = useRef<HTMLDivElement>(null)
+  // Pausado, o autoplay sai do carrossel: assim nem o mouse nem o reInit o religam.
   const plugins = useMemo(
     () =>
-      prefersReducedMotion()
+      reducedMotion || paused
         ? []
         : [
             Autoplay({
@@ -60,7 +64,7 @@ export function CoverRow<T extends GameCardData>({
               stopOnMouseEnter: true,
             }),
           ],
-    []
+    [reducedMotion, paused]
   )
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
@@ -89,6 +93,40 @@ export function CoverRow<T extends GameCardData>({
       emblaApi.off('select', sync).off('reInit', sync)
     }
   }, [emblaApi, sync])
+
+  // Arrastar ou usar as setas pausa de vez. A pausa só entra quando a faixa
+  // assenta, porque trocar o plugin no meio do movimento o interrompe.
+  const pausePending = useRef(false)
+  const stopForGood = useCallback(() => {
+    emblaApi?.plugins().autoplay?.stop()
+    pausePending.current = true
+  }, [emblaApi])
+
+  useEffect(() => {
+    if (!emblaApi) return
+    let start = 0
+    const onPointerDown = () => {
+      start = emblaApi.scrollProgress()
+    }
+    const onPointerUp = () => {
+      if (emblaApi.scrollProgress() !== start) stopForGood()
+    }
+    const onSettle = () => {
+      if (!pausePending.current) return
+      pausePending.current = false
+      setPaused(true)
+    }
+    emblaApi
+      .on('pointerDown', onPointerDown)
+      .on('pointerUp', onPointerUp)
+      .on('settle', onSettle)
+    return () => {
+      emblaApi
+        .off('pointerDown', onPointerDown)
+        .off('pointerUp', onPointerUp)
+        .off('settle', onSettle)
+    }
+  }, [emblaApi, stopForGood])
 
   useEffect(() => {
     const root = rootRef.current
@@ -138,13 +176,26 @@ export function CoverRow<T extends GameCardData>({
       ref={rootRef}
       className={twMerge('relative', bleedClassName, className)}
     >
+      {scrollable && !reducedMotion && (
+        <PauseButton
+          paused={paused}
+          onToggle={() => {
+            pausePending.current = false
+            setPaused(value => !value)
+          }}
+          className="top-2 right-1.5"
+        />
+      )}
       {scrollable && (
         <>
           <button
             type="button"
             aria-label="Capas anteriores"
             disabled={!canPrev}
-            onClick={() => emblaApi?.scrollPrev()}
+            onClick={() => {
+              stopForGood()
+              emblaApi?.scrollPrev()
+            }}
             className={`${arrowClass} left-1.5`}
           >
             <ChevronLeft className="size-[18px]" aria-hidden="true" />
@@ -153,7 +204,10 @@ export function CoverRow<T extends GameCardData>({
             type="button"
             aria-label="Próximas capas"
             disabled={!canNext}
-            onClick={() => emblaApi?.scrollNext()}
+            onClick={() => {
+              stopForGood()
+              emblaApi?.scrollNext()
+            }}
             className={`${arrowClass} right-1.5`}
           >
             <ChevronRight className="size-[18px]" aria-hidden="true" />

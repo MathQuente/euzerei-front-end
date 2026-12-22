@@ -35,7 +35,10 @@ function SortMenu({
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger className={controlClass}>
-        <ArrowUpDown className="size-3.5 shrink-0 text-gray-400" aria-hidden />
+        <ArrowUpDown
+          className="size-3.5 shrink-0 text-gray-400 max-[359px]:hidden"
+          aria-hidden
+        />
         <span className="hidden text-gray-400 sm:inline">Ordenar</span>
         <span className="truncate font-medium">
           {sortLabel(sortField, sortOrder)}
@@ -82,7 +85,7 @@ function SortMenu({
             onValueChange={value =>
               onSortChange(sortField, value as typeof sortOrder)
             }
-            className="mx-1 mb-1 grid grid-cols-2 gap-0.5 rounded-lg border border-dark-border bg-dark-bg-darker p-0.5"
+            className="mx-1 mb-1 grid auto-cols-fr grid-flow-col gap-0.5 rounded-lg border border-dark-border bg-dark-bg-darker p-0.5"
           >
             {sortOrdersFor(sortField).map(order => (
               <DropdownMenu.RadioItem

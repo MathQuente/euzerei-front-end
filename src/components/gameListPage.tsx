@@ -7,7 +7,7 @@ import {
   platformsParam,
 } from '../utils/listFilters'
 import { pushListState } from '../utils/listHistory'
-import { SORT_FIELDS } from '../utils/listSort'
+import { SORT_FIELDS, parseSortOrder } from '../utils/listSort'
 import { notify } from '../utils/notify'
 import { parsePage } from '../utils/parsePage'
 import { GameGridSkeleton } from './gameGridSkeleton'
@@ -123,19 +123,20 @@ export function GameListPage({
     function syncFromUrl() {
       const params = new URL(window.location.toString()).searchParams
       const urlField = params.get('sortField') as SortField | null
-      const urlOrder = params.get('sortOrder')
+      const field =
+        urlField && (sortFields ?? SORT_FIELDS).includes(urlField)
+          ? urlField
+          : fallbackSort.current.field
 
       setPage(parsePage(params.get('page')))
       setSearch?.(params.get('search') ?? '')
       setPlatforms?.(parsePlatforms(params.get('platforms')))
-      setSortField(
-        urlField && (sortFields ?? SORT_FIELDS).includes(urlField)
-          ? urlField
-          : fallbackSort.current.field
-      )
+      setSortField(field)
+      const urlOrder = params.get('sortOrder')
+      // Sem menu de ordem, a pessoa não teria como corrigir: vale a da página.
       setSortOrder(
-        urlOrder === 'asc' || urlOrder === 'desc'
-          ? urlOrder
+        sortFields || urlOrder
+          ? parseSortOrder(field, urlOrder)
           : fallbackSort.current.order
       )
       window.scrollTo(0, 0)
@@ -170,9 +171,11 @@ export function GameListPage({
     const url = new URL(window.location.toString())
     url.searchParams.set('sortField', field)
     url.searchParams.set('sortOrder', order)
+    url.searchParams.delete('page')
     pushListState(url)
     setSortField(field)
     setSortOrder(order)
+    setPage(1)
   }
 
   function replaceListParam(key: string, value: string | undefined) {

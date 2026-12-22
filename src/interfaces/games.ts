@@ -13,6 +13,7 @@ import type {
 import type { ReleasePrecision } from '../utils/releaseDate'
 
 export type SortField =
+  | 'popularity'
   | 'name'
   | 'releaseDate'
   | 'rating'

@@ -53,6 +53,7 @@ export interface SearchBarProps {
   page?: boolean
   autoFocus?: boolean
   className?: string
+  placeholder?: string
 }
 
 export interface StatusMessageProps {

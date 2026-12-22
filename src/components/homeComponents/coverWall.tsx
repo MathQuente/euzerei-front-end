@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { LIBRARY_STATUS_BADGES } from '../gamesComponents/gameCard'
+import { PauseButton } from './pauseButton'
 
 const ROW_SIZE = 14
 
@@ -45,47 +47,57 @@ function buildRow(covers: string[], rowIndex: number) {
 
 export function CoverWall({ covers }: { covers: string[] }) {
   const hasCovers = covers.length > 0
+  const [paused, setPaused] = useState(false)
 
   return (
-    <div className="flex flex-col gap-2.5" aria-hidden="true">
-      {ROWS.map((row, rowIndex) => {
-        const tiles = buildRow(covers, rowIndex)
-        return (
-          <div key={row.id} className={`flex ${row.className}`}>
-            <div
-              className={`flex w-max gap-2.5 pr-2.5 ${
-                hasCovers
-                  ? `animate-wall-slide motion-reduce:animate-none ${row.motion}`
-                  : ''
-              }`}
-            >
-              {['a', 'b'].flatMap(copy =>
-                tiles.map(tile => (
-                  <div
-                    key={`${copy}-${tile.position}`}
-                    className="relative aspect-[3/4] w-24 flex-none overflow-hidden rounded-md bg-dark-bg-light lg:w-36"
-                  >
-                    {tile.url && (
-                      <>
-                        <img
-                          src={tile.url}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                          className="size-full object-cover"
-                        />
-                        <span
-                          className={`absolute inset-x-0 bottom-0 h-1 ${tile.bar}`}
-                        />
-                      </>
-                    )}
-                  </div>
-                ))
-              )}
+    <div className="relative">
+      {hasCovers && (
+        <PauseButton
+          paused={paused}
+          onToggle={() => setPaused(value => !value)}
+          className="right-3 bottom-3 motion-reduce:hidden"
+        />
+      )}
+      <div className="flex flex-col gap-2.5" aria-hidden="true">
+        {ROWS.map((row, rowIndex) => {
+          const tiles = buildRow(covers, rowIndex)
+          return (
+            <div key={row.id} className={`flex ${row.className}`}>
+              <div
+                className={`flex w-max gap-2.5 pr-2.5 ${
+                  hasCovers
+                    ? `animate-wall-slide motion-reduce:animate-none ${row.motion} ${paused ? '[animation-play-state:paused]' : ''}`
+                    : ''
+                }`}
+              >
+                {['a', 'b'].flatMap(copy =>
+                  tiles.map(tile => (
+                    <div
+                      key={`${copy}-${tile.position}`}
+                      className="relative aspect-[3/4] w-24 flex-none overflow-hidden rounded-md bg-dark-bg-light lg:w-36"
+                    >
+                      {tile.url && (
+                        <>
+                          <img
+                            src={tile.url}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            className="size-full object-cover"
+                          />
+                          <span
+                            className={`absolute inset-x-0 bottom-0 h-1 ${tile.bar}`}
+                          />
+                        </>
+                      )}
+                    </div>
+                  ))
+                )}
+              </div>
             </div>
-          </div>
-        )
-      })}
+          )
+        })}
+      </div>
     </div>
   )
 }

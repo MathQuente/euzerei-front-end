@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BackButton } from '../components/backButton'
+import { CatalogError } from '../components/catalogError'
 import { GameGridSkeleton } from '../components/gameGridSkeleton'
 import { GameListPage } from '../components/gameListPage'
 import { StatusMessage } from '../components/statusMessage'
@@ -21,12 +22,6 @@ export function ComingSoonPage() {
     return url.searchParams.get('search') ?? ''
   })
 
-  const [sortOrder, setSortOrder] = useState<SortOrder>(() => {
-    const url = new URL(window.location.toString())
-    const v = url.searchParams.get('sortOrder')
-    return v === 'desc' ? 'desc' : 'asc'
-  })
-
   const [sortField, setSortField] = useState<SortField>(() => {
     const url = new URL(window.location.toString())
     const v = url.searchParams.get('sortField')
@@ -37,8 +32,14 @@ export function ComingSoonPage() {
         : 'name'
   })
 
+  const [sortOrder, setSortOrder] = useState<SortOrder>(() => {
+    const url = new URL(window.location.toString())
+    const v = url.searchParams.get('sortOrder')
+    return v === 'desc' ? 'desc' : 'asc'
+  })
+
   const LIMIT = 48
-  const { ComingSoon } = useComingSoon({
+  const { ComingSoon, isError, refetch } = useComingSoon({
     page,
     search,
     sortBy: sortField,
@@ -47,6 +48,8 @@ export function ComingSoonPage() {
   })
 
   if (!ComingSoon) {
+    if (isError) return <CatalogError onRetry={() => refetch()} />
+
     return (
       <div className="flex flex-col gap-4 w-full mt-4 animate-pulse">
         <div className="h-8 bg-dark-bg-light rounded-lg w-48" />

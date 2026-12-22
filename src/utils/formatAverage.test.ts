@@ -6,6 +6,13 @@ describe('toAverage', () => {
     expect(toAverage({ average: 0 })).toEqual({ average: null })
   })
 
+  it('guarda a quantidade de avaliações', () => {
+    expect(toAverage({ average: 5, count: 1 })).toEqual({
+      average: 5,
+      count: 1,
+    })
+  })
+
   it('mantém uma média real, inclusive a menor possível', () => {
     expect(toAverage({ average: 0.5 })).toEqual({ average: 0.5 })
   })

@@ -10,7 +10,8 @@ export type ListContext =
 interface SortFieldMeta {
   label: string
   defaultOrder: SortOrder
-  orderLabels: Record<SortOrder, string>
+  /** Uma ordem sem rótulo não é oferecida. */
+  orderLabels: Partial<Record<SortOrder, string>>
 }
 
 export const SORT_FIELD_META: Record<SortField, SortFieldMeta> = {
@@ -33,6 +34,11 @@ export const SORT_FIELD_META: Record<SortField, SortFieldMeta> = {
     label: 'Data de largado',
     defaultOrder: 'desc',
     orderLabels: { desc: 'Mais recentes', asc: 'Mais antigos' },
+  },
+  popularity: {
+    label: 'Popularidade',
+    defaultOrder: 'desc',
+    orderLabels: { desc: 'Mais populares' },
   },
   name: {
     label: 'Nome',
@@ -79,7 +85,7 @@ const FIELDS_BY_CONTEXT: Record<ListContext, SortField[]> = {
   ],
   // Jogo que você ainda não tem: sem nota sua nem horas jogadas para ordenar.
   wishlist: ['dateAdded', 'name', 'releaseDate'],
-  games: ['name', 'releaseDate', 'rating'],
+  games: ['popularity', 'name', 'releaseDate', 'rating'],
 }
 
 export function defaultSortFieldFor(context: ListContext): SortField {
@@ -93,16 +99,27 @@ export function sortFieldsFor(context: ListContext): SortField[] {
   return FIELDS_BY_CONTEXT[context]
 }
 
-/** As duas ordens de um campo, a padrão primeiro. */
+/** As ordens de um campo, a padrão primeiro. */
 export function sortOrdersFor(field: SortField): SortOrder[] {
-  const { defaultOrder } = SORT_FIELD_META[field]
-  return [defaultOrder, defaultOrder === 'asc' ? 'desc' : 'asc']
+  const { defaultOrder, orderLabels } = SORT_FIELD_META[field]
+  const other: SortOrder = defaultOrder === 'asc' ? 'desc' : 'asc'
+  return orderLabels[other] ? [defaultOrder, other] : [defaultOrder]
+}
+
+export function parseSortOrder(
+  field: SortField,
+  value: string | null
+): SortOrder {
+  const order = sortOrdersFor(field).find(option => option === value)
+  return order ?? SORT_FIELD_META[field].defaultOrder
 }
 
 /** Texto curto do botão: o campo e a ordem juntos, sem seta para decifrar. */
 export function sortLabel(field: SortField, order: SortOrder) {
   const { label, orderLabels } = SORT_FIELD_META[field]
-  const orderLabel = orderLabels[order]
+  // Campo de uma ordem só: o nome já diz tudo.
+  if (sortOrdersFor(field).length === 1) return label
+  const orderLabel = orderLabels[order] ?? ''
   if (field === 'name') return `${label} ${orderLabel}`
   if (field === 'dateAdded') return `Adição · ${orderLabel.toLowerCase()}`
   if (field === 'completedAt')

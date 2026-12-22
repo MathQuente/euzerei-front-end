@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   SORT_FIELDS,
   SORT_FIELD_META,
+  parseSortOrder,
   sortFieldsFor,
   sortLabel,
   sortOrdersFor,
@@ -31,7 +32,12 @@ describe('sortFieldsFor', () => {
   })
 
   it('keeps library-only fields out of the public lists', () => {
-    expect(sortFieldsFor('games')).toEqual(['name', 'releaseDate', 'rating'])
+    expect(sortFieldsFor('games')).toEqual([
+      'popularity',
+      'name',
+      'releaseDate',
+      'rating',
+    ])
   })
 })
 
@@ -42,12 +48,17 @@ describe('sortOrdersFor', () => {
     expect(sortOrdersFor('rating')).toEqual(['desc', 'asc'])
   })
 
-  it('names both orders of every field', () => {
+  it('names every order a field offers', () => {
     for (const field of SORT_FIELDS) {
-      const meta = SORT_FIELD_META[field]
-      expect(meta.orderLabels.asc).toBeTruthy()
-      expect(meta.orderLabels.desc).toBeTruthy()
+      for (const order of sortOrdersFor(field)) {
+        expect(SORT_FIELD_META[field].orderLabels[order]).toBeTruthy()
+      }
     }
+  })
+
+  it('offers popularity in a single order', () => {
+    expect(sortOrdersFor('popularity')).toEqual(['desc'])
+    expect(sortLabel('popularity', 'desc')).toBe('Popularidade')
   })
 })
 
@@ -59,5 +70,18 @@ describe('sortLabel', () => {
     expect(sortLabel('completedAt', 'asc')).toBe('Finalização · mais antigos')
     expect(sortLabel('rating', 'desc')).toBe('Avaliação · maior nota')
     expect(sortLabel('hoursPlayed', 'asc')).toBe('Tempo de jogo · menos horas')
+  })
+})
+
+describe('parseSortOrder', () => {
+  it('keeps an order the field offers', () => {
+    expect(parseSortOrder('name', 'desc')).toBe('desc')
+    expect(parseSortOrder('rating', 'asc')).toBe('asc')
+  })
+
+  it('falls back to the default order of the field', () => {
+    expect(parseSortOrder('name', null)).toBe('asc')
+    expect(parseSortOrder('releaseDate', 'lado')).toBe('desc')
+    expect(parseSortOrder('popularity', 'asc')).toBe('desc')
   })
 })

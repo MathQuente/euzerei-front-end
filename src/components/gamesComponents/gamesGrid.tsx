@@ -2,10 +2,12 @@ import type { GamesGridProps } from '../../interfaces/games'
 import { GameCard } from '../gamesComponents/gameCard'
 import { StatusMessage } from '../statusMessage'
 
+export const GRID_COLUMNS = 'grid grid-cols-3 sm:grid-cols-6 2xl:grid-cols-8'
+
 export function GamesGrid({
   games,
   emptyState,
-  className = 'grid grid-cols-4 sm:grid-cols-6 2xl:grid-cols-8',
+  className = GRID_COLUMNS,
   releaseDateDisplay = 'upcoming',
 }: GamesGridProps) {
   if (games.length === 0) {

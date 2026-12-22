@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 import { BackButton } from '../components/backButton'
 import { Button } from '../components/button'
 import { CategoriesDiv } from '../components/categoriesDiv'
@@ -9,7 +9,9 @@ import { DlcAndOriginalGameArea } from '../components/dlcAndOriginalGameArea'
 import { GameLaunchersDiv } from '../components/gameLaunchersDiv'
 import { GameMediaGallery } from '../components/gameMediaGallery'
 import { GameForm } from '../components/gamesComponents/gameForm'
+import { GameSummary } from '../components/gamesComponents/gameSummary'
 import { ReleaseCountdown } from '../components/gamesComponents/releaseCountdown'
+import { SignInToAddLink } from '../components/gamesComponents/signInToAddLink'
 import { PlatformDiv } from '../components/platformDiv'
 import { PlayersInfo } from '../components/playersInfo'
 import { RatingAverage } from '../components/ratingAverage'
@@ -24,7 +26,8 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useGame } from '../hooks/useGame'
 import { useGameRef } from '../hooks/useGameRef'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
-import { focusRing } from '../styles/focus'
+import { gamePath } from '../utils/gamePath'
+import { genreLabel } from '../utils/genreLabel'
 import { hiResCover } from '../utils/hiResCover'
 
 export function GamePage() {
@@ -167,15 +170,12 @@ export function GamePage() {
                 </div>
               </div>
             ) : (
-              <p className="text-sm text-center text-gray-400">
-                <Link
-                  to="/auth?tab=login"
-                  className={`text-primary-link hover:underline ${focusRing} rounded-sm`}
-                >
-                  Entrar
-                </Link>{' '}
-                para avaliar e adicionar à sua biblioteca.
-              </p>
+              <div className="flex flex-col gap-2">
+                <SignInToAddLink returnTo={gamePath(game)} />
+                <p className="text-center text-xs text-gray-400">
+                  Marque o status, avalie e registre as horas.
+                </p>
+              </div>
             )}
 
             <div className="border-t border-dark-border pt-4 flex flex-col gap-1">
@@ -208,7 +208,10 @@ export function GamePage() {
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {game.genres.map(genre => (
-                    <CategoriesDiv key={genre} categoryName={genre} />
+                    <CategoriesDiv
+                      key={genre}
+                      categoryName={genreLabel(genre)}
+                    />
                   ))}
                 </div>
               </div>
@@ -251,9 +254,7 @@ export function GamePage() {
           {game.summary && (
             <div className="season-panel bg-dark-bg-light border border-dark-border rounded-lg p-5">
               <SectionHeading>Sobre o jogo</SectionHeading>
-              <p className="text-gray-300 leading-relaxed text-sm">
-                {game.summary}
-              </p>
+              <GameSummary summary={game.summary} />
             </div>
           )}
 

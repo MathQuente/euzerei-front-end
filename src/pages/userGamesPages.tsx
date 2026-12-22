@@ -13,6 +13,7 @@ import { parsePlatforms, platformsParam } from '../utils/listFilters'
 import {
   type ListContext,
   defaultSortFieldFor,
+  parseSortOrder,
   sortFieldsFor,
 } from '../utils/listSort'
 import { notify } from '../utils/notify'
@@ -54,13 +55,6 @@ export function UserGamesPageByStatus() {
   const startsOnDropped =
     (status && routeToEnumMap[status]) === GameStatusEnum.Dropped
 
-  const [sortOrder, setSortOrder] = useState<SortOrder>(() => {
-    const url = new URL(window.location.toString())
-    const v = url.searchParams.get('sortOrder')
-    if (v === 'asc' || v === 'desc') return v
-    return 'desc'
-  })
-
   const [sortField, setSortField] = useState<SortField>(() => {
     const url = new URL(window.location.toString())
     const v = url.searchParams.get('sortField')
@@ -73,6 +67,11 @@ export function UserGamesPageByStatus() {
           : 'library'
     const requested = sortFieldsFor(initialContext).find(field => field === v)
     return requested ?? defaultSortFieldFor(initialContext)
+  })
+
+  const [sortOrder, setSortOrder] = useState<SortOrder>(() => {
+    const url = new URL(window.location.toString())
+    return parseSortOrder(sortField, url.searchParams.get('sortOrder'))
   })
 
   const [platforms, setPlatforms] = useState(() =>
