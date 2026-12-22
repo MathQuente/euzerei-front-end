@@ -3,11 +3,11 @@ import {
   useMarkNotificationsRead,
   useNotificationList,
 } from '../../hooks/useNotifications'
-import { focusRing } from '../../styles/focus'
+import { textAction } from '../../styles/textAction'
 import { notificationText } from '../../utils/notificationText'
 import { NotificationRow } from './notificationRow'
 
-const textButton = `min-h-9 rounded-sm text-xs text-primary-link transition-colors hover:text-white disabled:cursor-default disabled:text-gray-500 ${focusRing}`
+const textButton = `min-h-9 text-xs ${textAction}`
 
 interface NotificationPanelProps {
   userId: string

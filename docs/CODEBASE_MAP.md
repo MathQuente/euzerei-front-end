@@ -206,6 +206,8 @@ Text sizes: besides Tailwind's scale there are four named ones without line heig
 
 Cover badges: below 160px of card width the capsule keeps at most two items (diamond only on favourites, replays, rating, platform, infinite) and drops the replay and calendar icons (`capsuleLayout` in `src/utils/cardBadges.ts`).
 
+Buttons that read as links use `textAction` (`src/styles/textAction.ts`: purple, white on hover, no underline); `inlineAction` adds the larger hit area for use inside a sentence. Underline stays only on navigation links. Icon-only close/clear/remove buttons are `IconButton` (`buttons.test.ts`).
+
 ### Everything else
 
 | File | Purpose |

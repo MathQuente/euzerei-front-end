@@ -2,7 +2,7 @@ import { Check, CircleAlert, Info, X } from 'lucide-react'
 import type { MouseEvent } from 'react'
 import { ToastContainer } from 'react-toastify'
 import { useMediaQuery } from '../hooks/useMediaQuery'
-import { focusRing } from '../styles/focus'
+import { IconButton } from './iconButton'
 
 const TYPE_STYLE = {
   success: {
@@ -43,14 +43,14 @@ function CloseNotice({
   closeToast: (event: MouseEvent<HTMLElement>) => void
 }) {
   return (
-    <button
-      type="button"
+    <IconButton
+      variant="bare"
       aria-label="Fechar aviso"
       onClick={closeToast}
-      className={`-m-1.5 ml-1 flex size-8 shrink-0 items-center justify-center self-start rounded-md text-gray-400 hover:text-white ${focusRing}`}
+      className="-m-1 ml-1 self-start"
     >
       <X className="size-4" aria-hidden="true" />
-    </button>
+    </IconButton>
   )
 }
 

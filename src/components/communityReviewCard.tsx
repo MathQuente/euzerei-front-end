@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { REVIEW_STATUS_LABEL } from '../constants/gameStatus'
 import { useIsClamped } from '../hooks/useIsClamped'
 import { focusRing } from '../styles/focus'
+import { textAction } from '../styles/textAction'
 import type { CommunityReview } from '../types/review'
 import { handleLabel } from '../utils/handleLabel'
 import { formatHours, formatHoursPlayedSpoken } from '../utils/hours'
@@ -34,7 +35,7 @@ function ExpandableText({ text }: { text: string }) {
           aria-expanded={expanded}
           aria-controls={bodyId}
           onClick={() => setExpanded(value => !value)}
-          className={`self-start py-1.5 text-sm text-primary-link hover:text-white transition-colors rounded-sm ${focusRing}`}
+          className={`self-start py-1.5 text-sm ${textAction}`}
         >
           {expanded ? 'Ler menos' : 'Ler mais'}
         </button>

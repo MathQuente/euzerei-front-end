@@ -2,8 +2,8 @@ import { X } from 'lucide-react'
 import { useState } from 'react'
 import { useAuth } from '../hooks/useAuth'
 import { useResendVerification } from '../hooks/useResendVerification'
-import { focusRing } from '../styles/focus'
 import { Button } from './button'
+import { IconButton } from './iconButton'
 
 const DISMISSED_KEY = 'emailNoticeDismissed'
 
@@ -59,15 +59,15 @@ export function EmailVerificationNotice() {
         >
           {waitLabel ? `Reenviar em ${waitLabel}` : 'Reenviar'}
         </Button>
-        <button
-          type="button"
+        <IconButton
+          variant="bare"
+          size="md"
           onClick={dismiss}
           title="Fechar aviso"
           aria-label="Fechar aviso"
-          className={`rounded-sm p-2 text-gray-400 transition-colors hover:text-white ${focusRing}`}
         >
           <X size={18} aria-hidden="true" />
-        </button>
+        </IconButton>
       </div>
     </section>
   )

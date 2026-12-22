@@ -6,6 +6,7 @@ import {
   useCompletionSuggestions,
 } from '../../hooks/useCompletionSuggestions'
 import { focusRing } from '../../styles/focus'
+import { textAction } from '../../styles/textAction'
 import type { LibraryPlatform } from '../../types/platform'
 import type { CompletionSuggestion } from '../../types/suggestion'
 import { formatHours, playedWord } from '../../utils/hours'
@@ -249,7 +250,7 @@ export function CompletionSuggestionsBlock({
               closeToast?.()
               handleUndo(suggestion.igdbId, suggestion.name)
             }}
-            className={`min-h-11 shrink-0 rounded-sm px-1 text-sm font-semibold text-primary-link underline ${focusRing}`}
+            className={`min-h-11 shrink-0 px-1 text-sm font-semibold ${textAction}`}
           >
             Desfazer
           </button>
