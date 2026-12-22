@@ -187,26 +187,26 @@ export function PlatformEditor({
             </div>
           )}
           {isPlayed && (
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <label htmlFor={dateId} className="text-xs text-gray-400">
                 Finalizado em
               </label>
-              <div className="flex items-center gap-2">
-                {date === '' &&
-                  (entry.completedAtUnknown ? (
-                    <span className="text-xs text-gray-400">
-                      Data desconhecida
-                    </span>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => onSave({ completedAtUnknown: true })}
-                      disabled={disabled}
-                      className={`text-xs ${textAction}`}
-                    >
-                      Não sei a data
-                    </button>
-                  ))}
+              {date === '' &&
+                (entry.completedAtUnknown ? (
+                  <span className="text-xs text-gray-400">
+                    Data desconhecida
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onSave({ completedAtUnknown: true })}
+                    disabled={disabled}
+                    className={`text-xs ${textAction}`}
+                  >
+                    Não sei a data
+                  </button>
+                ))}
+              <div className="ml-auto">
                 <DateField
                   id={dateId}
                   min={minDate}

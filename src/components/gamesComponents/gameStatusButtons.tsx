@@ -261,9 +261,9 @@ export function GameStatusButtons({ game }: GameFormProps) {
   }
 
   return (
-    <div className="flex flex-col gap-3 w-full">
+    <div className="flex flex-col gap-3 w-full [container-type:inline-size]">
       <div
-        className={`grid gap-2 w-full ${canStop ? 'grid-cols-6' : 'grid-cols-4'}`}
+        className={`grid gap-2 w-full ${canStop ? 'grid-cols-3 [@container(min-width:330px)]:grid-cols-6' : 'grid-cols-4'}`}
       >
         {(canStop ? [...buttons, ...STOPPED_BUTTONS] : buttons).map(
           renderStatusButton

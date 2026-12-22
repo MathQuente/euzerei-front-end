@@ -103,7 +103,7 @@ export function LibraryStats({
     !ratingIsLoading && userRating == null ? 'Dê uma nota' : 'Nota'
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-1.5 [container-type:inline-size]">
       {hours > 0 && (
         <Row label="Tempo">
           <span className={`${valueClass} text-corpo text-primary-link`}>
@@ -130,7 +130,7 @@ export function LibraryStats({
         </Row>
       )}
       {isReleased && (
-        <div className={`${rowGrid} min-h-11 items-center`}>
+        <div className="grid min-h-11 items-center gap-x-3 gap-y-1 [@container(min-width:340px)]:grid-cols-[84px_minmax(0,1fr)]">
           <span className="text-xs text-gray-400">{ratingLabel}</span>
           <RatingAverage game={game} isForGamePage showValue />
         </div>
