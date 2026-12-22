@@ -10,11 +10,11 @@ import {
   useState,
 } from 'react'
 import { Link } from 'react-router-dom'
-import { twMerge } from 'tailwind-merge'
 import { prefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { focusRing } from '../../styles/focus'
 import type { GameCardData } from '../../types/games'
 import { gamePath } from '../../utils/gamePath'
+import { twMerge } from '../../utils/twMerge'
 import { GameCard } from '../gamesComponents/gameCard'
 import { PauseButton } from './pauseButton'
 import { coverLink } from './styles'

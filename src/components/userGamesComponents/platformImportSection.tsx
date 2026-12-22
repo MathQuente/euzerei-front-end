@@ -217,7 +217,7 @@ export function PlatformImportSection<TResult>({
           )}
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="text-[15px] font-semibold leading-tight text-white">
+          <h3 className="text-corpo font-semibold leading-tight text-white">
             {label}
           </h3>
           <StatusLine
@@ -232,7 +232,7 @@ export function PlatformImportSection<TResult>({
               onClick={() =>
                 redirectsAway ? handleConnect() : setAddingAccount(true)
               }
-              className={`mt-1 inline-flex min-h-7 items-center gap-1.5 rounded-sm text-[13px] text-gray-400 transition-colors hover:text-white disabled:opacity-50 ${focusRing}`}
+              className={`mt-1 inline-flex min-h-7 items-center gap-1.5 rounded-sm text-corpo-s text-gray-400 transition-colors hover:text-white disabled:opacity-50 ${focusRing}`}
             >
               <UserPlus className="size-3.5" aria-hidden="true" />
               Adicionar outra conta
@@ -276,7 +276,7 @@ export function PlatformImportSection<TResult>({
                 key={account.id}
                 className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-dark-border px-3 py-2 first:border-t-0"
               >
-                <span className="min-w-0 break-words text-[13.5px] font-medium text-white">
+                <span className="min-w-0 break-words text-corpo-s font-medium text-white">
                   {account.name}
                 </span>
                 <Button

@@ -127,9 +127,7 @@ function CountdownColumn({ game }: { game: GameBase }) {
         >
           {countdown.days}
         </span>
-        <span className="mt-1 text-[10px] tracking-wide text-gray-400">
-          dias
-        </span>
+        <span className="mt-1 text-selo tracking-wide text-gray-400">dias</span>
       </>
     )
   }
@@ -142,7 +140,7 @@ function CountdownColumn({ game }: { game: GameBase }) {
         <span className="font-display text-xl font-extrabold tabular-nums text-primary-link">
           {short.value}
         </span>
-        <span className="mt-1 text-[10px] tracking-wide text-gray-400">
+        <span className="mt-1 text-selo tracking-wide text-gray-400">
           {short.unit}
         </span>
       </>
@@ -326,7 +324,7 @@ export function FeaturedGameRow({
         {type === 'rateds' && (
           <RatedScore igdbId={game.igdbId} variant="feature" />
         )}
-        <p className="line-clamp-2 text-[17px] font-semibold leading-tight text-white">
+        <p className="line-clamp-2 text-base font-semibold leading-tight text-white">
           {game.name}
         </p>
         {lineA && <p className="text-xs text-gray-400">{lineA}</p>}

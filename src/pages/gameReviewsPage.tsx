@@ -158,7 +158,7 @@ export function GameReviewsPage() {
           />
         ) : (
           <div
-            className="w-14 h-[76px] shrink-0 rounded-md border border-dark-border bg-dark-bg-lighter flex items-center justify-center text-[11px] text-gray-400"
+            className="w-14 h-[76px] shrink-0 rounded-md border border-dark-border bg-dark-bg-lighter flex items-center justify-center text-selo text-gray-400"
             aria-hidden="true"
           >
             capa
@@ -193,7 +193,7 @@ export function GameReviewsPage() {
       >
         <h2
           id="community-reviews-title"
-          className="flex items-center gap-4 text-center text-[13px] font-normal uppercase tracking-[0.08em] text-gray-400 before:h-px before:flex-1 before:bg-dark-border after:h-px after:flex-1 after:bg-dark-border"
+          className="flex items-center gap-4 text-center text-corpo-s font-normal uppercase tracking-[0.08em] text-gray-400 before:h-px before:flex-1 before:bg-dark-border after:h-px after:flex-1 after:bg-dark-border"
         >
           Análises da comunidade
         </h2>

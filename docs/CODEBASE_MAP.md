@@ -202,6 +202,10 @@ Field borders: every text field, textarea and select trigger uses `border-dark-f
 
 Radius: badges `rounded` (4px), buttons and fields `rounded-md` (6px), covers and cards `rounded-lg`, dialogs and panels `rounded-xl`, avatars and chips `rounded-full`.
 
+Text sizes: besides Tailwind's scale there are four named ones without line height (`selo` 11px, `corpo-s` 13px, `corpo` 15px, `titulo-pagina` 28px); no `text-[Npx]`. Import `twMerge` from `src/utils/twMerge.ts`, never from `tailwind-merge`: the default one reads `text-selo` as a colour and drops it next to `text-white` (`twMerge.test.ts` checks both).
+
+Cover badges: below 160px of card width the capsule keeps at most two items (diamond only on favourites, replays, rating, platform, infinite) and drops the replay and calendar icons (`capsuleLayout` in `src/utils/cardBadges.ts`).
+
 ### Everything else
 
 | File | Purpose |

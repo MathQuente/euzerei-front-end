@@ -46,13 +46,13 @@ export function ReleaseCountdown({
           >
             <span
               aria-hidden="true"
-              className="font-display text-[28px] font-extrabold leading-none tabular-nums text-white"
+              className="font-display text-titulo-pagina font-extrabold leading-none tabular-nums text-white"
             >
               {formatCountdown(countdown.ms)}
             </span>
             <span
               aria-hidden="true"
-              className="text-[11px] uppercase tracking-wider text-primary-link"
+              className="text-selo uppercase tracking-wider text-primary-link"
             >
               para lançar
             </span>

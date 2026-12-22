@@ -70,7 +70,7 @@ export function Authentication() {
 
           <div aria-live="assertive" aria-atomic="true">
             {termsNotice && tab === 'signUp' && (
-              <p className="mb-5 rounded-lg border border-red-900 bg-red-950/50 px-3 py-2.5 text-[13px] leading-snug text-red-300">
+              <p className="mb-5 rounded-lg border border-red-900 bg-red-950/50 px-3 py-2.5 text-corpo-s leading-snug text-red-300">
                 {TERMS_REQUIRED_MESSAGE}
               </p>
             )}

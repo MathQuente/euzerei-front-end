@@ -285,7 +285,7 @@ export function RoulettePage() {
             {working ? (
               <p
                 aria-hidden="true"
-                className="inline-flex min-h-11 max-w-[92vw] items-center rounded-full border border-dark-border bg-dark-bg-light px-5 font-display text-[17px] font-semibold text-white"
+                className="inline-flex min-h-11 max-w-[92vw] items-center rounded-full border border-dark-border bg-dark-bg-light px-5 font-display text-base font-semibold text-white"
               >
                 <span className="truncate">{readout}</span>
               </p>
@@ -298,7 +298,7 @@ export function RoulettePage() {
                 </p>
                 {total > WHEEL_MAX && (
                   <>
-                    <p className="max-w-[52ch] text-[13px] text-gray-400">
+                    <p className="max-w-[52ch] text-corpo-s text-gray-400">
                       A roda mostra {games.length} dos {total} pendentes,
                       escolhidos ao acaso. Todos os jogos da fila têm a mesma
                       chance.

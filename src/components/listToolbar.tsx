@@ -92,7 +92,7 @@ function SortMenu({
                 key={order}
                 value={order}
                 onSelect={event => event.preventDefault()}
-                className="flex min-h-11 sm:min-h-8 cursor-pointer items-center justify-center rounded-md px-2 text-center text-[13px] text-gray-400 outline-none transition-colors data-[highlighted]:text-white data-[state=checked]:bg-primary/25 data-[state=checked]:text-white"
+                className="flex min-h-11 sm:min-h-8 cursor-pointer items-center justify-center rounded-md px-2 text-center text-corpo-s text-gray-400 outline-none transition-colors data-[highlighted]:text-white data-[state=checked]:bg-primary/25 data-[state=checked]:text-white"
               >
                 {orderLabels[order]}
               </DropdownMenu.RadioItem>
@@ -104,7 +104,7 @@ function SortMenu({
   )
 }
 
-const chipClass = `inline-flex h-7 max-w-full items-center gap-1.5 rounded-full border border-primary/40 bg-primary/15 pl-2.5 pr-1.5 text-[13px] text-purple-100 transition-colors hover:bg-primary/25 ${focusRing}`
+const chipClass = `inline-flex h-7 max-w-full items-center gap-1.5 rounded-full border border-primary/40 bg-primary/15 pl-2.5 pr-1.5 text-corpo-s text-purple-100 transition-colors hover:bg-primary/25 ${focusRing}`
 
 function FiltersPanel({
   platforms,
@@ -142,7 +142,7 @@ function FiltersPanel({
         <span>Filtros</span>
         {platforms.length > 0 && (
           <span
-            className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 font-display text-[11px] font-bold text-white"
+            className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 font-display text-selo font-bold text-white"
             aria-hidden="true"
           >
             {platforms.length}
@@ -188,7 +188,7 @@ function FiltersPanel({
               <button
                 type="button"
                 onClick={() => onPlatformsChange([])}
-                className={`rounded-sm px-1 text-[13px] text-primary-link transition-colors hover:text-white ${focusRing}`}
+                className={`rounded-sm px-1 text-corpo-s text-primary-link transition-colors hover:text-white ${focusRing}`}
               >
                 Limpar
               </button>
@@ -320,7 +320,7 @@ function StatusTabs({
             {tab.label}
             {tab.count !== undefined && (
               <span
-                className={`font-display text-[11px] tabular-nums ${tab.countClass ?? 'text-gray-400'}`}
+                className={`font-display text-selo tabular-nums ${tab.countClass ?? 'text-gray-400'}`}
               >
                 {tab.count}
               </span>
@@ -401,7 +401,7 @@ export function ListToolbar({
           {totalGames === 1 ? 'jogo' : 'jogos'}
         </p>
         {loadingLabel && (
-          <span className="inline-flex items-center gap-1.5 text-[13px] text-primary-link">
+          <span className="inline-flex items-center gap-1.5 text-corpo-s text-primary-link">
             <Loader2
               className="size-3.5 animate-spin motion-reduce:animate-none"
               aria-hidden
@@ -452,7 +452,7 @@ export function ListToolbar({
               onSearchChange?.('')
               onPlatformsChange?.([])
             }}
-            className={`rounded-sm px-1.5 py-1 text-[13px] text-primary-link transition-colors hover:text-white ${focusRing}`}
+            className={`rounded-sm px-1.5 py-1 text-corpo-s text-primary-link transition-colors hover:text-white ${focusRing}`}
           >
             Limpar tudo
           </button>

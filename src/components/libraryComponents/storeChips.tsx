@@ -33,10 +33,10 @@ function Achievement({
   if (achievement) {
     return (
       <span className="flex flex-col leading-none" aria-hidden="true">
-        <b className="font-display text-[15px] font-bold tabular-nums text-white">
+        <b className="font-display text-corpo font-bold tabular-nums text-white">
           {achievement.countText}
         </b>
-        <span className="mt-[3px] whitespace-nowrap text-[11px] text-gray-400">
+        <span className="mt-[3px] whitespace-nowrap text-selo text-gray-400">
           {achievement.caption}
         </span>
       </span>
@@ -48,14 +48,14 @@ function Achievement({
   return (
     <span className="flex flex-col leading-none">
       <span
-        className="font-display text-[15px] font-bold text-gray-400"
+        className="font-display text-corpo font-bold text-gray-400"
         aria-hidden="true"
       >
         —
       </span>
       <Link
         to="/configuracoes/importar"
-        className={`relative mt-[3px] whitespace-nowrap rounded-sm text-[11px] text-primary-link transition-colors before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:text-white ${focusRing}`}
+        className={`relative mt-[3px] whitespace-nowrap rounded-sm text-selo text-primary-link transition-colors before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:text-white ${focusRing}`}
       >
         importe de novo
       </Link>
@@ -100,7 +100,7 @@ export function StoreChips({
             <StoreTile store={key}>
               {handles.length > 1 && (
                 <span
-                  className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 font-display text-[10px] font-bold leading-none text-black"
+                  className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 font-display text-selo font-bold leading-none text-black"
                   aria-hidden="true"
                 >
                   {handles.length}

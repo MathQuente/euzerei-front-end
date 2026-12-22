@@ -82,3 +82,60 @@ export function cardSummary({
   if (released) parts.push(`lançado em ${released}`)
   return parts.join(', ')
 }
+
+export type CapsuleSegment =
+  | 'gem'
+  | 'replay'
+  | 'rating'
+  | 'endless'
+  | 'platforms'
+
+// Capa com menos de 160px só comporta dois itens, nesta ordem de importância.
+const NARROW_PRIORITY: CapsuleSegment[] = [
+  'gem',
+  'replay',
+  'rating',
+  'platforms',
+  'endless',
+]
+const NARROW_LIMIT = 2
+
+// Ordem em que os itens aparecem na tela.
+const CAPSULE_ORDER: CapsuleSegment[] = [
+  'gem',
+  'replay',
+  'rating',
+  'endless',
+  'platforms',
+]
+
+const WIDE_ONLY = 'hidden [@container(min-width:160px)]:inline-flex'
+
+/**
+ * Classes da cápsula e de cada item presente. O diamante só disputa lugar na
+ * capa estreita em favorito, que não tem a moldura de 100%.
+ */
+export function capsuleLayout(
+  has: Record<CapsuleSegment, boolean>,
+  favorite: boolean
+) {
+  const present = CAPSULE_ORDER.filter(name => has[name])
+  const fits = NARROW_PRIORITY.filter(
+    name => has[name] && (favorite || name !== 'gem')
+  ).slice(0, NARROW_LIMIT)
+  const shown = present.filter(name => fits.includes(name))
+
+  const segments: Partial<Record<CapsuleSegment, string>> = {}
+  present.forEach((name, index) => {
+    const visibility = shown.includes(name) ? 'inline-flex' : WIDE_ONLY
+    let divider = index > 0 ? '[@container(min-width:160px)]:border-l' : ''
+    if (shown.indexOf(name) > 0) divider = 'border-l'
+    segments[name] = `${visibility} ${divider}`.trim()
+  })
+
+  return {
+    present,
+    capsule: shown.length ? 'inline-flex' : WIDE_ONLY,
+    segments,
+  }
+}

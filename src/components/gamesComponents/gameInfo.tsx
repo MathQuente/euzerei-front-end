@@ -146,7 +146,7 @@ export function GameInfo({ game, onClose }: GameInfoProps) {
             )}
             {((inWishlist && isUpcoming && releaseDate) ||
               (!inWishlist && average !== undefined)) && (
-              <p className="flex flex-wrap items-baseline gap-x-2 text-[13px] text-gray-400">
+              <p className="flex flex-wrap items-baseline gap-x-2 text-corpo-s text-gray-400">
                 {inWishlist && isUpcoming && releaseDate && (
                   <span>
                     {releasePrecision === 'tbd' ? (
@@ -154,7 +154,7 @@ export function GameInfo({ game, onClose }: GameInfoProps) {
                     ) : (
                       <>
                         Lança em{' '}
-                        <b className="font-display font-extrabold tabular-nums text-[13px] text-white">
+                        <b className="font-display font-extrabold tabular-nums text-corpo-s text-white">
                           {formatReleaseLabel(releaseDate, releasePrecision)}
                         </b>
                       </>

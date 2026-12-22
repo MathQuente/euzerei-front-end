@@ -1,6 +1,6 @@
 import { Pause, Play } from 'lucide-react'
-import { twMerge } from 'tailwind-merge'
 import { focusRing } from '../../styles/focus'
+import { twMerge } from '../../utils/twMerge'
 
 export function PauseButton({
   paused,

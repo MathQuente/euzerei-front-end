@@ -40,7 +40,7 @@ export function AboutPage() {
               O EuZerei é a sua biblioteca de jogos, do que você zerou ao que
               ainda vai jogar.
             </p>
-            <p className="max-w-[60ch] text-[15px] leading-relaxed text-gray-300">
+            <p className="max-w-[60ch] text-corpo leading-relaxed text-gray-300">
               Você marca cada jogo como{' '}
               <strong className="font-semibold text-white">
                 jogado, jogando, pausado, na fila, na lista de desejos ou
@@ -80,7 +80,7 @@ export function AboutPage() {
           >
             <h2
               id="about-name"
-              className="font-display text-[15px] font-extrabold text-primary-light"
+              className="font-display text-corpo font-extrabold text-primary-light"
             >
               Por que esse nome?
             </h2>
@@ -113,7 +113,7 @@ export function AboutPage() {
                   >
                     {index + 1}
                   </span>
-                  <h3 className="text-[15px] font-semibold text-white">
+                  <h3 className="text-corpo font-semibold text-white">
                     {title}
                   </h3>
                   <p className="text-gray-400">{text}</p>

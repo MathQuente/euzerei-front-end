@@ -124,7 +124,7 @@ export function ContactPage() {
                     <span className="font-semibold text-primary-link">
                       {title}
                     </span>
-                    <span className="text-[13px] text-gray-400">{hint}</span>
+                    <span className="text-corpo-s text-gray-400">{hint}</span>
                   </Link>
                 </li>
               ))}

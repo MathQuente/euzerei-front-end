@@ -18,7 +18,7 @@ export function OwnRatingEntry({
     return (
       <div className={box}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="text-[13px] text-gray-400">Sua nota</span>
+          <span className="text-corpo-s text-gray-400">Sua nota</span>
           <div className="flex items-center gap-3">
             <span
               className="peer flex cursor-not-allowed gap-1 text-dark-border"
@@ -57,7 +57,7 @@ function SignedInRating({ game }: { game: GameCardData }) {
   return (
     <div className={box}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="text-[13px] text-gray-400">Sua nota</span>
+        <span className="text-corpo-s text-gray-400">Sua nota</span>
         <RatingAverage game={game} isForGamePage />
       </div>
       {released && !userRating && notInLibrary && (

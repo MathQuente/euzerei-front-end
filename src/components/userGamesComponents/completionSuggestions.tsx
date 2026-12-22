@@ -42,7 +42,7 @@ function Cover({ suggestion }: { suggestion: CompletionSuggestion }) {
   return (
     <div
       aria-hidden="true"
-      className="grid w-12 shrink-0 self-start place-items-center rounded border border-dark-border bg-dark-bg-lighter text-[13px] font-bold text-gray-300 aspect-[7/10]"
+      className="grid w-12 shrink-0 self-start place-items-center rounded border border-dark-border bg-dark-bg-lighter text-corpo-s font-bold text-gray-300 aspect-[7/10]"
     >
       {initials(suggestion.name)}
     </div>
@@ -159,7 +159,7 @@ function SuggestionItem({
                 Ainda não terminei
               </Button>
             </div>
-            <p id={noteId} className="text-[11px] leading-[14px] text-gray-400">
+            <p id={noteId} className="text-selo leading-[14px] text-gray-400">
               Não sugerimos este jogo de novo.
             </p>
           </>

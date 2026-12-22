@@ -60,7 +60,7 @@ export function NotificationRow({ item, text, onOpen }: NotificationRowProps) {
         <Thumb item={item} cover={text.cover} />
         <span className="min-w-0">
           <span
-            className={`block break-words text-[13px] leading-snug ${
+            className={`block break-words text-corpo-s leading-snug ${
               item.read ? 'text-gray-400' : 'font-semibold text-white'
             }`}
           >

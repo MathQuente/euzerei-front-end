@@ -98,7 +98,7 @@ export function DeleteAccountDialog({
             {consequences(summary).map(({ icon: Icon, title, detail }) => (
               <li
                 key={detail}
-                className="flex min-w-0 items-center gap-2.5 rounded-lg border border-dark-border bg-dark-bg-darker px-2.5 py-2 text-[13px] text-white"
+                className="flex min-w-0 items-center gap-2.5 rounded-lg border border-dark-border bg-dark-bg-darker px-2.5 py-2 text-corpo-s text-white"
               >
                 <Icon
                   className="size-4 shrink-0 text-red-400"
@@ -106,7 +106,7 @@ export function DeleteAccountDialog({
                 />
                 <span className="min-w-0">
                   {title}
-                  <span className="block text-[11.5px] text-gray-400">
+                  <span className="block text-selo text-gray-400">
                     {detail}
                   </span>
                 </span>
@@ -158,7 +158,7 @@ export function DeleteAccountDialog({
           <span
             id={hintId}
             aria-live="assertive"
-            className="text-[13px] leading-snug text-red-400"
+            className="text-corpo-s leading-snug text-red-400"
           >
             {errorMessage}
           </span>

@@ -181,7 +181,7 @@ export function DateField({
         </Popover.Portal>
       </Popover.Root>
       {message && (
-        <p id={errorId} className="text-[13px] leading-snug text-red-400">
+        <p id={errorId} className="text-corpo-s leading-snug text-red-400">
           {message}
         </p>
       )}

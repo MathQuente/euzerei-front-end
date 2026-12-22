@@ -40,7 +40,7 @@ function RailCell({
         >
           {value}
         </b>
-        <span className="text-[10px] uppercase tracking-widest text-gray-400">
+        <span className="text-selo uppercase tracking-widest text-gray-400">
           {label}
         </span>
       </span>

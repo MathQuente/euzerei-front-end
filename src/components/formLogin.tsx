@@ -97,7 +97,7 @@ export function FormLogin() {
 
       <div className="flex items-center gap-3">
         <div className="h-px flex-1 bg-dark-border" />
-        <span className="text-[11px] text-gray-400 uppercase tracking-wider">
+        <span className="text-selo text-gray-400 uppercase tracking-wider">
           ou
         </span>
         <div className="h-px flex-1 bg-dark-border" />

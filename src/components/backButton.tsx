@@ -1,8 +1,8 @@
 import { ArrowLeft } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { twMerge } from 'tailwind-merge'
 import { focusRing } from '../styles/focus'
 import { listStepsInHistory } from '../utils/listHistory'
+import { twMerge } from '../utils/twMerge'
 
 export function BackButton({ className }: { className?: string }) {
   const navigate = useNavigate()

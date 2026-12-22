@@ -7,7 +7,7 @@ import { focusRing } from '../../styles/focus'
 import { notificationText } from '../../utils/notificationText'
 import { NotificationRow } from './notificationRow'
 
-const textButton = `min-h-9 rounded-sm text-[12.5px] text-primary-link transition-colors hover:text-white disabled:cursor-default disabled:text-gray-500 ${focusRing}`
+const textButton = `min-h-9 rounded-sm text-xs text-primary-link transition-colors hover:text-white disabled:cursor-default disabled:text-gray-500 ${focusRing}`
 
 interface NotificationPanelProps {
   userId: string
@@ -57,11 +57,11 @@ export function NotificationPanel({
 
       <div className="max-h-[min(24rem,calc(100dvh-8rem))] overflow-y-auto">
         {list.isLoading ? (
-          <output className="block px-6 py-8 text-center text-[13px] text-gray-400">
+          <output className="block px-6 py-8 text-center text-corpo-s text-gray-400">
             Carregando…
           </output>
         ) : list.isError && rows.length === 0 ? (
-          <div className="flex flex-col items-center gap-1 px-6 py-8 text-center text-[13px] text-gray-400">
+          <div className="flex flex-col items-center gap-1 px-6 py-8 text-center text-corpo-s text-gray-400">
             <p className="font-semibold text-white">
               Não foi possível carregar
             </p>
@@ -75,7 +75,7 @@ export function NotificationPanel({
             </button>
           </div>
         ) : rows.length === 0 ? (
-          <div className="px-6 py-8 text-center text-[13px] text-gray-400">
+          <div className="px-6 py-8 text-center text-corpo-s text-gray-400">
             <p className="font-semibold text-white">Nada por aqui ainda</p>
             <p>
               Avisamos sobre lançamentos da sua lista de desejos, importações,

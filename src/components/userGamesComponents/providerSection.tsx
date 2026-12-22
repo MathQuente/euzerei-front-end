@@ -197,7 +197,7 @@ function ProviderRow({
               } transition-colors duration-150`}
             />
             {errorMessage && (
-              <output className="text-[13px] leading-snug text-red-400">
+              <output className="text-corpo-s leading-snug text-red-400">
                 {errorMessage}
               </output>
             )}
