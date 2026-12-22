@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import type { SearchBarProps } from '../interfaces/ui'
-import { fieldFocus, focusRing } from '../styles/focus'
+import { fieldFocus } from '../styles/focus'
+import { IconButton } from './iconButton'
 
 export const SEARCH_FIELD_ID = 'busca-pagina'
 
@@ -78,7 +79,7 @@ export function SearchBar({
         <input
           ref={inputRef}
           id={page ? SEARCH_FIELD_ID : undefined}
-          className={`${page ? 'h-11 w-full text-base' : `py-1.5 text-base md:text-sm ${className ?? 'w-60'}`} pl-8 pr-7 bg-dark-bg-darker text-white placeholder-gray-400 rounded-md border border-dark-field-border ${fieldFocus} transition-colors duration-150`}
+          className={`${page ? 'h-11 w-full text-base' : `py-1.5 text-base md:text-sm ${className ?? 'w-60'}`} pl-8 pr-10 bg-dark-bg-darker text-white placeholder-gray-400 rounded-md border border-dark-field-border ${fieldFocus} transition-colors duration-150`}
           type="text"
           value={search}
           onChange={e => setSearch(e.target.value)}
@@ -86,9 +87,9 @@ export function SearchBar({
           aria-label="Buscar jogos ou pessoas"
         />
         {search && (
-          <button
-            type="button"
-            className={`absolute right-2 text-gray-400 hover:text-gray-300 transition-colors rounded-sm ${focusRing}`}
+          <IconButton
+            variant="bare"
+            className="absolute right-1"
             onClick={() => {
               setSearch('')
               inputRef.current?.focus()
@@ -97,7 +98,7 @@ export function SearchBar({
             aria-label="Limpar busca"
           >
             <X size={15} />
-          </button>
+          </IconButton>
         )}
       </div>
     </form>

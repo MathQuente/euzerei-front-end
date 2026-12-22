@@ -5,6 +5,7 @@ import { DayPicker } from 'react-day-picker'
 import { ptBR } from 'react-day-picker/locale'
 import 'react-day-picker/style.css'
 import { focusRing } from '../styles/focus'
+import { textAction } from '../styles/textAction'
 import {
   MIN_DATE,
   brToIso,
@@ -13,6 +14,7 @@ import {
   parseIso,
   toIsoDate,
 } from '../utils/dateInput'
+import { twMerge } from '../utils/twMerge'
 
 const wrapperClass =
   'inline-flex h-9 items-center rounded-md border border-dark-field-border bg-dark-bg-darker pl-3 pr-1 text-sm transition-colors hover:border-gray-400 focus-within:border-primary-light has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-primary-light has-[:disabled]:opacity-50 has-[[aria-invalid=true]]:!border-red-500 has-[[aria-invalid=true]]:!ring-red-500'
@@ -158,7 +160,7 @@ export function DateField({
             <div className="flex justify-between px-1 pt-1">
               <button
                 type="button"
-                className={`rounded-md px-2 py-1 text-xs text-primary-link hover:underline ${focusRing}`}
+                className={`px-2 py-1 text-xs ${textAction}`}
                 onClick={() => pick(toIsoDate(today))}
               >
                 Hoje
@@ -166,7 +168,10 @@ export function DateField({
               {clearable && value && (
                 <button
                   type="button"
-                  className={`rounded-md px-2 py-1 text-xs text-gray-400 hover:text-gray-300 ${focusRing}`}
+                  className={twMerge(
+                    textAction,
+                    'px-2 py-1 text-xs text-gray-400'
+                  )}
                   onClick={() => {
                     setText('')
                     emit('', true)

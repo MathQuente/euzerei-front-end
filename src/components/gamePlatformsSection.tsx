@@ -12,6 +12,7 @@ import { USER_GAME_STATUS_ID as STATUS } from '../constants/gameStatus'
 import { INFO_MESSAGES } from '../constants/messages'
 import { fieldTrigger, focusRing } from '../styles/focus'
 import { menuClass, menuItemClass, menuLabelClass } from '../styles/menu'
+import { textAction } from '../styles/textAction'
 import type {
   LibraryPlatform,
   PlatformConsole,
@@ -151,7 +152,7 @@ export function PlatformEditor({
         <button
           type="button"
           onClick={() => setShowCompletions(true)}
-          className={`self-start text-xs text-primary-link hover:underline rounded-sm ${focusRing}`}
+          className={`self-start text-xs ${textAction}`}
         >
           Já zerei antes nesta plataforma
         </button>
@@ -201,7 +202,7 @@ export function PlatformEditor({
                       type="button"
                       onClick={() => onSave({ completedAtUnknown: true })}
                       disabled={disabled}
-                      className={`text-xs text-primary-link hover:underline rounded-sm ${focusRing}`}
+                      className={`text-xs ${textAction}`}
                     >
                       Não sei a data
                     </button>

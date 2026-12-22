@@ -13,8 +13,10 @@ import { useEffect, useRef, useState } from 'react'
 import type { ListToolbarProps, PlatformOption } from '../interfaces/games'
 import { fieldFocus, fieldTrigger, focusRing } from '../styles/focus'
 import { menuClass, menuItemClass, menuLabelClass } from '../styles/menu'
+import { textAction } from '../styles/textAction'
 import { LIBRARY_PLATFORMS } from '../utils/libraryPlatforms'
 import { SORT_FIELD_META, sortLabel, sortOrdersFor } from '../utils/listSort'
+import { IconButton } from './iconButton'
 
 const SEARCH_DELAY_MS = 300
 
@@ -188,7 +190,7 @@ function FiltersPanel({
               <button
                 type="button"
                 onClick={() => onPlatformsChange([])}
-                className={`rounded-sm px-1 text-corpo-s text-primary-link transition-colors hover:text-white ${focusRing}`}
+                className={`px-1 text-corpo-s ${textAction}`}
               >
                 Limpar
               </button>
@@ -255,17 +257,17 @@ function SearchField({
         placeholder={placeholder}
         aria-label={placeholder}
         maxLength={100}
-        className={`h-11 w-full rounded-md border border-dark-field-border bg-dark-bg-darker pl-8 pr-8 text-sm text-white placeholder-gray-400 transition-colors duration-150 sm:h-9 [@media(max-width:639px)]:text-base [&::-webkit-search-cancel-button]:hidden ${fieldFocus}`}
+        className={`h-11 w-full rounded-md border border-dark-field-border bg-dark-bg-darker pl-8 pr-10 text-sm text-white placeholder-gray-400 transition-colors duration-150 sm:h-9 [@media(max-width:639px)]:text-base [&::-webkit-search-cancel-button]:hidden ${fieldFocus}`}
       />
       {draft && (
-        <button
-          type="button"
+        <IconButton
+          variant="bare"
           onClick={clear}
           aria-label="Limpar busca"
-          className={`absolute right-1 inline-flex size-9 items-center justify-center rounded-sm text-gray-400 transition-colors hover:text-gray-300 sm:size-7 ${focusRing}`}
+          className="absolute right-1"
         >
           <X size={15} aria-hidden />
-        </button>
+        </IconButton>
       )}
     </div>
   )
@@ -452,7 +454,7 @@ export function ListToolbar({
               onSearchChange?.('')
               onPlatformsChange?.([])
             }}
-            className={`rounded-sm px-1.5 py-1 text-corpo-s text-primary-link transition-colors hover:text-white ${focusRing}`}
+            className={`px-1.5 py-1 text-corpo-s ${textAction}`}
           >
             Limpar tudo
           </button>

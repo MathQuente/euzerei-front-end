@@ -1,6 +1,6 @@
 import { Clock, Gamepad2, LayoutGrid, Library, Play } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
-import { focusRing } from '../../styles/focus'
+import { textAction } from '../../styles/textAction'
 import type { TotalPerStatus } from '../../types/games'
 import {
   formatHoursCompact,
@@ -163,7 +163,7 @@ export function ProfileStats({
         type="button"
         onClick={retry}
         disabled={retrying}
-        className={`min-h-11 rounded-sm px-1 text-primary-link transition-colors hover:text-white disabled:opacity-50 ${focusRing}`}
+        className={`min-h-11 px-1 ${textAction}`}
       >
         {retrying ? 'Tentando…' : 'Tentar de novo'}
       </button>

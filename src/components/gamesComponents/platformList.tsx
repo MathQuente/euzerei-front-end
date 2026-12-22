@@ -1,6 +1,7 @@
 import * as Popover from '@radix-ui/react-popover'
 import { ChevronRight, Users } from 'lucide-react'
 import { focusRing } from '../../styles/focus'
+import { textAction } from '../../styles/textAction'
 import type { UserGamePlatformEntry } from '../../types/platform'
 import { hasAccountBreakdown } from '../../utils/accountHours'
 import { formatHours } from '../../utils/hours'
@@ -98,7 +99,7 @@ function OverflowPopover({
     <Popover.Root>
       <Popover.Trigger
         aria-label={`Mais ${hidden.length} plataformas. Ver horas`}
-        className={`inline-flex items-center gap-1 rounded-sm text-corpo-s font-medium text-primary-link transition-colors hover:text-white ${focusRing}`}
+        className={`inline-flex items-center gap-1 text-corpo-s font-medium ${textAction}`}
       >
         +{hidden.length} plataformas
         <ChevronRight className="size-3.5" aria-hidden />
@@ -136,7 +137,7 @@ function OverflowPopover({
             <button
               type="button"
               onClick={onSeeDetails}
-              className={`mt-2.5 inline-flex min-h-8 items-center gap-0.5 rounded-sm text-corpo-s font-medium text-primary-link hover:text-white ${focusRing}`}
+              className={`mt-2.5 inline-flex min-h-8 items-center gap-0.5 text-corpo-s font-medium ${textAction}`}
             >
               Ver tudo na página do jogo
               <ChevronRight className="size-3.5" aria-hidden />

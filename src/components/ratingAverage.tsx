@@ -4,8 +4,8 @@ import { type SyntheticEvent, useState } from 'react'
 import { PRIMARY_LIGHT } from '../constants/colors'
 import { useRating } from '../hooks/useRating'
 import type { RatingAverageProps } from '../interfaces/games'
-import { focusRing } from '../styles/focus'
 import { formatAverage } from '../utils/formatAverage'
+import { IconButton } from './iconButton'
 
 export function RatingAverage({
   game,
@@ -115,16 +115,15 @@ export function RatingAverage({
           </span>
         )}
         {userRating && (
-          <button
-            type="button"
+          <IconButton
+            variant="bare"
             title="Remover avaliação"
             aria-label="Remover avaliação"
             onClick={removeRating}
             disabled={isMutating}
-            className={`text-gray-400 hover:text-gray-300 transition-colors disabled:opacity-50 ${focusRing} rounded-sm`}
           >
             <X size={15} />
-          </button>
+          </IconButton>
         )}
       </div>
       {!isForGamePage && (

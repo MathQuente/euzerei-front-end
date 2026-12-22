@@ -8,6 +8,7 @@ import { AuthContext } from '../contexts/auth/authContext'
 import { signUpSchema } from '../schemas/signUpSchema'
 
 import { focusRing } from '../styles/focus'
+import { textAction } from '../styles/textAction'
 import { rememberSignupReturn } from '../utils/signupReturn'
 import { AuthInput } from './authInput'
 import { Button } from './button'
@@ -67,7 +68,7 @@ export function FormSignUp() {
         <button
           type="button"
           onClick={() => setSentTo(null)}
-          className={`mx-auto mt-2 rounded-sm text-sm text-primary-link hover:underline ${focusRing}`}
+          className={`mx-auto mt-2 text-sm ${textAction}`}
         >
           Usar outro e-mail
         </button>
