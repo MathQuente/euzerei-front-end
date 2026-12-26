@@ -22,6 +22,8 @@ import { GamePage } from './pages/gamePage'
 import { GameReviewsPage } from './pages/gameReviewsPage'
 import { Games } from './pages/games'
 import { Home } from './pages/home'
+import { ListEditPage } from './pages/listEditPage'
+import { ListPage } from './pages/listPage'
 import { NotFoundPage } from './pages/notFoundPage'
 import { PrivacyPage } from './pages/privacyPage'
 import { PublicUserGamesPage } from './pages/publicUserGamesPage'
@@ -37,6 +39,7 @@ import { SettingsPage } from './pages/settingsPage'
 import { TermsPage } from './pages/termsPage'
 import { UserGamesPageByStatus } from './pages/userGamesPages'
 import { UserLibrary } from './pages/userLibrary'
+import { UserListsPage } from './pages/userListsPage'
 import { UserProfilePage } from './pages/userProfilePage'
 import { VerifyEmailPage } from './pages/verifyEmailPage'
 import { WrappedPage } from './pages/wrappedPage'
@@ -121,6 +124,22 @@ const router = createBrowserRouter([
           {
             path: '/users/:userId',
             element: <UserProfilePage />,
+          },
+          {
+            path: '/users/:userId/listas',
+            element: <UserListsPage />,
+          },
+          {
+            path: '/listas/:listId',
+            element: <ListPage />,
+          },
+          {
+            path: '/listas/:listId/editar',
+            element: (
+              <RequireAuth>
+                <ListEditPage />
+              </RequireAuth>
+            ),
           },
           {
             path: '/users/:userId/:status',

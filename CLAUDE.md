@@ -4,7 +4,7 @@ React 18 + Vite + TypeScript + TailwindCSS SPA for "Lib", a personal game-librar
 
 **Stack**: React Router v7, TanStack Query v5, react-hook-form + zod, Radix UI primitives, embla-carousel, Tailwind (custom dark-theme tokens), tailwind-merge.
 
-**Structure**: `src/pages/` (one file per route, registered in `src/main.tsx`), `src/components/` (flat, plus `gamesComponents/` and `userGamesComponents/` families), `src/hooks/` (TanStack Query hooks + `useApi.ts` axios client), `src/contexts/auth/`, `src/types/` + `src/interfaces/` + `src/schemas/`.
+**Structure**: `src/pages/` (one file per route, registered in `src/main.tsx`), `src/components/` (flat, plus `gamesComponents/`, `userGamesComponents/` and `lists/` families), `src/hooks/` (TanStack Query hooks + `useApi.ts` axios client), `src/contexts/auth/`, `src/types/` + `src/interfaces/` + `src/schemas/`.
 
 For detailed architecture, module guide, data-flow diagrams, and known gotchas, see [docs/CODEBASE_MAP.md](docs/CODEBASE_MAP.md).
 

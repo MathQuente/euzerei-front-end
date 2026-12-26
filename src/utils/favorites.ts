@@ -1,3 +1,4 @@
+import { moveItem } from './gameList'
 export const FAVORITE_SLOTS = 4
 
 export type FavoriteDraft = (number | null)[]
@@ -39,12 +40,8 @@ export function moveFavorite(
   to: number
 ): FavoriteDraft {
   const inRange = (index: number) => index >= 0 && index < draft.length
-  if (from === to || !inRange(from) || !inRange(to)) return draft
-
-  const next = [...draft]
-  const [moved] = next.splice(from, 1)
-  next.splice(to, 0, moved)
-  return next
+  // Fora das vagas não se move; `moveItem` levaria até a borda.
+  return inRange(to) ? moveItem(draft, from, to) : draft
 }
 
 export function setFavoriteSlot(

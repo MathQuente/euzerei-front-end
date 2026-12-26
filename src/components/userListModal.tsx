@@ -3,14 +3,11 @@ import { Search, X } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { fieldFocus, focusRing } from '../styles/focus'
 import type { FollowSummary } from '../types/follow'
+import { normalizeText } from '../utils/normalizeText'
 import { FollowList } from './followList'
 
 /** A busca só aparece quando a lista é longa o bastante para precisar dela. */
 const SEARCH_FROM = 8
-
-function normalize(text: string) {
-  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-}
 
 export function UserListModal({
   open,
@@ -38,10 +35,10 @@ export function UserListModal({
   }, [open])
 
   const showSearch = users.length >= SEARCH_FROM
-  const term = normalize(query.trim())
+  const term = normalizeText(query.trim())
   const visible =
     showSearch && term
-      ? users.filter(user => normalize(user.userName ?? '').includes(term))
+      ? users.filter(user => normalizeText(user.userName ?? '').includes(term))
       : users
 
   return (

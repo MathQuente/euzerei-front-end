@@ -20,6 +20,7 @@ import {
 } from '../../utils/releaseDate'
 import { Button } from '../button'
 import { CategoriesDiv } from '../categoriesDiv'
+import { AddToList } from '../lists/addToList'
 import { RatingAverage } from '../ratingAverage'
 import { EndlessChip } from './endlessChip'
 import { GameModal } from './gameModal'
@@ -177,28 +178,31 @@ export function GameInfo({ game, onClose }: GameInfoProps) {
           </>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-3">
+        <div className="mt-auto flex flex-col gap-3">
           {inLibrary && (
             <p className="text-xs leading-snug text-gray-400">
               Edite horas, plataformas e datas na página do jogo.
             </p>
           )}
-          <Button
-            type="button"
-            variant="primary"
-            size="sm"
-            className={`shrink-0 gap-1.5 ${inLibrary ? '' : 'ml-auto'}`}
-            onClick={goToDetails}
-          >
-            {inLibrary ? (
-              <>
-                <Pencil className="size-3.5" aria-hidden />
-                Editar registro
-              </>
-            ) : (
-              'Ver detalhes'
-            )}
-          </Button>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <AddToList igdbId={game.igdbId} gameName={game.name} compact />
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              className="ml-auto shrink-0 gap-1.5"
+              onClick={goToDetails}
+            >
+              {inLibrary ? (
+                <>
+                  <Pencil className="size-3.5" aria-hidden />
+                  Editar registro
+                </>
+              ) : (
+                'Ver detalhes'
+              )}
+            </Button>
+          </div>
         </div>
       </div>
     </div>

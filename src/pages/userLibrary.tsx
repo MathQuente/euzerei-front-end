@@ -4,6 +4,7 @@ import { inlineAction, sectionTitle } from '../components/homeComponents/styles'
 import { EmptyLibrary } from '../components/libraryComponents/emptyLibrary'
 import { FavoriteGamesSection } from '../components/libraryComponents/favoriteGamesSection'
 import { LibraryShelves } from '../components/libraryComponents/libraryShelves'
+import { ListsSection } from '../components/lists/listsSection'
 import { UserProfileDisplay } from '../components/userGamesComponents/userProfileDisplay'
 import { useAuth } from '../hooks/useAuth'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -48,6 +49,10 @@ export function UserLibrary() {
           editable
           hideError={libraryFailed}
         />
+      )}
+
+      {user?.id && (
+        <ListsSection userId={user.id} userName={user.userName} own />
       )}
 
       {!UserGamesResponse &&
