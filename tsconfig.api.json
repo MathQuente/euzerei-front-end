@@ -18,6 +18,8 @@
     "api",
     "tests",
     "src/utils/profileMeta.ts",
+    "src/utils/listMeta.ts",
+    "src/utils/brand.ts",
     "src/schemas/userNameSchema.ts"
   ]
 }

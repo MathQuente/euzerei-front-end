@@ -132,10 +132,16 @@ function setMeta(
   return html.replace('</head>', () => `${tag}\n  </head>`)
 }
 
-/** Troca as tags de compartilhamento do `index.html` pelas do perfil. */
-export function applyProfileMeta(html: string, input: MetaInput): string {
-  const { title, description } = profileText(input.handle, input.stats)
-  const url = `${input.origin}/users/${encodeURIComponent(input.handle)}`
+interface ShareMeta {
+  title: string
+  description: string
+  url: string
+  imageUrl: string
+}
+
+/** Troca o título, o canônico e as tags de compartilhamento do `index.html`. */
+export function applyShareMeta(html: string, meta: ShareMeta): string {
+  const { title, description, url, imageUrl } = meta
   let out = html.replace(
     /<title>[\s\S]*?<\/title>/,
     () => `<title>${escapeHtml(title)}</title>`
@@ -148,9 +154,17 @@ export function applyProfileMeta(html: string, input: MetaInput): string {
   out = setMeta(out, 'property', 'og:title', title)
   out = setMeta(out, 'property', 'og:description', description)
   out = setMeta(out, 'property', 'og:url', url)
-  out = setMeta(out, 'property', 'og:image', input.imageUrl)
+  out = setMeta(out, 'property', 'og:image', imageUrl)
   out = setMeta(out, 'name', 'twitter:title', title)
   out = setMeta(out, 'name', 'twitter:description', description)
-  out = setMeta(out, 'name', 'twitter:image', input.imageUrl)
+  out = setMeta(out, 'name', 'twitter:image', imageUrl)
   return out
+}
+
+export function applyProfileMeta(html: string, input: MetaInput): string {
+  return applyShareMeta(html, {
+    ...profileText(input.handle, input.stats),
+    url: `${input.origin}/users/${encodeURIComponent(input.handle)}`,
+    imageUrl: input.imageUrl,
+  })
 }

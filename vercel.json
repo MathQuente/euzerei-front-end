@@ -3,6 +3,8 @@
   "routes": [
     { "src": "^/users/([^/]+)/?$", "dest": "/api/profile?ref=$1" },
     { "src": "^/_share/og/?$", "dest": "/api/og" },
+    { "src": "^/listas/([^/]+)/?$", "dest": "/api/list?id=$1" },
+    { "src": "^/_share/og-list/?$", "dest": "/api/og-list" },
     {
       "src": "/api/(.*)",
       "dest": "https://euzerei-api.onrender.com/$1",
@@ -19,7 +21,9 @@
   ],
   "functions": {
     "api/profile.ts": { "includeFiles": "dist/index.html" },
-    "api/og.ts": { "includeFiles": "api/_fonts/**" }
+    "api/og.ts": { "includeFiles": "api/_fonts/**" },
+    "api/list.ts": { "includeFiles": "dist/index.html" },
+    "api/og-list.ts": { "includeFiles": "api/_fonts/**" }
   },
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
   "headers": [

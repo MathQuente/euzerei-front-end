@@ -1,6 +1,5 @@
-import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
 import { ImageResponse } from '@vercel/og'
+import { BG, PURPLE, PURPLE_LINK } from '../src/utils/brand.js'
 import {
   type ProfileStats,
   formatCount,
@@ -11,40 +10,17 @@ import {
   lookupFavoriteCovers,
   lookupProfile,
   lookupZerados,
-  siteOrigin,
 } from './_lib/profile.js'
+import {
+  FALLBACK,
+  type Node,
+  type Style,
+  fontOptions,
+  genericImage,
+  h,
+} from './_lib/render.js'
 
 const HIT = 'public, s-maxage=86400, stale-while-revalidate=604800'
-const FALLBACK = 'public, s-maxage=60'
-
-const PURPLE = '#7A38CA'
-const PURPLE_LINK = '#B88AF2'
-const BG = '#0F1117'
-
-let font: ArrayBuffer | undefined
-function loadFont(): ArrayBuffer {
-  if (!font) {
-    const buf = readFileSync(
-      fileURLToPath(
-        new URL('./_fonts/JetBrainsMono-ExtraBold.ttf', import.meta.url)
-      )
-    )
-    font = buf.buffer.slice(
-      buf.byteOffset,
-      buf.byteOffset + buf.byteLength
-    ) as ArrayBuffer
-  }
-  return font
-}
-
-type Style = Record<string, string | number>
-type Node = { type: string; props: Record<string, unknown> }
-const h = (
-  type: string,
-  style: Style,
-  children?: unknown,
-  extra: Record<string, unknown> = {}
-): Node => ({ type, props: { style, children, ...extra } })
 
 const GOLD = '#E8B84B'
 const MUTED = '#9CA3AF'
@@ -322,16 +298,6 @@ function card({ handle, avatar, covers, stats }: CardData): Node {
   )
 }
 
-function genericImage(): Response {
-  return new Response(null, {
-    status: 302,
-    headers: {
-      location: `${siteOrigin()}/og-image.jpg`,
-      'cache-control': FALLBACK,
-    },
-  })
-}
-
 export default {
   async fetch(request: Request): Promise<Response> {
     const ref = new URL(request.url).searchParams.get('ref')
@@ -356,14 +322,7 @@ export default {
       const image = new ImageResponse(card(data) as never, {
         width: 1200,
         height: 630,
-        fonts: [
-          {
-            name: 'JetBrains Mono',
-            data: loadFont(),
-            weight: 800,
-            style: 'normal',
-          },
-        ],
+        fonts: fontOptions(),
       })
       const body = await image.arrayBuffer()
       const degraded =

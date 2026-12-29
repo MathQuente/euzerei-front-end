@@ -12,10 +12,10 @@ import { textLink } from '../components/homeComponents/styles'
 import { EmptyList } from '../components/lists/emptyList'
 import { LikeButton } from '../components/lists/likeButton'
 import { ListRows } from '../components/lists/listRows'
+import { ListShare } from '../components/lists/listShare'
 import { RankBadge } from '../components/lists/rankBadge'
 import { ReportReviewDialog } from '../components/reportReviewDialog'
 import { StatusMessage } from '../components/statusMessage'
-import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '../constants/messages'
 import { useAuth } from '../hooks/useAuth'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import {
@@ -28,7 +28,6 @@ import {
 import { focusRing } from '../styles/focus'
 import type { GameList } from '../types/lists'
 import { compactCount } from '../utils/compactCount'
-import { notify } from '../utils/notify'
 import { userPath } from '../utils/userPath'
 
 type View = 'grid' | 'rows'
@@ -116,15 +115,6 @@ function ListView({ list }: { list: GameList }) {
   const played = new Set(list.playedIds ?? [])
   const playedCount = list.items.filter(item => played.has(item.igdbId)).length
 
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href)
-      notify.success(SUCCESS_MESSAGES.linkCopied)
-    } catch (error) {
-      notify.failure(error, ERROR_MESSAGES.copyLink)
-    }
-  }
-
   const signIn = () => {
     sessionStorage.setItem('redirectAfterLogin', `/listas/${list.id}`)
     navigate('/auth')
@@ -144,7 +134,6 @@ function ListView({ list }: { list: GameList }) {
 
   // Lista sem jogos ainda não tem o que curtir nem o que copiar.
   const social = !list.isOwner && amount > 0
-  const canCopyLink = list.visibility === 'PUBLIC' && !list.hidden
   const hasMenu = list.isOwner || Boolean(user?.id)
 
   return (
@@ -229,11 +218,7 @@ function ListView({ list }: { list: GameList }) {
               Editar
             </Link>
           )}
-          {canCopyLink && (
-            <Button variant="secondary" size="md" onClick={copyLink}>
-              Copiar link
-            </Button>
-          )}
+          <ListShare list={list} />
           {hasMenu && (
             <DropdownMenu.Root modal={false}>
               <DropdownMenu.Trigger
