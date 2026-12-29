@@ -270,3 +270,78 @@ test('sem conta, curtir leva à entrada e guarda a volta', async ({ page }) => {
   ).toBe(PATH)
   expect(calls).toEqual([])
 })
+
+test.describe('compartilhar lista', () => {
+  async function open(page: Page, over: object) {
+    await mockApi(page)
+    await page.route(`**/api/lists/${LIST_ID}`, route =>
+      route.fulfill({ json: { ...LIST, ...over } })
+    )
+    await page.goto(PATH)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  }
+
+  test('pública: menu com o link e a imagem, que sai em 1080x1920', async ({
+    page,
+  }) => {
+    await open(page, {})
+    await page.getByRole('button', { name: 'Compartilhar' }).click()
+    await expect(
+      page.getByRole('menuitem', { name: 'Copiar link' })
+    ).toBeVisible()
+    await page
+      .getByRole('menuitem', { name: 'Imagem para o Instagram' })
+      .click()
+
+    const preview = page.getByRole('img', { name: 'Imagem da lista Melhores' })
+    await expect(preview).toBeVisible()
+    await expect(page.getByRole('dialog').locator(':focus')).toHaveCount(1)
+    expect(
+      await preview.evaluate((img: HTMLImageElement) => [
+        img.naturalWidth,
+        img.naturalHeight,
+      ])
+    ).toEqual([1080, 1920])
+    const download = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Baixar imagem' }).click()
+    expect((await download).suggestedFilename()).toBe(
+      'euzerei-lista-melhores.png'
+    )
+    await page.getByRole('button', { name: 'Fechar' }).click()
+    await expect(
+      page.getByRole('button', { name: 'Compartilhar' })
+    ).toBeFocused()
+  })
+
+  test('privada: só a imagem, com aviso e sem link', async ({ page }) => {
+    await open(page, { visibility: 'PRIVATE' })
+    await expect(
+      page.getByRole('button', { name: 'Compartilhar' })
+    ).toHaveCount(0)
+    await page.getByRole('button', { name: 'Imagem para o Instagram' }).click()
+
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toContainText('só você consegue abrir')
+    await expect(dialog.getByText('Copiar link')).toHaveCount(0)
+  })
+
+  test('oculta: nem link nem imagem', async ({ page }) => {
+    await open(page, { hidden: true })
+    for (const name of [
+      'Compartilhar',
+      'Imagem para o Instagram',
+      'Copiar link',
+    ])
+      await expect(page.getByRole('button', { name })).toHaveCount(0)
+  })
+
+  test('sem jogos: a pública só copia o link', async ({ page }) => {
+    await open(page, { items: [], playedIds: null })
+    await expect(
+      page.getByRole('button', { name: 'Copiar link' })
+    ).toBeVisible()
+    await expect(
+      page.getByRole('button', { name: 'Compartilhar' })
+    ).toHaveCount(0)
+  })
+})

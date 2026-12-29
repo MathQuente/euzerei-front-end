@@ -25,7 +25,7 @@ export function siteOrigin(): string {
     : SITE_ORIGIN
 }
 
-async function apiGet<T>(
+export async function apiGet<T>(
   path: string,
   fetchImpl: typeof fetch
 ): Promise<T | null> {

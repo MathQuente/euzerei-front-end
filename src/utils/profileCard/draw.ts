@@ -1,4 +1,14 @@
-import { drawCover, loadImage, roundRect, toPng } from '../canvas'
+import { BG, PURPLE, PURPLE_LINK } from '../brand'
+import {
+  MONO,
+  drawBrand,
+  drawCover,
+  ellipsis,
+  fitSize,
+  loadImage,
+  roundRect,
+  toPng,
+} from '../canvas'
 import type { ProfileCardModel } from './model'
 
 const WIDTH = 1080
@@ -9,41 +19,11 @@ const SAFE_BOTTOM = 340
 const PAD = 96
 const GAP = 24
 
-const MONO = '"JetBrains Mono", monospace'
 const SANS = 'system-ui, sans-serif'
-const PURPLE = '#7A38CA'
-const PURPLE_LINK = '#B88AF2'
 const SURFACE = '#25262F'
 const MUTED = '#B4B6C4'
 const GOLD = '#E8B84B'
-/** O símbolo de `public/favicon.svg`, numa caixa de 216 a partir de (20, 40). */
-const LOGO =
-  'M20 40L236 40L236 80L140 176L236 176L236 216L20 216Z M60 176L84 176L180 80L60 80Z M60 112L108 112L108 144L60 144Z'
-
 type Context = CanvasRenderingContext2D
-
-/** Maior corpo, de `max` a `min`, em que todos os textos cabem na largura. */
-function fitSize(
-  ctx: Context,
-  texts: string[],
-  max: number,
-  min: number,
-  width: number
-) {
-  let size = max
-  for (; size > min; size -= 2) {
-    ctx.font = `800 ${size}px ${MONO}`
-    if (texts.every(text => ctx.measureText(text).width <= width)) break
-  }
-  ctx.font = `800 ${size}px ${MONO}`
-}
-
-function ellipsis(ctx: Context, text: string, width: number) {
-  let out = text
-  while (ctx.measureText(out).width > width && out.length > 2)
-    out = `${out.slice(0, -2)}…`
-  return out
-}
 
 function avatarRing(
   ctx: Context,
@@ -146,7 +126,7 @@ export async function renderProfileCard(
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('canvas indisponível')
 
-  ctx.fillStyle = '#0F1117'
+  ctx.fillStyle = BG
   ctx.fillRect(0, 0, WIDTH, HEIGHT)
   const glow = ctx.createRadialGradient(WIDTH, 0, 0, WIDTH, 0, 1500)
   glow.addColorStop(0, 'rgba(122,56,202,0.62)')
@@ -245,19 +225,7 @@ export async function renderProfileCard(
   }
 
   y += 100
-  ctx.font = `800 44px ${MONO}`
-  const brandWidth = ctx.measureText('EuZerei').width + 62
-  const left = (WIDTH - brandWidth) / 2
-  ctx.save()
-  ctx.translate(left, y - 34)
-  ctx.scale(44 / 216, 44 / 216)
-  ctx.translate(-20, -40)
-  ctx.fillStyle = PURPLE
-  ctx.fill(new Path2D(LOGO))
-  ctx.restore()
-  ctx.textAlign = 'left'
-  ctx.fillStyle = PURPLE_LINK
-  ctx.fillText('EuZerei', left + 62, y)
+  drawBrand(ctx, WIDTH / 2, y)
 
   return toPng(canvas)
 }
