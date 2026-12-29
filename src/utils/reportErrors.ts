@@ -15,20 +15,26 @@ export function retryWaitText(seconds: number): string | null {
   return `em ${minutes} ${minutes === 1 ? 'minuto' : 'minutos'}`
 }
 
-export function classifyReportError(error: unknown): ReportFailure {
+export function classifyReportError(
+  error: unknown,
+  messages: Pick<
+    typeof REPORT_MESSAGES,
+    'alreadyReported' | 'unavailable' | 'ownReview'
+  > = REPORT_MESSAGES
+): ReportFailure {
   if (!axios.isAxiosError(error) || !error.response) {
     return { outcome: 'retry', message: ERROR_MESSAGES.reportReview }
   }
 
   const { status, headers } = error.response
   if (status === 409) {
-    return { outcome: 'already', message: REPORT_MESSAGES.alreadyReported }
+    return { outcome: 'already', message: messages.alreadyReported }
   }
   if (status === 404) {
-    return { outcome: 'gone', message: REPORT_MESSAGES.unavailable }
+    return { outcome: 'gone', message: messages.unavailable }
   }
   if (status === 403) {
-    return { outcome: 'own', message: REPORT_MESSAGES.ownReview }
+    return { outcome: 'own', message: messages.ownReview }
   }
   if (status === 401) {
     return { outcome: 'session', message: null }

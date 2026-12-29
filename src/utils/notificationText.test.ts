@@ -177,6 +177,44 @@ describe('notificationText', () => {
   })
 })
 
+describe('avisos de lista', () => {
+  const data = { listId: 'l1', title: 'Melhores' }
+  const fan = { id: 'u1', userName: 'ana', profilePicture: null }
+
+  it('diz quem curtiu e leva à lista', () => {
+    expect(notificationText(item('LIST_LIKED', data, fan))).toEqual({
+      title: '@ana curtiu sua lista Melhores',
+      to: '/listas/l1',
+    })
+    expect(notificationText(item('LIST_LIKED', data))).toBeNull()
+  })
+
+  it.each([
+    [
+      'LIST_HIDDEN',
+      'Sua lista Melhores foi ocultada',
+      'Motivo: spam',
+      '/listas/l1',
+    ],
+    [
+      'LIST_REMOVED',
+      'Sua lista Melhores foi removida',
+      'Motivo: spam',
+      '/userLibrary',
+    ],
+    [
+      'LIST_RESTORED',
+      'Sua lista Melhores voltou a aparecer',
+      undefined,
+      '/listas/l1',
+    ],
+  ])('%s', (type, title, detail, to) => {
+    expect(
+      notificationText(item(type, { ...data, reason: 'SPAM' }))
+    ).toStrictEqual({ title, ...(detail && { detail }), to })
+  })
+})
+
 describe('unreadLabel', () => {
   it.each([
     [0, 'Notificações'],

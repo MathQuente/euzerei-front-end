@@ -38,6 +38,7 @@ export function ReportReviewDialog({
   authorName,
   dateLabel,
   excerpt,
+  title = 'Denunciar esta análise?',
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -46,6 +47,7 @@ export function ReportReviewDialog({
   authorName: string
   dateLabel: string
   excerpt: string
+  title?: string
 }) {
   const legendId = useId()
   const [reason, setReason] = useState<ReportReason | null>(null)
@@ -70,7 +72,7 @@ export function ReportReviewDialog({
     <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Denunciar esta análise?"
+      title={title}
       titleIcon={<Flag className="size-[18px]" />}
       titleIconTone="primary"
       description="Quem escreveu não é avisado e nossa equipe analisa a denúncia."

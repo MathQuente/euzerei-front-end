@@ -6,6 +6,9 @@ export interface ListSummary {
   ranked: boolean
   visibility: ListVisibility
   gamesAmount: number
+  likesAmount: number
+  /** Só vem nas listas do próprio dono. */
+  hidden?: boolean
   covers: (string | null)[]
   updatedAt: string
   containsGame?: boolean
@@ -35,6 +38,11 @@ export interface GameList {
   updatedAt: string
   isOwner: boolean
   owner: { id: string; userName: string | null }
+  likesAmount: number
+  likedByMe: boolean
+  reportedByMe: boolean
+  hidden: boolean
+  clonedFrom: { listId: string; userName: string | null } | null
   items: ListGame[]
   playedIds: number[] | null
 }

@@ -3,6 +3,7 @@ const cannot = (action: string) => `Não foi possível ${action}. Tente de novo.
 export const SUCCESS_MESSAGES = {
   listSaved: 'Lista salva.',
   listDeleted: 'Lista excluída.',
+  listCloned: 'Cópia criada. Ela é privada até você mudar.',
   addedToList: 'Jogo adicionado à lista.',
   removedFromList: 'Jogo tirado da lista.',
   linkCopied: 'Link copiado.',
@@ -41,6 +42,8 @@ export const ERROR_MESSAGES = {
   saveList: cannot('salvar a lista'),
   deleteList: cannot('excluir a lista'),
   updateList: cannot('atualizar a lista'),
+  likeList: cannot('curtir a lista'),
+  cloneList: cannot('clonar a lista'),
   copyLink: cannot('copiar o link'),
   markNotificationsRead: cannot('marcar como lidas'),
   unexpected: 'Algo deu errado. Tente de novo.',
@@ -88,13 +91,19 @@ export const ERROR_MESSAGES = {
 } as const
 
 export const REPORT_MESSAGES = {
-  alreadyReported: 'Você já denunciou esta análise.',
-  unavailable: 'Esta análise não está mais disponível.',
-  ownReview: 'Você não pode denunciar a sua própria análise.',
+  alreadyReported: 'Você já denunciou esta análise.' as string,
+  unavailable: 'Esta análise não está mais disponível.' as string,
+  ownReview: 'Você não pode denunciar a sua própria análise.' as string,
   tooManyReports: (wait: string) =>
     `Você já enviou muitas denúncias. Tente de novo ${wait}.`,
   tooManyReportsNoWait:
     'Você já enviou muitas denúncias. Tente de novo mais tarde.',
+} as const
+
+export const LIST_REPORT_MESSAGES = {
+  alreadyReported: 'Você já denunciou esta lista.',
+  unavailable: 'Esta lista não está mais disponível.',
+  ownReview: 'Você não pode denunciar a sua própria lista.',
 } as const
 
 export const INFO_MESSAGES = {

@@ -5,9 +5,9 @@ const sections: LegalSection[] = [
     heading: '1. Dados que coletamos',
     paragraphs: [
       'Cadastro: e-mail e senha (guardada apenas em forma de hash) ou, se você entrar com Google ou Discord, os dados básicos que esses serviços informam.',
-      'Perfil e uso: nome de usuário, foto, banner, biblioteca de jogos, horas jogadas, notas, análises e quem você segue.',
+      'Perfil e uso: nome de usuário, foto, banner, biblioteca de jogos, horas jogadas, notas, análises, listas, curtidas em listas e quem você segue.',
       'Histórico da biblioteca: registramos as mudanças de status, horas jogadas, zeradas e datas dos seus jogos, com o momento em que aconteceram.',
-      'Notificações: guardamos os avisos mostrados no app (como lançamentos de jogos da sua lista de desejos, importações concluídas, novos seguidores e a moderação das suas análises). Depois de 90 dias eles deixam de aparecer e são apagados automaticamente.',
+      'Notificações: guardamos os avisos mostrados no app (como lançamentos de jogos da sua lista de desejos, importações concluídas, novos seguidores, curtidas nas suas listas e a moderação das suas análises e listas). Depois de 90 dias eles deixam de aparecer e são apagados automaticamente.',
       'Integrações opcionais: ao vincular Steam, Xbox ou PlayStation, guardamos o identificador das contas e importamos sua biblioteca, horas e conquistas.',
       'Imagens: nas fotos de perfil e banners enviados a partir de 1º de dezembro de 2026, removemos os dados embutidos no arquivo (como a localização em que a foto foi tirada) e reduzimos a imagem para, no máximo, 2048 pixels de largura ou altura.',
       'Aceite: data e versão dos Termos que você aceitou ao criar a conta.',
@@ -23,7 +23,7 @@ const sections: LegalSection[] = [
   {
     heading: '3. Perfis públicos',
     paragraphs: [
-      'Seu perfil e sua biblioteca são públicos. Não há opção de torná-los privados nesta versão. Quem visitar seu perfil vê suas notas, análises e os status que você marcou.',
+      'Seu perfil e sua biblioteca são públicos. Não há opção de torná-los privados nesta versão. Quem visitar seu perfil vê suas notas, análises, listas públicas e os status que você marcou. Listas privadas só você vê. Se uma lista for denunciada, a moderação pode ler o conteúdo dela, mesmo que depois vire privada.',
     ],
   },
   {

@@ -30,8 +30,8 @@ function consequences(summary: DeleteAccountSummary) {
     },
     {
       icon: Star,
-      title: 'Análises e notas',
-      detail: 'e as curtidas delas',
+      title: 'Análises, notas e listas',
+      detail: 'e as curtidas das listas',
     },
     {
       icon: Users,

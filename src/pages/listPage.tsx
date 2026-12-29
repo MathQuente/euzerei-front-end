@@ -1,25 +1,40 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { useQueryClient } from '@tanstack/react-query'
 import { isAxiosError } from 'axios'
-import { MoreHorizontal } from 'lucide-react'
-import { useState } from 'react'
+import { Copy, EyeOff, MoreHorizontal } from 'lucide-react'
+import { useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { BackButton } from '../components/backButton'
 import { Button, buttonClasses } from '../components/button'
 import { ConfirmDialog } from '../components/confirmDialog'
 import { GameCard } from '../components/gamesComponents/gameCard'
-import { coverLink, textLink } from '../components/homeComponents/styles'
+import { textLink } from '../components/homeComponents/styles'
+import { EmptyList } from '../components/lists/emptyList'
+import { LikeButton } from '../components/lists/likeButton'
+import { ListRows } from '../components/lists/listRows'
+import { RankBadge } from '../components/lists/rankBadge'
+import { ReportReviewDialog } from '../components/reportReviewDialog'
 import { StatusMessage } from '../components/statusMessage'
 import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '../constants/messages'
+import { useAuth } from '../hooks/useAuth'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { useDeleteList, useList } from '../hooks/useLists'
+import {
+  useCloneList,
+  useDeleteList,
+  useLikeList,
+  useList,
+  useReportList,
+} from '../hooks/useLists'
 import { focusRing } from '../styles/focus'
 import type { GameList } from '../types/lists'
-import { gamePath } from '../utils/gamePath'
+import { compactCount } from '../utils/compactCount'
 import { notify } from '../utils/notify'
 import { userPath } from '../utils/userPath'
 
 type View = 'grid' | 'rows'
+
+const menuItem =
+  'flex min-h-11 cursor-pointer items-center rounded-md px-3 text-sm outline-none data-[highlighted]:bg-dark-bg-lighter data-[disabled]:cursor-default data-[disabled]:text-gray-500'
 
 const VIEWS: { value: View; label: string }[] = [
   { value: 'grid', label: 'Grade' },
@@ -88,6 +103,13 @@ function ListView({ list }: { list: GameList }) {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const { mutate: remove, isPending: removing } = useDeleteList()
+  const { user } = useAuth()
+  const like = useLikeList(list.id)
+  const clone = useCloneList()
+  const { report, isReporting } = useReportList(list.id)
+  const [reporting, setReporting] = useState(false)
+  // Dois cliques no mesmo instante não podem criar duas cópias.
+  const cloning = useRef(false)
 
   const owner = list.owner.userName ?? 'alguém'
   const amount = list.items.length
@@ -103,9 +125,41 @@ function ListView({ list }: { list: GameList }) {
     }
   }
 
+  const signIn = () => {
+    sessionStorage.setItem('redirectAfterLogin', `/listas/${list.id}`)
+    navigate('/auth')
+  }
+
+  const cloneList = () => {
+    if (!user?.id) return signIn()
+    if (cloning.current) return
+    cloning.current = true
+    clone.mutate(list.id, {
+      onSuccess: ({ id }) => navigate(`/listas/${id}/editar`),
+      onSettled: () => {
+        cloning.current = false
+      },
+    })
+  }
+
+  // Lista sem jogos ainda não tem o que curtir nem o que copiar.
+  const social = !list.isOwner && amount > 0
+  const canCopyLink = list.visibility === 'PUBLIC' && !list.hidden
+  const hasMenu = list.isOwner || Boolean(user?.id)
+
   return (
     <>
       <BackButton className="mt-4" />
+
+      {list.isOwner && list.hidden && (
+        <div className="mb-4 flex items-start gap-3 rounded-lg border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
+          <EyeOff className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <p>
+            <strong>Oculta pela moderação: só você vê.</strong> Você pode editar
+            ou excluir. Ela volta ao ar se a moderação restaurar.
+          </p>
+        </div>
+      )}
 
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
@@ -119,7 +173,21 @@ function ListView({ list }: { list: GameList }) {
             </Link>{' '}
             · {amount} {amount === 1 ? 'jogo' : 'jogos'}
             {list.visibility === 'PRIVATE' && ' · privada'}
+            {list.isOwner &&
+              list.likesAmount > 0 &&
+              ` · ${compactCount(list.likesAmount)} ${list.likesAmount === 1 ? 'curtida' : 'curtidas'}`}
           </p>
+          {list.clonedFrom && (
+            <p className="mt-1 text-sm text-gray-400">
+              Clonada de{' '}
+              <Link
+                to={`/listas/${list.clonedFrom.listId}`}
+                className={textLink}
+              >
+                @{list.clonedFrom.userName ?? 'alguém'}
+              </Link>
+            </p>
+          )}
           {list.description && (
             <p className="mt-3 max-w-[68ch] whitespace-pre-line break-words text-corpo text-gray-300">
               {list.description}
@@ -127,7 +195,29 @@ function ListView({ list }: { list: GameList }) {
           )}
         </div>
 
-        <div className="flex shrink-0 gap-2">
+        <div className="flex shrink-0 flex-wrap gap-2">
+          {social && (
+            <LikeButton
+              liked={list.likedByMe}
+              amount={list.likesAmount}
+              disabled={like.isPending}
+              onToggle={() =>
+                user?.id ? like.mutate(!list.likedByMe) : signIn()
+              }
+            />
+          )}
+          {social && (
+            <Button
+              variant="secondary"
+              size="md"
+              className="gap-2 max-md:flex-1"
+              aria-busy={clone.isPending}
+              onClick={cloneList}
+            >
+              <Copy className="size-4" aria-hidden="true" />
+              Clonar
+            </Button>
+          )}
           {list.isOwner && (
             <Link
               to={`/listas/${list.id}/editar`}
@@ -139,12 +229,12 @@ function ListView({ list }: { list: GameList }) {
               Editar
             </Link>
           )}
-          {list.visibility === 'PUBLIC' && (
+          {canCopyLink && (
             <Button variant="secondary" size="md" onClick={copyLink}>
               Copiar link
             </Button>
           )}
-          {list.isOwner && (
+          {hasMenu && (
             <DropdownMenu.Root modal={false}>
               <DropdownMenu.Trigger
                 aria-label="Mais ações"
@@ -162,12 +252,33 @@ function ListView({ list }: { list: GameList }) {
                   sideOffset={4}
                   className="z-50 rounded-lg border border-dark-border bg-dark-bg-light p-1 shadow-lg"
                 >
-                  <DropdownMenu.Item
-                    onSelect={() => setConfirming(true)}
-                    className="flex min-h-11 cursor-pointer items-center rounded-md px-3 text-sm text-red-300 outline-none data-[highlighted]:bg-dark-bg-lighter"
-                  >
-                    Excluir lista
-                  </DropdownMenu.Item>
+                  {list.isOwner ? (
+                    <DropdownMenu.Item
+                      onSelect={() => setConfirming(true)}
+                      className={`${menuItem} text-red-300`}
+                    >
+                      Excluir lista
+                    </DropdownMenu.Item>
+                  ) : (
+                    <>
+                      {list.likedByMe && (
+                        <DropdownMenu.Item
+                          disabled={like.isPending}
+                          onSelect={() => like.mutate(false)}
+                          className={`${menuItem} text-gray-200`}
+                        >
+                          Remover curtida
+                        </DropdownMenu.Item>
+                      )}
+                      <DropdownMenu.Item
+                        disabled={list.reportedByMe}
+                        onSelect={() => setReporting(true)}
+                        className={`${menuItem} text-gray-200`}
+                      >
+                        {list.reportedByMe ? 'Denunciada' : 'Denunciar'}
+                      </DropdownMenu.Item>
+                    </>
+                  )}
                 </DropdownMenu.Content>
               </DropdownMenu.Portal>
             </DropdownMenu.Root>
@@ -176,14 +287,7 @@ function ListView({ list }: { list: GameList }) {
       </div>
 
       {amount === 0 ? (
-        <div className="mt-8 flex flex-col items-start gap-3 border-t border-dark-border pt-6">
-          <p className="text-gray-400">Nenhum jogo ainda.</p>
-          {list.isOwner && (
-            <Link to={`/listas/${list.id}/editar`} className={buttonClasses()}>
-              Adicionar jogos
-            </Link>
-          )}
-        </div>
+        <EmptyList list={list} />
       ) : (
         <>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
@@ -225,7 +329,7 @@ function ListView({ list }: { list: GameList }) {
             <ol className="mt-4 grid list-none grid-cols-3 gap-2 p-0 sm:gap-4 md:grid-cols-4 lg:grid-cols-6 wide:grid-cols-8">
               {list.items.map((item, index) => (
                 <li key={item.igdbId} className="min-w-0">
-                  <div className="relative">
+                  <div className={`relative ${list.ranked ? 'mb-4' : ''}`}>
                     <GameCard
                       game={item}
                       size="medium"
@@ -234,9 +338,10 @@ function ListView({ list }: { list: GameList }) {
                       showTag={false}
                     />
                     {list.ranked && (
-                      <span className="pointer-events-none absolute left-0 top-0 z-20 min-w-8 rounded-br-lg rounded-tl-lg bg-dark-bg-darker px-2 py-1 text-center font-display text-base font-extrabold text-white sm:text-lg">
-                        {index + 1}
-                      </span>
+                      <RankBadge
+                        position={index + 1}
+                        className="-bottom-4 left-1/2 -translate-x-1/2"
+                      />
                     )}
                   </div>
                   {item.note && (
@@ -252,58 +357,21 @@ function ListView({ list }: { list: GameList }) {
               ))}
             </ol>
           ) : (
-            <ol className="mt-4 list-none p-0">
-              {list.items.map((item, index) => (
-                <li
-                  key={item.igdbId}
-                  className="flex items-start gap-3 border-t border-dark-border py-3.5 sm:gap-4"
-                >
-                  {list.ranked && (
-                    <span className="w-9 shrink-0 text-right font-display text-xl font-extrabold text-white">
-                      {index + 1}
-                    </span>
-                  )}
-                  <Link
-                    to={gamePath(item)}
-                    className={`${coverLink} w-16 shrink-0 sm:w-20`}
-                    tabIndex={-1}
-                    aria-hidden="true"
-                  >
-                    <span className="block aspect-[3/4] overflow-hidden rounded-lg bg-dark-bg-light">
-                      {item.coverUrl && (
-                        <img
-                          src={item.coverUrl}
-                          alt=""
-                          loading="lazy"
-                          className="h-full w-full object-cover"
-                        />
-                      )}
-                    </span>
-                  </Link>
-                  <div className="min-w-0">
-                    <Link
-                      to={gamePath(item)}
-                      className={`rounded-sm font-semibold text-white hover:text-primary-link ${focusRing}`}
-                    >
-                      {item.name}
-                    </Link>
-                    {played.has(item.igdbId) && (
-                      <span className="ml-2 whitespace-nowrap text-xs text-green-300">
-                        ✓ Jogado
-                      </span>
-                    )}
-                    {item.note && (
-                      <p className="mt-1 max-w-[62ch] whitespace-pre-line break-words text-sm text-gray-300">
-                        {item.note}
-                      </p>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <ListRows items={list.items} ranked={list.ranked} played={played} />
           )}
         </>
       )}
+
+      <ReportReviewDialog
+        open={reporting}
+        onOpenChange={setReporting}
+        onReport={report}
+        isReporting={isReporting}
+        title="Denunciar esta lista?"
+        authorName={list.title}
+        dateLabel={`@${owner}`}
+        excerpt={list.description ?? ''}
+      />
 
       <ConfirmDialog
         open={confirming}

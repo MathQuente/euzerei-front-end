@@ -33,7 +33,7 @@ function Thumb({ item, cover }: { item: NotificationItem; cover?: string }) {
       />
     )
   }
-  const Icon = item.type.startsWith('REVIEW_')
+  const Icon = /^(REVIEW|LIST)_/.test(item.type)
     ? Flag
     : item.type === 'IMPORT_FAILED'
       ? TriangleAlert
