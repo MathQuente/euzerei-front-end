@@ -1,6 +1,11 @@
 const cannot = (action: string) => `Não foi possível ${action}. Tente de novo.`
 
 export const SUCCESS_MESSAGES = {
+  listSaved: 'Lista salva.',
+  listDeleted: 'Lista excluída.',
+  addedToList: 'Jogo adicionado à lista.',
+  removedFromList: 'Jogo tirado da lista.',
+  linkCopied: 'Link copiado.',
   favoritesSaved: 'Favoritos salvos.',
   ratingAddedAsPlaying: 'Jogo adicionado à sua biblioteca como Jogando.',
   ratingSavedAsPlayed: 'Nota salva. O jogo foi marcado como Jogado.',
@@ -32,6 +37,11 @@ export const SUCCESS_MESSAGES = {
 } as const
 
 export const ERROR_MESSAGES = {
+  createList: cannot('criar a lista'),
+  saveList: cannot('salvar a lista'),
+  deleteList: cannot('excluir a lista'),
+  updateList: cannot('atualizar a lista'),
+  copyLink: cannot('copiar o link'),
   markNotificationsRead: cannot('marcar como lidas'),
   unexpected: 'Algo deu errado. Tente de novo.',
   signIn: 'Não foi possível entrar. Confira o email e a senha.',

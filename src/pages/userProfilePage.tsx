@@ -8,6 +8,7 @@ import { FollowActionButton } from '../components/followActionButton'
 import { FavoriteGamesSection } from '../components/libraryComponents/favoriteGamesSection'
 import { LibraryShelves } from '../components/libraryComponents/libraryShelves'
 import { ProfileHeader } from '../components/libraryComponents/profileHeader'
+import { ListsSection } from '../components/lists/listsSection'
 import { ProfileShareMenu } from '../components/profileShareMenu'
 import { StatusMessage } from '../components/statusMessage'
 import { UserListModal } from '../components/userListModal'
@@ -159,6 +160,15 @@ export function UserProfilePage() {
       />
 
       {userId && <FavoriteGamesSection userId={userId} editable={false} />}
+
+      {userId && (
+        <ListsSection
+          key={userId}
+          userId={userId}
+          userName={user.userName}
+          own={false}
+        />
+      )}
 
       {hasGames ? (
         <LibraryShelves

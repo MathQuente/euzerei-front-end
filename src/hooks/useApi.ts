@@ -15,6 +15,12 @@ import type {
 } from '../types/games'
 import type { StartImportResponse } from '../types/import'
 import type {
+  GameList,
+  ListDetails,
+  ListsResponse,
+  SaveListBody,
+} from '../types/lists'
+import type {
   MarkReadPayload,
   NotificationPage,
   UnreadCountResponse,
@@ -312,6 +318,50 @@ export const api = {
       {}
     )
     return response.data
+  },
+  getMyLists: async (params: {
+    pageIndex: number
+    limit: number
+    igdbId?: number
+  }) => {
+    const response = await http.get<ListsResponse>('/lists/mine', { params })
+    return response.data
+  },
+  getUserLists: async (
+    userId: string,
+    params: { pageIndex: number; limit: number }
+  ) => {
+    const response = await http.get<ListsResponse>(
+      `/users/${encodeURIComponent(userId)}/lists`,
+      { params }
+    )
+    return response.data
+  },
+  getList: async (listId: string) => {
+    const response = await http.get<GameList>(
+      `/lists/${encodeURIComponent(listId)}`
+    )
+    return response.data
+  },
+  createList: async (details: ListDetails) => {
+    const response = await http.post<{ id: string }>('/lists', details)
+    return response.data
+  },
+  saveList: async (listId: string, body: SaveListBody) => {
+    const response = await http.put<GameList>(
+      `/lists/${encodeURIComponent(listId)}`,
+      body
+    )
+    return response.data
+  },
+  deleteList: async (listId: string) => {
+    await http.delete(`/lists/${encodeURIComponent(listId)}`)
+  },
+  addListItem: async (listId: string, igdbId: number) => {
+    await http.post(`/lists/${encodeURIComponent(listId)}/items`, { igdbId })
+  },
+  removeListItem: async (listId: string, igdbId: number) => {
+    await http.delete(`/lists/${encodeURIComponent(listId)}/items/${igdbId}`)
   },
   getPublicUserGamesPage: async (
     userId: string | null,

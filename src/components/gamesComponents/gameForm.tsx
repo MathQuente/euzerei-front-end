@@ -10,6 +10,7 @@ import { FavoriteToggle } from '../favoriteToggle'
 import { GamePlatformsSection } from '../gamePlatformsSection'
 import { HundredPercentToggle } from '../hundredPercentToggle'
 import { LibraryRecordFields } from '../libraryRecordFields'
+import { AddToList } from '../lists/addToList'
 import { GameStatusButtons } from './gameStatusButtons'
 
 export function GameForm({ game }: GameFormProps) {
@@ -59,6 +60,8 @@ export function GameForm({ game }: GameFormProps) {
       )}
 
       <FavoriteToggle igdbId={game.igdbId} gameName={game.name} />
+
+      <AddToList igdbId={game.igdbId} gameName={game.name} />
 
       {canHavePlatforms && (
         <GamePlatformsSection
