@@ -110,6 +110,35 @@ function wrappedText(data: NotificationItem['data']): NotificationText | null {
   }
 }
 
+const LIST_EVENTS: Record<string, string> = {
+  LIST_HIDDEN: 'foi ocultada',
+  LIST_REMOVED: 'foi removida',
+  LIST_RESTORED: 'voltou a aparecer',
+}
+
+function listText(item: NotificationItem): NotificationText | null {
+  const { listId, title } = item.data
+  if (typeof listId !== 'string' || typeof title !== 'string') return null
+  const to = `/listas/${encodeURIComponent(listId)}`
+  if (item.type === 'LIST_LIKED') {
+    if (!item.actor) return null
+    return {
+      title: `${handleLabel(item.actor.userName, 'Alguém')} curtiu sua lista ${title}`,
+      to,
+    }
+  }
+  const reason =
+    item.type === 'LIST_RESTORED'
+      ? undefined
+      : REASONS[String(item.data.reason)]
+  return {
+    title: `Sua lista ${title} ${LIST_EVENTS[item.type]}`,
+    ...(reason && { detail: `Motivo: ${reason}` }),
+    // A lista removida não existe mais: o aviso leva às que sobraram.
+    to: item.type === 'LIST_REMOVED' ? '/userLibrary' : to,
+  }
+}
+
 /** Frase e destino de um aviso; `null` para o que esta versão não sabe mostrar. */
 export function notificationText(
   item: NotificationItem
@@ -143,6 +172,11 @@ export function notificationText(
     case 'REVIEW_REMOVED':
     case 'REVIEW_RESTORED':
       return reviewText(item)
+    case 'LIST_LIKED':
+    case 'LIST_HIDDEN':
+    case 'LIST_REMOVED':
+    case 'LIST_RESTORED':
+      return listText(item)
     case 'NEW_FOLLOWER':
       if (!item.actor) return null
       return {

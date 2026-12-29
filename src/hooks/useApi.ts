@@ -357,6 +357,22 @@ export const api = {
   deleteList: async (listId: string) => {
     await http.delete(`/lists/${encodeURIComponent(listId)}`)
   },
+  setListLike: async (listId: string, liked: boolean) => {
+    const url = `/lists/${encodeURIComponent(listId)}/like`
+    await (liked ? http.put(url) : http.delete(url))
+  },
+
+  cloneList: async (listId: string) => {
+    const response = await http.post<{ id: string }>(
+      `/lists/${encodeURIComponent(listId)}/clone`
+    )
+    return response.data
+  },
+
+  reportList: async (listId: string, reason: ReportReason) => {
+    await http.post(`/lists/${encodeURIComponent(listId)}/reports`, { reason })
+  },
+
   addListItem: async (listId: string, igdbId: number) => {
     await http.post(`/lists/${encodeURIComponent(listId)}/items`, { igdbId })
   },

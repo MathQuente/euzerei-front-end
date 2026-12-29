@@ -482,6 +482,7 @@ Listas criadas pelo usuário, ranqueadas ou não, públicas ou privadas. Não co
 
 - **Rotas:** `/users/:userId/listas` (todas, 24 por página), `/listas/:listId` (grade ou linhas), `/listas/:listId/editar` (`RequireAuth`; quem não é dono volta para a lista).
 - **Entradas:** `ListsSection` (`components/lists/`) logo depois dos favoritos em `/userLibrary` e `/users/:userId` (o visitante só vê a seção se houver lista pública com jogo); `AddToList` na janela rápida (`gameInfo.tsx`) e na página do jogo (`gameForm.tsx`), em que cada marcação salva na hora.
+- **Social:** quem visita curte (otimista, desfaz se falhar), clona (cai na edição da cópia, com trava por `ref` contra duplo clique) e denuncia (`ReportReviewDialog` com `title` próprio). Sem login, Curtir e Clonar levam a `/auth` e voltam. Lista vazia não tem Curtir nem Clonar. Lista oculta: só o dono abre, com faixa e sem "Copiar link". Avisos `LIST_*` em `utils/notificationText.ts`.
 - **Dados:** `hooks/useLists.ts`, chaves começando por `'lists'` e com o id de quem está logado (lista privada não sobra em cache). Limites e lógica pura em `utils/gameList.ts`.
 - **Edição:** o rascunho parte de um GET feito na abertura e não é trocado por refetch. Salvar é um PUT só, com `version`; 409 mostra "Recarregar lista". A navegação depois de salvar espera o rascunho virar o salvo, para o `UnsavedChangesGuard` não bloquear.
 - **Arrastar:** `dnd-kit` (mouse, toque com atraso e teclado), pela alça; "Mover para a posição" cobre listas longas. Os favoritos continuam com o arrasto próprio.

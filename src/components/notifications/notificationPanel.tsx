@@ -92,6 +92,9 @@ export function NotificationPanel({
                 onOpen={() => {
                   if (!item.read) markRead.mutate({ ids: [item.id] })
                   if (item.type.startsWith('REVIEW_')) refreshReviews()
+                  if (item.type.startsWith('LIST_')) {
+                    queryClient.invalidateQueries({ queryKey: ['lists'] })
+                  }
                   onNavigate()
                 }}
               />

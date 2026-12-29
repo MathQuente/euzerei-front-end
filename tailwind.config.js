@@ -47,8 +47,46 @@ export default {
           from: { opacity: '0', transform: 'translateY(6px)' },
           to: { opacity: '1', transform: 'none' },
         },
+        // curtir: o coração pulsa e um anel se abre; tirar: ele parte e cai
+        'like-pop': {
+          '0%': { transform: 'scale(0.6)' },
+          '50%': { transform: 'scale(1.45)' },
+          '100%': { transform: 'scale(1)' },
+        },
+        'like-ring': {
+          from: { opacity: '0.9', transform: 'scale(0.4)' },
+          to: { opacity: '0', transform: 'scale(2.4)' },
+        },
+        'break-left': {
+          '30%': { transform: 'translate(-3px, 0) rotate(-12deg)' },
+          '100%': {
+            opacity: '0',
+            transform: 'translate(-8px, 16px) rotate(-40deg)',
+          },
+        },
+        'break-right': {
+          '30%': { transform: 'translate(3px, 0) rotate(12deg)' },
+          '100%': {
+            opacity: '0',
+            transform: 'translate(8px, 16px) rotate(40deg)',
+          },
+        },
+        'heart-back': {
+          '0%, 55%': { opacity: '0', transform: 'scale(0.4)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+        'count-down': {
+          from: { transform: 'translateY(-100%)' },
+          to: { transform: 'none' },
+        },
       },
       animation: {
+        'like-pop': 'like-pop 400ms ease-out',
+        'like-ring': 'like-ring 500ms ease-out forwards',
+        'break-left': 'break-left 650ms ease-in forwards',
+        'break-right': 'break-right 650ms ease-in forwards',
+        'heart-back': 'heart-back 650ms ease-out',
+        'count-down': 'count-down 250ms ease-out',
         'wall-slide': 'wall-slide 90s linear infinite',
         'cursor-blink': 'cursor-blink 1s steps(2, jump-none) infinite',
         'swap-in': 'swap-in 250ms ease-out',

@@ -1,6 +1,7 @@
-import { Lock } from 'lucide-react'
+import { EyeOff, Heart, Lock } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { ListSummary } from '../../types/lists'
+import { compactCount } from '../../utils/compactCount'
 import { coverLink } from '../homeComponents/styles'
 
 export function ListCard({ list }: { list: ListSummary }) {
@@ -41,6 +42,21 @@ export function ListCard({ list }: { list: ListSummary }) {
         <span className="flex flex-wrap items-center gap-2 text-corpo-s text-gray-400">
           {list.gamesAmount} {list.gamesAmount === 1 ? 'jogo' : 'jogos'}
           {list.ranked && ' · ranqueada'}
+          {list.likesAmount > 0 && (
+            <span className="inline-flex items-center gap-1">
+              <Heart className="size-3.5" aria-hidden="true" />
+              {compactCount(list.likesAmount)}
+              <span className="sr-only">
+                {list.likesAmount === 1 ? 'curtida' : 'curtidas'}
+              </span>
+            </span>
+          )}
+          {list.hidden && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 px-2 py-0.5 text-selo text-amber-200">
+              <EyeOff className="size-3" aria-hidden="true" />
+              Oculta
+            </span>
+          )}
           {list.visibility === 'PRIVATE' && (
             <span className="inline-flex items-center gap-1 rounded-full border border-dark-field-border px-2 py-0.5 text-selo text-gray-300">
               <Lock className="size-3" aria-hidden="true" />

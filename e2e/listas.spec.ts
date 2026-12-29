@@ -25,6 +25,11 @@ const LIST = {
   owner: { id: VIEWER_ID, userName: 'viewer' },
   items: [item(1, 'Primeiro'), item(2, 'Segundo')],
   playedIds: [1],
+  likesAmount: 0,
+  likedByMe: false,
+  reportedByMe: false,
+  hidden: false,
+  clonedFrom: null,
 }
 
 interface SavedBody {
@@ -153,4 +158,115 @@ test('digitar enquanto salva não gera conflito no salvar seguinte', async ({
   await page.getByRole('button', { name: 'Salvar' }).click()
   await expect(page).toHaveURL(new RegExp(`${PATH}$`))
   expect(saves.map(save => save.version)).toEqual([1, 2])
+})
+
+const AUTHOR_ID = '55555555-5555-4555-8555-555555555555'
+const COPY_ID = '66666666-6666-4666-8666-666666666666'
+
+const OTHERS_LIST = {
+  ...LIST,
+  isOwner: false,
+  owner: { id: AUTHOR_ID, userName: 'marina' },
+  likesAmount: 12,
+  likedByMe: false,
+  reportedByMe: false,
+  hidden: false,
+  clonedFrom: null,
+}
+
+/** Lista de outra pessoa; conta os pedidos de curtir, clonar e denunciar. */
+async function mockVisit(
+  page: Page,
+  { likeStatus = 204, signedIn = true } = {}
+) {
+  await mockApi(page, { signedIn })
+  const calls: string[] = []
+  const current = { ...OTHERS_LIST }
+  await page.route(`**/api/lists/${LIST_ID}**`, async route => {
+    const method = route.request().method()
+    const action = route.request().url().split(LIST_ID)[1]
+    if (!action) return route.fulfill({ json: current })
+    calls.push(`${method} ${action}`)
+    await new Promise(resolve => setTimeout(resolve, 300))
+    if (action === '/like') {
+      if (likeStatus === 204) {
+        current.likedByMe = method === 'PUT'
+        current.likesAmount = 12 + Number(current.likedByMe)
+      }
+      return route.fulfill({ status: likeStatus })
+    }
+    if (action === '/clone') {
+      return route.fulfill({ status: 201, json: { id: COPY_ID } })
+    }
+    current.reportedByMe = true
+    return route.fulfill({ status: 201, json: { reported: true } })
+  })
+  return { calls }
+}
+
+test('curte na hora e tira a curtida', async ({ page }) => {
+  const { calls } = await mockVisit(page)
+  await page.goto(PATH)
+
+  await page.getByRole('button', { name: 'Curtir 12' }).click()
+  const liked = page.getByRole('button', { name: 'Curtida 13' })
+  await expect(liked).toHaveAttribute('aria-pressed', 'true')
+  await expect(liked).not.toHaveAttribute('aria-disabled', 'true')
+  await liked.click()
+
+  await expect(page.getByRole('button', { name: 'Curtir 12' })).toBeVisible()
+  expect(calls).toEqual(['PUT /like', 'DELETE /like'])
+})
+
+test('desfaz a curtida que o servidor recusou', async ({ page }) => {
+  await mockVisit(page, { likeStatus: 500 })
+  await page.goto(PATH)
+
+  await page.getByRole('button', { name: 'Curtir 12' }).click()
+
+  await expect(page.getByRole('button', { name: 'Curtida 13' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Curtir 12' })).toBeVisible()
+})
+
+test('clonar duas vezes seguidas cria uma cópia só', async ({ page }) => {
+  const { calls } = await mockVisit(page)
+  await page.goto(PATH)
+
+  await page.getByRole('button', { name: 'Clonar' }).dblclick()
+
+  await expect(page).toHaveURL(new RegExp(`/listas/${COPY_ID}/editar$`))
+  expect(calls).toEqual(['POST /clone'])
+})
+
+test('denuncia uma vez e o menu passa a dizer Denunciada', async ({ page }) => {
+  const { calls } = await mockVisit(page)
+  await page.goto(PATH)
+
+  // A página foca o título ao abrir; um menu aberto antes disso fecharia.
+  await expect(page.getByRole('heading', { name: 'Melhores' })).toBeFocused()
+  await page.getByRole('button', { name: 'Mais ações' }).click()
+  await page.getByRole('menuitem', { name: 'Denunciar' }).click()
+  await page.getByRole('radio', { name: 'Spam ou propaganda' }).click()
+  await page.getByRole('button', { name: 'Enviar denúncia' }).click()
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await page.getByRole('button', { name: 'Mais ações' }).click()
+
+  await expect(
+    page.getByRole('menuitem', { name: 'Denunciada' })
+  ).toHaveAttribute('aria-disabled', 'true')
+  expect(calls).toEqual(['POST /reports'])
+})
+
+test('sem conta, curtir leva à entrada e guarda a volta', async ({ page }) => {
+  const { calls } = await mockVisit(page, { signedIn: false })
+  await page.goto(PATH)
+
+  await expect(page.getByRole('button', { name: 'Mais ações' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Curtir 12' }).click()
+
+  await expect(page).toHaveURL(/\/auth$/)
+  expect(
+    await page.evaluate(() => sessionStorage.getItem('redirectAfterLogin'))
+  ).toBe(PATH)
+  expect(calls).toEqual([])
 })
